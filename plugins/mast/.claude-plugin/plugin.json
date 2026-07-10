@@ -1,6 +1,6 @@
 {
   "name": "mast",
-  "version": "0.18.0",
+  "version": "0.18.3",
   "description": "Skills, hooks, and subagents for CLI-mediated .mspec access via the mast binary",
   "author": {
     "name": "mastsystems"
