@@ -64,3 +64,36 @@ output, `--fix` to perform only the safe P0->P1 setup action). It never mutates
 specs and never contacts a daemon, so it is always safe as a first diagnostic
 step. A `doctor` invocation that *itself* fails signals an install/environment
 problem, not a spec problem.
+
+## Pinning the project root (A3 common core)
+
+`mast` resolves the corpus relative to a **project root** — the directory that
+contains `mast.toml` (or, in the absence of a config file, the directory that
+holds the spec files). The default root is `.` (the process working directory).
+
+Three equivalent ways to pin the root, in precedence order (highest first):
+
+1. **`--root <path>` / `-C <path>`** — explicit flag, accepted globally before or
+   after any subcommand:
+
+   ```bash
+   mast --root /path/to/corpus list specs
+   mast -C /path/to/corpus list specs   # short form
+   ```
+
+2. **`MAST_ROOT` environment variable** — set once in the shell or agent
+   environment; every subsequent `mast` call picks it up without threading a flag:
+
+   ```bash
+   export MAST_ROOT=/path/to/corpus
+   mast list specs
+   mast describe stats
+   mast lint check .
+   ```
+
+3. **Default `.`** — used when neither `--root`/`-C` nor `MAST_ROOT` is present.
+
+**Agent guidance:** agents whose working directory can reset between tool calls
+should prefer `MAST_ROOT` — set it once at session start and omit `--root` from
+individual calls. Use `-C` for one-off overrides within a session that already has
+`MAST_ROOT` set.

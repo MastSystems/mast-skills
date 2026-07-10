@@ -71,8 +71,8 @@ work the outbound closure carries the vocabulary and obligations to satisfy: the
 `Depends on` and `extends` parents (the three dependency kinds are shared doctrine —
 see **REF-DEPENDENCIES**), plus their Define vocabulary via
 `mast list defines --spec <parent>`. For open-ended exploration start at the hubs.
-For gap-finding query the complement: low fan-in specs, `mast list pending`,
-`mast list rules --status pending`, and components with no spec attached (cross-check
+For gap-finding query the complement: low fan-in specs, `mast list pending` (pending *rules* corpus-wide, as `<spec>#R<n>`; `mast list rules --status pending`
+is the same set in full tabular form), and components with no spec attached (cross-check
 `mast list components` against `mast describe attached <spec-id>` over candidate specs
 — there is no single inverse command). Fourth, deepen into rule bodies, interleaving
 them with header and edge reads rather than exhausting all structure before any

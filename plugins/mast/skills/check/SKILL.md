@@ -395,7 +395,7 @@ Skip this phase if no architecture test infrastructure exists. Note in the repor
 mast list specs
 mast list deps
 mast list extends
-mast list pending
+mast list pending                  # pending rules corpus-wide, as spec#R<n> (tabular: mast list rules --status pending)
 ```
 
 **Compute and report:**

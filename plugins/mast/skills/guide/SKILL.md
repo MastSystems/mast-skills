@@ -45,7 +45,7 @@ Spawn a single sub-agent with the brief below. It runs the read-only query sweep
 > - `mast list specs --status pending` and `--status draft` — the candidate pool (specs that could advance).
 > - `mast spec read <id> --with-blocked-by` — readiness: an **empty** blocked-by closure means *ready to ship*; a non-empty one lists the blockers.
 > - `mast describe status <id>` — `graduation_eligible`, `fully_implemented`, and the `pending_rule_ids`.
-> - `mast list pending` — every rule still carrying a `[pending]` chip, across the corpus.
+> - `mast list pending` — every **rule** carrying a `[pending]` status chip, across the corpus, as `<spec>#R<n>`. (For the full tabular view, use `mast list rules --status pending`.)
 > - `git diff --name-only | mast list scope --file -` — the specs the current working tree touches (*in-scope*). `scope` reads paths from stdin via `--file -`; it has no positional file argument.
 > - `mast describe inbound <id>` — how many specs depend on this one (centrality → leverage).
 > - `mast describe graduate <id>` — **confirmation only** (it dumps the full canonical spec text); run it on a candidate the user has already picked, never inside the ranking sweep.
