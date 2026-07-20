@@ -1,0 +1,177 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #fafafa;
+    --bg-surface: #ffffff;
+    --bg-raised: #f4f4f5;
+    --bg-sunken: #f4f4f5;
+    --border-default: #e4e4e7;
+    --border-strong: #d4d4d8;
+    --text-primary: #09090b;
+    --text-secondary: #52525b;
+    --text-tertiary: #71717a;
+
+    --accent: #7c3aed;
+    --accent-soft: #ede9fe;
+    --accent-ring: #a78bfa;
+    --accent-pinned: #e11d48;
+
+    --status-new: #3f3f46;
+    --status-queued: #b45309;
+    --status-active: #047857;
+    --status-amended: #0369a1;
+    --status-retired: #71717a;
+    --status-draft: #a1a1aa;
+    --status-unset: #d4d4d8;
+
+    --edge-depends-on: #2563eb;
+    --edge-extends: #9333ea;
+    --edge-cites: #0d9488;
+    --edge-references: #ca8a04;
+    --edge-targets: #dc2626;
+    --edge-attaches: #71717a;
+    --edge-composite: hsl(45 35% 70%);  /* cream — neutral stroke for multi-kind composites */
+
+    --layer-l8-tint: #fce7f3;
+    --layer-l7-tint: #dbeafe;
+    --layer-l6-tint: #dcfce7;
+    --layer-l5-tint: #f3e8ff;
+    --layer-l7-fill: hsl(28 90% 60%);
+    --layer-l7-border: hsl(28 70% 45%);
+    --layer-l6-fill: hsl(190 75% 50%);
+    --layer-l6-border: hsl(190 60% 38%);
+    --node-glow-l7: hsla(28, 90%, 60%, 0.45);
+    --node-glow-l6: hsla(190, 75%, 50%, 0.45);
+
+    /* Domain hull tints — one per domain, hues spread across the wheel */
+    --domain-unknown-tint: hsl(220 10% 60%);
+    --domain-lang-tint: hsl(145 50% 48%);
+    --domain-lint-tint: hsl(90 50% 48%);
+    --domain-store-tint: hsl(40 75% 52%);
+    --domain-cli-tint: hsl(30 70% 55%);
+    --domain-inspect-tint: hsl(215 65% 52%);
+    --domain-inspector-tint: hsl(330 55% 58%);
+    --domain-internal-tint: hsl(250 35% 58%);
+    --domain-loop-tint: hsl(195 65% 50%);
+    --domain-serve-web-tint: hsl(200 75% 52%);
+    --domain-bench-tint: hsl(210 25% 55%);
+    --domain-grammar-tint: hsl(50 70% 50%);
+    --domain-index-tint: hsl(175 55% 48%);
+    --domain-config-tint: hsl(270 40% 60%);
+    --domain-release-ci-tint: hsl(5 60% 58%);
+    --domain-agent-experience-tint: hsl(280 55% 58%);
+
+    /* X-Ray dark-theme tokens */
+    --xr-bg:         #0d0f1a;
+    --xr-surface:    rgba(13, 15, 26, 0.88);
+    --xr-raised:     rgba(245, 234, 213, 0.04);
+    --xr-hairline:   rgba(245, 234, 213, 0.07);
+    --xr-hairline-s: rgba(245, 234, 213, 0.13);
+    --xr-text:       #f0e9d6;
+    --xr-text-2:     #7d7260;
+    --xr-text-3:     #454035;
+    --xr-accent:     #e8c96a;
+    --xr-grid:       rgba(240, 220, 160, 0.013);
+  }
+
+  .dark {
+    --bg-canvas: #09090b;
+    --bg-surface: #18181b;
+    --bg-raised: #27272a;
+    --bg-sunken: #09090b;
+    --border-default: #27272a;
+    --border-strong: #3f3f46;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #71717a;
+
+    --accent: #8b5cf6;
+    --accent-soft: #3b0764;
+    --accent-pinned: #fb7185;
+
+    --status-new: #d4d4d8;
+    --status-queued: #fcd34d;
+    --status-active: #6ee7b7;
+    --status-amended: #7dd3fc;
+    --status-retired: #71717a;
+    --status-draft: #71717a;
+    --status-unset: #52525b;
+
+    --edge-depends-on: #60a5fa;
+    --edge-extends: #c084fc;
+    --edge-cites: #5eead4;
+    --edge-references: #fbbf24;
+    --edge-targets: #f87171;
+    --edge-attaches: #a1a1aa;
+    --edge-composite: hsl(45 35% 55%);
+
+    --layer-l8-tint: #500724;
+    --layer-l7-tint: #172554;
+    --layer-l6-tint: #052e16;
+    --layer-l5-tint: #3b0764;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-text-primary font-sans text-sm antialiased;
+  }
+}
+
+/* X-Ray domain title — emphasized when the user's cursor is anywhere in the
+   domain's region (halo OR a node belonging to that domain). Driven by a
+   React-state class (.xr-domain-active) because the relationship "node
+   belongs to domain" isn't a DOM hierarchy fact, so CSS :hover alone can't
+   keep the title grown when the cursor crosses from halo to node. */
+.xr-domain-halo {
+  cursor: pointer;
+  transition: fill-opacity 200ms, stroke-opacity 200ms;
+}
+.xr-domain-title {
+  transition: font-size 200ms, opacity 200ms, letter-spacing 200ms;
+}
+.xr-domain-active .xr-domain-halo {
+  fill-opacity: 0.10;
+  stroke-opacity: 0.30;
+}
+.xr-domain-active .xr-domain-title {
+  font-size: 22px;
+  opacity: 1;
+  letter-spacing: 0.18em;
+}
+
+/* X-Ray edge flow — continuously visible gradient line with small transparent
+   gaps drifting along it from source (cool) to target (warm). Period must
+   be shorter than typical edge length so a gap is always crossing each path
+   (otherwise long-period gaps exit with dead time before the next enters,
+   reading as "stop and go"). Period 150 = 140 visible + 10 gap, below typical
+   edge length (~320) so ~2 gaps are visible per edge.
+   Sign: NEGATIVE dashoffset shifts the gap forward along the path direction
+   (source → target). Positive shifts it the wrong way. */
+@keyframes xr-edge-flow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -150; }
+}
+.xr-edge-flow {
+  animation: xr-edge-flow 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+  }
+}

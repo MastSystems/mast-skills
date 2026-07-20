@@ -1,0 +1,16 @@
+{
+  "component": {
+    "componentKind": "library",
+    "domain": "lang",
+    "id": "lang/Parser",
+    "name": "Parser",
+    "ports": [
+      "Active",
+      "Bailed",
+      "ParseError",
+      "parse",
+      "parse_str",
+      "parse_tokens"
+    ]
+  }
+}

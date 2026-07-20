@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 6b6fcc8c3a110e85ecc5371af25f188621458f1bac31a8ac941258be95a969e1 # shrinks to sf = SpecFile { header_fields: [], lang: "mast/2", spec_id: "a", spec_title: "AA0 ", status: "active", version: 1, version_set: false, extends_id: "", extends_min_version: 0, extends_has_version: false, extends_set: false, extends_pos: Pos { line: 0, col: 0 }, references: [], targets: [], deps: [], exports: [], exports_set: false, exports_pos: Pos { line: 0, col: 0 }, invariants: [], invariants_pos: Pos { line: 0, col: 0 }, defines: [], boundary: [], rules: [], lang_pos: Pos { line: 0, col: 0 }, spec_id_pos: Pos { line: 0, col: 0 }, status_pos: Pos { line: 0, col: 0 }, version_pos: Pos { line: 0, col: 0 }, references_pos: Pos { line: 0, col: 0 }, targets_pos: Pos { line: 0, col: 0 }, depends_pos: Pos { line: 0, col: 0 }, define_pos: Pos { line: 0, col: 0 }, boundary_pos: Pos { line: 0, col: 0 } }

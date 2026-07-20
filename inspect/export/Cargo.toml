@@ -1,0 +1,13 @@
+[package]
+name = "mast-inspect-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-internal-catalog-core = { path = "../../internal/catalog-core" }
+mast-lang-ast = { path = "../../lang/ast" }
+mast-store-export = { path = "../../store/export" }
+serde = { workspace = true }
+thiserror = { workspace = true }

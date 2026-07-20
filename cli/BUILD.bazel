@@ -1,0 +1,96 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Source-file filegroup consumed by `//schema:it`'s
+# `catalog_registry_totality` test, which recursively walks
+# `cli/src/` for `register_catalog_entries!` invocations and
+# explicit `<X as CatalogEntry>::read` references.
+filegroup(
+    name = "src_files",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//schema:__pkg__"],
+)
+
+rust_library(
+    name = "mast-cli",
+    srcs = glob(["src/**/*.rs"]),
+    # The `.graphql` files are the GraphQL *query documents* (`include_str!`'d in
+    # cli/src/lib.rs as the in-process query strings). ADR-009-A1 Phase 2 removed
+    # the `graphql_client` typed-codegen (cli/src/gql/mod.rs) and with it the
+    # `schema.graphql` compile-data; the bare query docs remain.
+    compile_data = glob(["src/gql/*.graphql"]),
+    crate_name = "mast_cli",
+    edition = "2021",
+    # This library compiles the clap `#[command(version)]` derive (cli/src/lib.rs),
+    # which bakes in this crate's CARGO_PKG_VERSION at compile time. rules_rust
+    # leaves CARGO_PKG_VERSION at 0.0.0 unless `version` is set, so the stamp MUST
+    # live on the library target — not only on the binaries that link it.
+    version = "0.19.0",  # x-release-please-version
+    visibility = ["//:cli_consumers"],
+    deps = [
+        "//bench:mast-bench",
+        "//cfg:mast-config",
+        "//index:mast-index",
+        "//inspect:mast-inspect",
+        "//internal/onboarding-core:mast-internal-onboarding-core",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/debug:mast-lang-debug",
+        "//lang/parser:mast-lang-parser",
+        "//lint:mast-lint",
+        "//store:mast-store",
+        "@crates//:clap",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+        "@crates//:toml",
+    ],
+)
+
+rust_test(
+    name = "mast-cli_test",
+    crate = ":mast-cli",
+    deps = [
+        # Card 2.1 (narrow waist): the `context::run_context_import` unit tests
+        # inject the real in-process GraphQL executor (dev-only — the library
+        # itself stays engine-free).
+        "//executor:mast-executor",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # Tests spawn `mast` as a subprocess via
+    # `mast_lang_testutil::mast_binary()`. The binary must be in
+    # runfiles for the helper to locate it; `cli_query::cli` and
+    # `cli_query::cite` also touch the workspace, so `mast.toml`,
+    # `mspec.schema`, and the spec corpus need to be mounted too.
+    data = [
+        "//:mast.toml",
+        "//:mspec.schema",
+        "//cmd/mast:mast",
+        "//specs:all",
+    ],
+    deps = [
+        ":mast-cli",
+        # Card 2.1 (narrow waist): the facade-routed write verbs
+        # (create/write/delete + context import) inject the real in-process
+        # GraphQL executor in their e2e tests (dev-only).
+        "//executor:mast-executor",
+        "//cfg:mast-config",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/parser:mast-lang-parser",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+        "//lint/schema:mast-lint-schema",
+        "//store:mast-store",
+        "@crates//:clap",
+        "@crates//:serde_json",
+        "@crates//:tempfile",
+    ],
+)

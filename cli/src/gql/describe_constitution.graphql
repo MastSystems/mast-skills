@@ -1,0 +1,21 @@
+query DescribeConstitution {
+  constitutions {
+    id
+    version
+    status
+    tiers {
+      name
+      position
+      rules
+    }
+    enforcingDomains {
+      domain
+      tier
+      certified
+      pending
+      waived
+      status
+    }
+    unenforcedDomains
+  }
+}

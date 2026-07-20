@@ -508,17 +508,26 @@ This is the most complex phase. It computes a per-spec staleness score from mult
 
 ##### Corpus-wide drift inventory (run first)
 
-Anchor rot is the dominant observed failure mode in spec corpora, and the stale-anchor findings are buried in the warning pile, so surface them as first-class numbers before the per-spec scoring:
+Anchor rot is the dominant observed failure mode in spec corpora, and the stale-anchor findings are buried in the warning pile, so surface them as first-class numbers before the per-spec scoring.
+
+Use `--format json` for reliable programmatic extraction — stable finding codes, not message-text grep:
 
 ```bash
-mast lint check . 2>/dev/null | grep -ciE "not found|does not exist"   # count of stale symbol/path anchors
-mast lint check . 2>/dev/null | grep -iE "not found|does not exist"    # the inventory itself -- list these in the report
-mast lint check . 2>/dev/null | grep -c "warning:"     # total warning count
+FINDINGS=$(mast lint check --format json . 2>/dev/null)
+
+# count of stale symbol/path anchors (stable codes, not text grep)
+echo "$FINDINGS" | jq '[.findings[] | select(.code | test("^(file-ref-path-missing|edge-proof-path-missing|header-path-not-found|file-ref-method-not-found)$"))] | length'
+
+# the inventory itself -- list these in the report
+echo "$FINDINGS" | jq -r '.findings[] | select(.code | test("^(file-ref-path-missing|edge-proof-path-missing|header-path-not-found|file-ref-method-not-found)$")) | "\(.file):\(.line): [\(.code)] \(.message)"'
+
+# total warning count (from the summary -- no counting lines)
+echo "$FINDINGS" | jq '.summary.warning'
 ```
 
-Linter phrasings differ across versions -- before trusting a zero, verify the grep pattern against one known finding phrasing (introduce a temporary broken anchor in a scratch copy, or read one missing-path diagnostic from the linter source).
+Anchor-rot finding codes: `file-ref-path-missing` (`@file=` path missing), `edge-proof-path-missing` (edge proof path missing), `header-path-not-found` (header path not found), `file-ref-method-not-found` (symbol not found in file). The `test(...)` pattern above matches all of them.
 
-Findings go to stdout; the `2>/dev/null` keeps shim and progress noise out of the grep. Report both counts as health metrics in their own right. The anchor-rot count is the drift inventory. The total warning count matters because warnings do not gate -- `mast lint check` exits 0 with hundreds of them -- so unchecked growth is the broken-windows inversion in progress. Record both counts in the report header so the next audit can diff against the last committed report. If a previous audit or committed report recorded either number, report the delta: growth in either is a finding even when every individual warning looks tolerable.
+Findings go to stdout; the `2>/dev/null` keeps shim and progress noise out. Report both counts as health metrics in their own right. The anchor-rot count is the drift inventory. The total warning count matters because warnings do not gate -- `mast lint check` exits 0 with hundreds of them -- so unchecked growth is the broken-windows inversion in progress. Record both counts in the report header so the next audit can diff against the last committed report. If a previous audit or committed report recorded either number, report the delta: growth in either is a finding even when every individual warning looks tolerable.
 
 ##### Staleness signals
 

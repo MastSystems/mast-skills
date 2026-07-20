@@ -1,0 +1,23 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lang-token",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lang_token",
+    edition = "2021",
+    visibility = ["//:lang_token_consumers"],
+)
+
+rust_test(
+    name = "mast-lang-token_test",
+    crate = ":mast-lang-token",
+)
+
+rust_test(
+    name = "token_test",
+    srcs = ["tests/token_test.rs"],
+    edition = "2021",
+    deps = [":mast-lang-token"],
+)

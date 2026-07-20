@@ -1,0 +1,190 @@
+(* Mast Spec Language Grammar — mast/3, march/1, march-types/1              *)
+(* The LIVE grammar the migration ships (`EBNF_V3`); tracks the parser.     *)
+(* mast/3: continuations + triple-quote retired — every multi-line value is *)
+(* a pipe_block.  MUST stay under 200 lines.  Dialect: ISO 14977 EBNF.      *)
+
+(* ─── Start symbol: one of three file kinds, dispatched by extension ──── *)
+file            = mspec_file | march_file | mtypes_file ;
+
+file_prefix     = header , { uses_statement } , [ preamble ] ;
+mspec_file      = file_prefix , [ rules_section ] , EOF ;
+march_file      = file_prefix , [ march_body ] , EOF ;
+mtypes_file     = file_prefix , [ mtypes_body ] , EOF ;
+
+(* ─── Header: key-value fields; `version:` defaults 1, `lang:` from ext. ─ *)
+header          = header_field , { header_field } ;
+header_field    = identifier , ":" , text_to_eol , newline ;
+
+(* ─── Preamble: shared across all kinds; all blocks optional, order        *)
+(* RELAXED (formatter canonicalizes).  mast/2 `Invariants` block retired —  *)
+(* invariants now live in rules_section as `Invariant I<n>`.               *)
+preamble        = { references_block | targets_block | depends_block
+                  | exports_block | define_block | boundary_block
+                  | tiers_block | compliance_block } ;
+
+(* ─── Preamble blocks ────────────────────────────────────────────────── *)
+references_block = "References" , newline , ref_entries ;
+targets_block    = "Targets" , newline , ref_entries ;
+ref_entries      = indent , ref_entry , newline ,
+                   { indent , ref_entry , newline } ;
+ref_entry        = "$" , identifier , file_ref ;
+file_ref         = "@file=" , file_path ,
+                   [ "#" , anchor_name | ":" , anchor_name ] ;
+
+(* Only `Depends on` — no aliases.  `version_constraint` is REQUIRED: the   *)
+(* parser rejects a bare dep id (`expected GTE, got NEWLINE`).              *)
+depends_block    = "Depends" , "on" , newline ,
+                   indent , dep_entry , newline ,
+                   { indent , dep_entry , newline } ;
+dep_entry        = identifier , version_constraint ;
+version_constraint = ">=" , integer ;
+
+exports_block    = "Exports" , newline ,
+                   indent , identifier , newline ,
+                   { indent , identifier , newline } ;
+
+(* Multi-line values are pipe_blocks; indented continuation lines rejected. *)
+define_block     = "Define" , newline , define_entry , { define_entry } ;
+define_entry     = indent , identifier , ":" ,
+                   ( text_to_eol , newline | pipe_block ) ;
+
+boundary_block   = "Boundary" , newline , boundary_entry , { boundary_entry } ;
+boundary_entry   = indent , ( "in" | "out" ) , ":" ,
+                   ( text_to_eol , newline | pipe_block ) ;
+
+(* Tiers partition rules only — invariants (I<n>) are excluded.           *)
+tiers_block      = "Tiers" , newline ,
+                   indent , tier_entry , newline ,
+                   { indent , tier_entry , newline } ;
+tier_entry       = identifier , ":" , tier_value ;
+tier_value       = "R*" | rule_list | ( identifier , "+" , rule_list ) ;
+rule_list        = rule_id_ref , { "," , rule_id_ref } ;
+rule_id_ref      = "R" , integer ;
+
+(* ─── Compliance block: replaces `certify-<C>:` / `enforces:` headers.    *)
+(* Multiple blocks allowed (one per constitution); parsed outside          *)
+(* PARSE_ORDER.  `.mspec` and `.march` blocks may carry pending/waive.      *)
+compliance_block = "Compliance" , identifier , newline ,
+                   { indent , compliance_attr , newline } ;
+compliance_attr  = ( "enforces" | "certified" | "pending" | "waive" ) , ":" , text_to_eol ;
+
+(* ─── Rules section: rules (R<n>) and invariants (I<n>) interleave ──── *)
+rules_section    = rules_entry , { rules_entry } ;
+rules_entry      = rule | invariant ;
+
+(* ─── Rule: R<n>[.name] with Given/When/Then and inline constraints ─── *)
+rule             = rule_header , [ cites_clause ] ,
+                   given_clause , [ when_clause ] , then_clause ;
+rule_header      = "Rule" , rule_id , [ status_chip ] , newline ;
+rule_id          = "R" , integer , [ "." , name_suffix ] ;
+name_suffix      = letter , { letter | digit | "-" | "_" } ;
+
+(* clause_body: single-line rule_text OR a multi-line pipe_block.           *)
+clause_body      = ( rule_text , newline ) | pipe_block ;
+given_clause     = indent , "Given" , clause_body ;
+when_clause      = indent , "When" , clause_body ;
+then_clause      = indent , "Then" , clause_body ,
+                   { constraint | open_marker } ;
+
+(* ─── Inline constraints: MUST / MUST NOT / SHOULD / MAY prefixes ─────── *)
+(* 2-indent key: value, optional normative.  Multi-line value = pipe_block; *)
+(* the retired triple-quote form is rejected by the parser.                 *)
+constraint       = indent , indent , [ normative ] , constraint_key , ":" ,
+                   ( text_to_eol , newline | pipe_block ) ;
+normative        = "MUST" , [ "NOT" ] | "SHOULD" , [ "NOT" ] | "MAY" ;
+open_marker      = indent , indent , "open" , ":" , text_to_eol , newline ;
+constraint_key   = dotted_key | identifier ;
+
+(* ─── Invariant: I<n>[.name] — always-holds, no Given/When/Then ──────── *)
+invariant        = invariant_header , invariant_text ,
+                   { constraint | open_marker } ;
+invariant_header = "Invariant" , invariant_id , [ status_chip ] , newline ;
+invariant_id     = "I" , integer , [ "." , name_suffix ] ;
+invariant_text   = indent , clause_body ;   (* single line OR pipe_block *)
+
+(* ─── Shared: status chips, citations, rule text ─────────────────────── *)
+status_chip      = "[" , chip_status , { binding } , "]" ;
+chip_status      = "pending" | "active" | "amended" | "retired" ;
+binding          = "$" , identifier | component_ref ;
+component_ref    = identifier , "." , identifier , [ "." , identifier ] ;
+
+(* Cites rules (2-part) or invariants (3-part); linker rejects bare `.I<n>`.*)
+cites_clause     = indent , "Cites" , cite_entry ,
+                   { "," , cite_entry } , newline ;
+cite_entry       = identifier , "." ,
+                   ( "R" , integer | "I" , integer , "." , name_suffix ) ;
+
+rule_text        = ( plain_text | placeholder ) , { plain_text | placeholder } ;
+placeholder      = "{" , identifier , { "." , identifier } , "}" ;
+
+(* Reserved constraint keys: `success.<name>:`, `invariant.<name>:`.        *)
+dotted_key       = identifier , "." , identifier ;
+
+(* ─── L6 (.march): components, directed edges, edge debt ─────────────── *)
+march_body       = { component_decl | edges_block } ;
+
+component_decl   = component_kind , identifier ,
+                   [ "extends" , identifier ] , newline ,
+                   { component_attr } ;
+component_kind   = identifier ;
+component_attr   = indent , ( port_attr | expose_attr | composes_attr ) ;
+port_attr        = "port" , ":" , text_to_eol , newline ;
+expose_attr      = "expose" , ":" , text_to_eol , newline ;
+composes_attr    = "composes" , ":" , identifier ,
+                   { "," , identifier } , newline ;
+
+edges_block      = "Edges" , newline , edge_line , { edge_line } ;
+edge_line        = indent , "edge" , identifier , ":" ,
+                   identifier , arrow_form , identifier ,
+                   [ edge_proof ] , { edge_debt } , newline ,
+                   [ indent , indent , "reason" , ":" , text_to_eol , newline ] ;
+arrow_form       = "-" , "[" , [ identifier ] , "]" , arrow ;
+edge_proof       = file_ref | ( "note" , ":" , text_to_eol ) ;
+
+(* Edge debt `!<type>[(status)]`: closed vocab, status defaults `ack`.      *)
+(* `reason:` (grammar-optional above) is lint-REQUIRED for generic `!debt`. *)
+edge_debt        = "!" , debt_type , [ "(" , debt_status , ")" ] ;
+debt_type        = "bypass" | "dep-inversion" | "dup-path" | "overreach" | "debt" ;
+debt_status      = "ack" | "pending" | "resolved" ;
+
+(* ─── uses statement: layer-agnostic line-level import ───────────────── *)
+uses_statement   = "uses" , "{" , uses_entries , "}" ,
+                   "from" , identifier , newline ;
+uses_entries     = uses_entry , { "," , uses_entry } ;
+uses_entry       = uses_kind , ":" , identifier ;
+uses_kind        = "component" | "edge" | "edge-type"
+                 | "rule" | "define" | "spec" ;
+
+(* ─── L5 (.mtypes): edge/component-type vocabulary ──────────────────── *)
+mtypes_body      = { edge_types_block | component_types_block } ;
+
+edge_types_block = "EdgeTypes" , newline ,
+                   edge_type_decl , { edge_type_decl } ;
+edge_type_decl   = indent , "edge-type" , identifier , newline ,
+                   { indent , indent , edge_type_attr } ;
+edge_type_attr   = identifier , ":" , text_to_eol , newline ;
+
+component_types_block = "ComponentTypes" , newline ,
+                        component_type_decl , { component_type_decl } ;
+component_type_decl   = indent , "component-type" , identifier , newline ,
+                        { indent , indent , component_type_attr } ;
+component_type_attr   = identifier , ":" , text_to_eol , newline ;
+
+(* ─── Terminals ──────────────────────────────────────────────────────── *)
+identifier       = letter , { letter | digit | "_" | "-" } ;
+anchor_name      = ( any_char - whitespace ) , { any_char - whitespace } ;
+file_path        = ( any_char - whitespace ) , { any_char - whitespace } ;
+text_to_eol      = ( any_char - newline ) , { any_char - newline } ;
+(* Verbatim multi-line value: a run of `| <body>` lines under a `key:` line;*)
+(* lexer strips `<indent>| ` framing; pipe_line indent = anchor depth + 1.  *)
+pipe_block       = newline , pipe_line , { pipe_line } ;
+pipe_line        = indent , { indent } , "|" , [ " " , text_to_eol ] , newline ;
+integer          = digit , { digit } ;
+indent           = "  " ;
+letter           = "a".."z" | "A".."Z" ;
+digit            = "0".."9" ;
+plain_text       = text_char , { text_char } ;
+text_char        = any_char - ( "{" | "}" | "[" | "]" | "$" | newline ) ;
+newline          = "\n" ;
+whitespace       = " " | "\t" ;
+arrow            = "->" ;

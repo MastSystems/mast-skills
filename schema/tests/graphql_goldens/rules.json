@@ -1,0 +1,6122 @@
+{
+  "rules": [
+    {
+      "constraintCount": 0,
+      "normativePrefix": null,
+      "ruleId": 16,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 0,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "prose-width",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 0,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "prose-width",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 0,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 0,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MAY",
+      "ruleId": 4,
+      "specId": "context-render",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MAY",
+      "ruleId": 5,
+      "specId": "context-render",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MAY",
+      "ruleId": 8,
+      "specId": "context-render",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "presentation-layer",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "inspector",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "lint-per-file",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "cli-command-tree",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 24,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 25,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-load",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-sci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "cli-command-tree",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-per-file-extends",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "inspector",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-per-file-chips",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lint-per-file-chips",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-per-file-chips",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "presentation-layer",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "mast-governance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "lang-ast",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 13,
+      "specId": "lint-linker-verify",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 14,
+      "specId": "lint-linker-verify",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "cmd-mast-entrypoint",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 1,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "spec-access",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "spec-access-enforcement",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 10,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 11,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 11,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "spec-access-enforcement",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 11,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "spec-access",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 11,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 11,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 12,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 12,
+      "normativePrefix": "MUST",
+      "ruleId": 28,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 12,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "spec-access",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 12,
+      "normativePrefix": null,
+      "ruleId": 24,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 12,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 13,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 13,
+      "normativePrefix": "MUST",
+      "ruleId": 27,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 13,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 15,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 15,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 15,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 17,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "custom-headers",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 18,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "grammar-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-linker-graph",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-per-file-rule-ids",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "claude-plugin",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lang-sci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lang-parser",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lang-parser",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-linker-graph",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "prose-width",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 27,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "agent-onboarding",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "grammar-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-token",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-per-file-extends",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 30,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 33,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cli-command-tree",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-format",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-token",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-link",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-linker-graph",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "cli-debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "grammar-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-format",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-link",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-linker-graph",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "serve-daemon",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 17,
+      "specId": "lang-march",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "cmd-mast-entrypoint",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "sig",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "sig",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "debug",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "sig",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "sig",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 2,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "agent-onboarding",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "agents-import",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "blueprint-patterns",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cli-command-tree",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cli-debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "context-render",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-sci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-token",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-per-file-chips",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-per-file-extends",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-testing",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "prose-width",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "sig",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "index-discovery",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "cli-debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "grammar-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-load",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-per-file-chips",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-per-file-rule-ids",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-testing",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "sig",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "manager-transact",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 24,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 26,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 27,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 28,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 28,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 29,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cli-command-tree",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cli-debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cli-schema-client",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "context-render-layout",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-link",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-linker-graph",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-per-file-chips",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-per-file-rule-ids",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-reserved-prefixes",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 31,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "agent-onboarding",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cli-ci",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cli-schema-client",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-load",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-per-file-extends",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-load",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-per-file-chips",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "mast-config",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "grammar-contract",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "agent-onboarding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "cli-fmt",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "context-render",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "diagnostic-surface",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lint-check",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "cli-fmt",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "cli-fmt",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": "SHOULD",
+      "ruleId": 10,
+      "specId": "onboarding-testbed",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "cmd-mast-entrypoint",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 13,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "lint-reserved-prefixes",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "build-topology",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "index-discovery",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "claude-plugin",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 3,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "lang-sci",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cli-schema-client",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "context-onboard",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "context-render-layout",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-load",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lint-reserved-prefixes",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "onboarding-testbed",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "lang-lexer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "projection-schema",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "gov-compliance",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "agent-onboarding",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "presentation-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 24,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 25,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 26,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-testutil",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "prose-width",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "spec-graduate",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cli-debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "grammar-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-per-file-chips",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "skill-suite",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "presentation-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lsp-adapter",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 12,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 15,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 4,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "build-topology",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 4,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "debug",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "serve-daemon",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "persist-layer",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-sci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "build-topology",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "data-plane",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "claude-code",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "context-render",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-per-file-extends",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "mast-config",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "spec-graduate",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "manager-transact",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 24,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 25,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 29,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "context-render",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "presentation-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "serve-daemon",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 32,
+      "specId": "rust-rewrite",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "context-onboard",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "mast-config",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "serve-daemon",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "spec-access",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "context-onboard",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "inspector",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "serve-daemon",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "context-render",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "mast-config",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "prose-width",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "serve-daemon",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "gov-compliance",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "persist-layer",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "presentation-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "diagnostic-surface",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "doctor",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "lint-kind-dispatch",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 11,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 11,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 13,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 14,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 17,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 22,
+      "specId": "manager-transact",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "lint-linker-phases",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 5,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "release-conventions",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "spec-access",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "build-topology",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "gov-constitution",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "lang-format",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 17,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "agents-import",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "claude-plugin",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "cli-schema-client",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "context-onboard",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-sci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "serve-daemon",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 20,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 21,
+      "specId": "data-plane",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "data-plane",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 23,
+      "specId": "manager-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "agents-import",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "context-onboard",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-parser",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "agents-import",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "agent-onboarding",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "gov-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lint-per-file",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "build-topology",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "gov-domain-enforcement",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "serve-daemon",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 12,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "build-topology",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 26,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 3,
+      "specId": "mast-config",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 5,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 6,
+      "specId": "claude-code",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 6,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "ci-gates",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "spec-graduate",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 12,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "gov-cli",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 13,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 14,
+      "specId": "projection-schema",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 15,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lang-token",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "lsp-adapter",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "cli-api-contract",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 26,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "design-lifecycle",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "env",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "presentation-layer",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "agents-import",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "presentation-layer",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "claude-code",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": null,
+      "ruleId": 15,
+      "specId": "cli-api-contract",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": null,
+      "ruleId": 2,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": null,
+      "ruleId": 7,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": null,
+      "ruleId": 8,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 7,
+      "normativePrefix": null,
+      "ruleId": 9,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "claude-plugin",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "lint-linker-verify",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "data-plane",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 19,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "context-render-layout",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "projection-schema",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 2,
+      "specId": "spec-access",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "lang-ast",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 3,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 4,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "custom-headers",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 5,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 7,
+      "specId": "cli-ci",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "serve-daemon",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 8,
+      "normativePrefix": null,
+      "ruleId": 14,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "diagnostic-surface",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 1,
+      "specId": "subagent-contract",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 10,
+      "specId": "cites",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "data-plane",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 11,
+      "specId": "persist-layer",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 16,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 18,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 22,
+      "specId": "lang-march",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 25,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 6,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 8,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": "MUST",
+      "ruleId": 9,
+      "specId": "corpus-graph-unification",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "cli-api-contract",
+      "status": "AMENDED"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": null,
+      "ruleId": 1,
+      "specId": "mast-config",
+      "status": "ACTIVE"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": null,
+      "ruleId": 10,
+      "specId": "mast-loop",
+      "status": "RETIRED"
+    },
+    {
+      "constraintCount": 9,
+      "normativePrefix": null,
+      "ruleId": 16,
+      "specId": "cli-api-contract",
+      "status": "AMENDED"
+    }
+  ]
+}

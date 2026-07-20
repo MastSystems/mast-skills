@@ -1,0 +1,120 @@
+spec: inspector
+title: L6 architecture for the mast-inspector process domain: GitHub Actions spec compliance certification agent with anchor writing, chip transitions, and fork PR degradation
+status: pending
+version: 1
+
+uses { component:Lint, component:Spec } from cli
+uses { component:Check } from lint
+uses { component:Graduate, component:Scope } from inspect
+uses { component:Corpus } from store
+uses { component:PrMergeEvent } from release-ci
+
+Compliance mast-governance
+  enforces: baseline
+  pending: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+gateway PullRequestEvent
+  port: pull_request
+  expose: pull-request
+
+gateway PullRequestTargetEvent
+  port: pull_request_target
+  port: labeled
+  expose: pull-request-target
+
+coordinator InspectorAction
+  port: mast_inspector_workflow
+  port: concurrency_group
+  expose: mast-inspector
+
+library InspectorPrompt
+  port: inspector_prompt
+  expose: mast-inspector-prompt
+
+validator SkipPolicy
+  port: mast_skip
+  port: mast_skip_certify
+  port: job_level_if
+  expose: skip-policy
+
+validator LoopGuard
+  port: actor_bot_check
+  port: latest_commit_author_check
+  port: agent_prompt_verify
+  expose: loop-guard
+
+scanner ScopeFilter
+  port: spec_inventory
+  port: changed_files
+  port: file_match
+  port: path_normalization
+  port: new_mspec_inclusion
+  port: label_inference
+  expose: scope-filter
+
+validator VerdictEngine
+  port: compliance_verdict
+  port: verdict_values
+  port: constraint_eval
+  port: lint_scope
+  expose: verdict-engine
+
+adapter PrComment
+  port: hidden_marker
+  port: update_not_duplicate
+  port: multi_spec_section
+  port: verdict_table
+  port: summary_checklist
+  expose: pr-comment
+
+coordinator CertificationEngine
+  port: certification
+  port: code_anchor
+  port: status_chip
+  port: chip_transition
+  port: alias_convention
+  port: validation_gate
+  port: no_mixed_new
+  port: idempotent_anchors
+  expose: certification
+
+adapter ApprovalGate
+  port: pr_review_approve
+  port: approval_gate
+  expose: approval-gate
+
+validator ForkPolicy
+  port: fork_pr
+  port: no_secret_exposure
+  port: label_only_target
+  port: pull_request_target_permissions
+  port: label_authorization_model
+  port: no_fork_secret_forwarding
+  port: fork_no_push
+  expose: fork-policy
+
+Edges
+  edge e1: PullRequestEvent -[Triggers]-> InspectorAction note: pending R11; the pull_request event will trigger the inspector job
+  edge e2: PullRequestTargetEvent -[Triggers]-> InspectorAction note: pending R11; pull_request_target labeled event triggers the inspector via R2 inference_order
+  edge e3: InspectorAction -[Reads]-> InspectorPrompt note: pending R11; the agent step will read the prompt file from the repo
+  edge e4: InspectorAction -[Reads]-> SkipPolicy note: pending R11; the job-level if condition will read the mast:skip label per inspector R9 job_level
+  edge e5: InspectorAction -[Reads]-> LoopGuard note: pending R11; the actor/latest-commit-author checks fire before the agent runs per inspector R11 defense_in_depth
+  edge e6: InspectorAction -[Triggers]-> ScopeFilter note: pending R11; the agent invokes scope-filter logic per inspector R1 to compute file_match across the spec_inventory
+  edge e7: ScopeFilter -[Triggers]-> VerdictEngine note: agent-internal (pending R11); per-spec verdict evaluation per inspector R3 follows scope filtering
+  edge e8: VerdictEngine -[Triggers]-> PrComment note: agent-internal (pending R11); the verdict engine emits the PR comment per inspector R4
+  edge e9: VerdictEngine -[Triggers]-> CertificationEngine note: agent-internal (pending R11); certification fires only when verdicts are Satisfied/Not applicable per inspector R5
+  edge e10: CertificationEngine -[Triggers]-> ApprovalGate note: agent-internal (pending R11); gh pr review --approve runs after certification per inspector R6
+  edge e11: ScopeFilter -[Reads]-> Corpus @file=inspect/src/lib.rs#scope
+  edge e12: ScopeFilter -[Imports]-> Scope @file=cli/src/inspect.rs#mast_inspect::scope
+  edge e13: VerdictEngine -[Triggers]-> Lint note: agent-internal call (pending R11); mast lint check runs per-spec per inspector R3 lint_scope
+  edge e14: VerdictEngine -[Imports]-> Check note: agent-internal call (pending R11); the agent shells out rather than importing the Rust API
+  edge e15: CertificationEngine -[Triggers]-> Lint note: agent-internal call (pending R11); mast lint fmt --write and mast lint check per inspector R5 validation_gate
+  edge e16: CertificationEngine -[Triggers]-> Spec note: agent-internal call (pending R11); mast spec patch writes anchor entries during certification per inspector R5
+  edge e17: CertificationEngine -[Writes]-> Corpus @file=cli/src/spec.rs#run_spec_patch
+  edge e18: CertificationEngine -[Imports]-> Graduate @file=cli/src/inspect.rs#mast_inspect::graduate
+  edge e19: ForkPolicy -[Triggers]-> PrComment note: agent-internal (pending R11); fork PRs receive a copy-pasteable comment per inspector R8
+  edge e20: ForkPolicy -[Triggers]-> CertificationEngine note: agent-internal (pending R11); fork_no_push suppresses certification on fork PRs per inspector R8 fork_no_push
+  edge e21: SkipPolicy -[Triggers]-> CertificationEngine note: agent-internal (pending R11); mast:skip-certify suppresses only the certification phase per inspector R10
+  edge e22: PrComment -[Writes]-> PullRequestEvent note: pending R11; gh pr comment creates/updates the PR comment via the hidden_marker per inspector R4 update_not_duplicate
+  edge e23: ApprovalGate -[Writes]-> PullRequestEvent note: pending R11; gh pr review --approve writes the PR review state per inspector R6
+  edge e24: InspectorAction -[Connects]-> PrMergeEvent note: pending R11; inspector APPROVE review is a merge gate; fires downstream release-ci workflows

@@ -1,0 +1,579 @@
+{
+  "pendingRules": [
+    {
+      "ruleId": 1,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "spec-access-enforcement",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "subagent-contract",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 1,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 10,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 10,
+      "specId": "onboarding-testbed",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 10,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 10,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 10,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 11,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 11,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 11,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 12,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 12,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 13,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 13,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 14,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 14,
+      "specId": "projection-schema",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 14,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 15,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 15,
+      "specId": "projection-schema",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 15,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 16,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 17,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 18,
+      "specId": "gov-compliance",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 18,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 19,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "claude-plugin",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "spec-access-enforcement",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 2,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 20,
+      "specId": "manager-transact",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 20,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 21,
+      "specId": "data-plane",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 21,
+      "specId": "manager-transact",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 21,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 22,
+      "specId": "data-plane",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 22,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "context-render-layout",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "inspector-certification",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 3,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "next-projection",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 4,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "blueprint-patterns",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "corpus-encoding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 5,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "foreign-blind-eval",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 6,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "agent-onboarding",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "diagnostic-surface",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 7,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "claude-plugin",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "cli-fmt",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "diagnostic-surface",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "lsp-adapter",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "march-typing",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 8,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "cli-fmt",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "inspector",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "mast-bot-automation",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "op-core",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "type-reflexes",
+      "status": "PENDING"
+    },
+    {
+      "ruleId": 9,
+      "specId": "web-frontend",
+      "status": "PENDING"
+    }
+  ]
+}

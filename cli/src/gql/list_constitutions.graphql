@@ -1,0 +1,16 @@
+query ListConstitutions {
+  constitutions {
+    id
+    title
+    version
+    status
+    tiers {
+      name
+      ruleCount
+    }
+    certifiedCount
+    pendingCount
+    unclaimedCount
+    governedCount
+  }
+}

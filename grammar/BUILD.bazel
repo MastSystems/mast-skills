@@ -1,0 +1,31 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-grammar",
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = [
+        "spec-v3.ebnf",
+        "spec.ebnf",
+    ],
+    crate_name = "mast_grammar",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+)
+
+rust_test(
+    name = "mast-grammar_test",
+    crate = ":mast-grammar",
+)
+
+rust_test(
+    name = "line_cap",
+    srcs = ["tests/line_cap.rs"],
+    compile_data = [
+        "spec-v3.ebnf",
+        "spec.ebnf",
+    ],
+    edition = "2021",
+    deps = [":mast-grammar"],
+)

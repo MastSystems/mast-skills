@@ -1,0 +1,11 @@
+[package]
+name = "mast-lint-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-lang-ast = { path = "../../lang/ast" }
+mast-lint-schema = { path = "../../lint/schema" }
+serde = { workspace = true }

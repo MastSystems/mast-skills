@@ -1,0 +1,18 @@
+query DescribeComponent($domain: DomainId!, $name: String!) {
+  component(args: { domain: $domain, name: $name }) {
+    domain
+    name
+    componentKind
+    extends
+    ports
+    exposes
+    inboundConnections {
+      domain
+      name
+    }
+    outboundConnections {
+      domain
+      name
+    }
+  }
+}

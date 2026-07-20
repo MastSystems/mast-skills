@@ -1,0 +1,11 @@
+[package]
+name = "mast-config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-internal-utils = { path = "../internal/utils" }
+toml.workspace = true
+thiserror = { workspace = true }

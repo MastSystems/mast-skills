@@ -1,0 +1,23 @@
+[package]
+name = "mast-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "mast-server"
+path = "src/main.rs"
+
+# ADR-009 D2 / build-topology v12 R14 (cmd_server_topology): the PURE daemon
+# binary links only {stdlib, clap, mast-serve, mast-lsp}. The corpus read/write
+# stack (mast-cli), GraphQL projection (mast-schema, async-graphql), and corpus
+# build (mast-lint, mast-inspect, mast-store) are the thin `mast` client's job —
+# they arrive transitively (if at all) via mast-serve, never as direct edges.
+[dependencies]
+clap.workspace = true
+mast-lsp = { path = "../../lsp" }
+mast-serve = { path = "../../serve" }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../../lang/testutil" }

@@ -1,0 +1,27 @@
+[package]
+name = "mast-executor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "mast_executor"
+path = "src/lib.rs"
+
+[dependencies]
+async-graphql = { workspace = true }
+serde_json.workspace = true
+# ADR-009-A1 Phase 2: the quarantine crate where `mast-schema` + async-graphql
+# + the engine crates meet, behind the `mast_cli::InProcessExec` `dyn Fn` seam.
+# `cmd/mast` links only `{mast-cli, mast-executor}`; this crate owns the
+# in-process GraphQL executor body (in_process / write_persist / schema_dump).
+mast-inspect = { path = "../inspect" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lint = { path = "../lint" }
+mast-manager-core = { path = "../manager/core" }
+mast-schema = { path = "../schema" }
+mast-store = { path = "../store" }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../lang/testutil" }

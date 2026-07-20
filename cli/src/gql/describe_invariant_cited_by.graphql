@@ -1,0 +1,15 @@
+query DescribeInvariantCitedBy($spec: String!) {
+  listInvariants(filter: { spec: $spec }) {
+    specId
+    invId
+    name
+    citedBy {
+      citingSpec
+      citingRule
+      targetSpec
+      targetRule
+      targetKind
+      targetName
+    }
+  }
+}

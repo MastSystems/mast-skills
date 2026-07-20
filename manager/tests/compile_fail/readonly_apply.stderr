@@ -1,0 +1,5 @@
+error[E0599]: no method named `persist_mutation` found for reference `&Repository<ReadOnly>` in the current scope
+  --> tests/compile_fail/readonly_apply.rs:13:18
+   |
+13 |     let _ = repo.persist_mutation(&());
+   |                  ^^^^^^^^^^^^^^^^ method not found in `&Repository<ReadOnly>`

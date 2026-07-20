@@ -1,0 +1,38 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Pure functional core for the public-mirror leak + integrity gate. The checks
+# here are total and side-effect-free, so they unit-test without git/copybara.
+rust_library(
+    name = "mast-tools-verify-mirror",
+    srcs = ["src/lib.rs"],
+    crate_name = "mast_tools_verify_mirror",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:regex",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+        "@crates//:toml",
+    ],
+)
+
+# Imperative shell: runs the test_local copybara workflow into throwaway repos
+# and delegates every pass/fail decision to the library.
+#   bazel run //tools/verify-mirror -- (COPYBARA_BIN / MIRROR_* via env)
+rust_binary(
+    name = "verify-mirror",
+    srcs = ["src/main.rs"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [":mast-tools-verify-mirror"],
+)
+
+# Pure-logic tests -- ride the standard `bazel test //...` sweep, no git needed.
+rust_test(
+    name = "it",
+    srcs = ["tests/it.rs"],
+    edition = "2021",
+    deps = [":mast-tools-verify-mirror"],
+)

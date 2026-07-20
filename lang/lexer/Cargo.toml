@@ -1,0 +1,15 @@
+[package]
+name = "mast-lang-lexer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-lang-ast = { path = "../ast" }
+mast-lang-token = { path = "../token" }
+
+[dev-dependencies]
+mast-lang-ast = { path = "../ast" }
+mast-lang-token = { path = "../token" }
+rstest = { workspace = true }

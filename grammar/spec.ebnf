@@ -1,0 +1,167 @@
+(* Mast Spec Language Grammar — mast/2 + mast/3, march/1, march-types/1 *)
+(* FROZEN historical reference (`EBNF`).  The LIVE grammar that tracks the *)
+(* parser is grammar/spec-v3.ebnf (`EBNF_V3`); prefer it for new work.  This *)
+(* file predates the compliance_block + edge_debt surface and does NOT model *)
+(* them by design — it documents the mast/2 baseline plus the pipe_block *)
+(* migration.  mast/3: continuations retired; every multi-line prose value *)
+(* is a pipe_block.  Constraint: this file MUST stay under 200 lines. *)
+(* Dialect: ISO 14977 EBNF. Constraint keys are grammar-open. *)
+
+(* --- Start symbol: one of three file kinds, dispatched by extension --- *)
+file          = mspec_file | march_file | mtypes_file ;
+
+mspec_file    = header , { uses_statement } , [ preamble ] , [ rules ] , EOF ;
+march_file    = header , { uses_statement } , [ preamble ] , [ march_body ] , EOF ;
+mtypes_file   = header , { uses_statement } , [ preamble ] , [ mtypes_body ] , EOF ;
+
+(* Backward-compatible alias: existing references treat spec_file as the L7 form. *)
+spec_file     = mspec_file ;
+
+(* --- Header: generic key-value fields, one per line --- *)
+header        = header_field , { header_field } ;
+header_field  = identifier , ":" , text_to_eol , newline ;
+
+(* --- Preamble: shared across all three file kinds, all optional, strict order --- *)
+preamble      = [ references_block ] , [ targets_block ]
+              , [ depends_block ]
+              , [ exports_block ] , [ define_block ]
+              , [ boundary_block ] , [ tiers_block ] , [ invariants_block ] ;
+
+tiers_block   = "Tiers" , newline ,
+                indent , tier_entry , newline ,
+                { indent , tier_entry , newline } ;
+tier_entry    = identifier , ":" , tier_value ;
+tier_value    = wildcard | rule_list | additive_list ;
+wildcard      = "R*" ;
+rule_list     = rule_id , { "," , rule_id } ;
+additive_list = identifier , "+" , rule_list ;
+
+references_block = "References" , newline , ref_entries ;
+targets_block    = "Targets" , newline , ref_entries ;
+ref_entries      = indent , ref_entry , newline , { indent , ref_entry , newline } ;
+ref_entry        = "$" , identifier , file_ref ;
+file_ref         = "@file=" , file_path , [ "#" , anchor_name | ":" , anchor_name ] ;
+
+depends_block    = "Depends" , "on" , newline ,
+                   indent , dep_entry , newline , { indent , dep_entry , newline } ;
+dep_entry        = identifier , version_constraint ;
+version_constraint = ">=" , integer ;
+
+exports_block    = "Exports" , newline ,
+                   indent , identifier , newline , { indent , identifier , newline } ;
+
+define_block     = "Define" , newline , define_entry , { define_entry } ;
+define_entry     = indent , identifier , ":" , ( text_to_eol , newline | pipe_block ) ;
+
+boundary_block   = "Boundary" , newline , boundary_entry , { boundary_entry } ;
+boundary_entry   = indent , ( "in" | "out" ) , ":" , ( text_to_eol , newline | pipe_block ) ;
+
+(* Preamble Invariants: spec-wide assertions; value may be pipe_block or inline. *)
+invariants_block = "Invariants" , newline , invariant_preamble , { invariant_preamble } ;
+invariant_preamble = indent , rule_text , newline
+                   | indent , rule_text , ":" , ( text_to_eol , newline | pipe_block ) ;
+
+(* --- L7 (.mspec): named Given/When/Then rule triples and rules-section invariants --- *)
+rules         = ( rule | invariant_i_block ) , { rule | invariant_i_block } ;
+rule          = rule_header , [ cites_clause ] , given_clause , [ when_clause ] , then_clause ;
+rule_header   = "Rule" , rule_id , [ status_chip ] , newline ;
+rule_id       = "R" , integer ;
+
+(* Invariant I<n>: spec-wide assertion; body is a bare pipe_block (clause-style), plain prose, or a keyed value. lang-sci R2/R11. *)
+invariant_i_block = "Invariant" , invariant_id , [ status_chip ] ,
+                    ( pipe_block | newline , indent , rule_text , newline
+                    | newline , indent , rule_text , ":" , ( text_to_eol , newline | pipe_block ) ) ;
+(* mast/3: the dotted name is optional -- a bare "I<n>" invariant id is valid (parity with rule_id). *)
+invariant_id  = "I" , integer , [ "." , identifier ] ;
+given_clause  = indent , "Given" , clause_body ;
+then_clause   = indent , "Then" , clause_body , { constraint | open_marker } ;
+when_clause   = indent , "When" , clause_body ;
+clause_body   = ( rule_text , newline ) | pipe_block ;
+cites_clause  = indent , "Cites" , cite_entry , { "," , cite_entry } , newline ;
+cite_entry    = identifier , "." , ( "R" , integer | "I" , integer , "." , identifier ) ;
+
+status_chip   = "[" , rule_status , { "$" , identifier } , "]" ;
+rule_status   = "pending" | "active" | "amended" | "retired" ;
+
+rule_text     = ( plain_text | placeholder | code_span ) , { plain_text | placeholder | code_span } ;
+(* R11 grammar_extension: N dotted segments, one identifier plus zero-or-more ".ident". *)
+placeholder   = "{" , identifier , { "." , identifier } , "}" ;
+(* code_span: backtick-delimited inline code; `[`/`]` inside are prose, not terminators. *)
+code_span     = "`" , { any_char - ( "`" | newline ) } , "`" ;
+
+constraint    = indent , indent , [ normative ] , ( dotted_key | identifier ) , ":" ,
+                ( text_to_eol , newline | pipe_block ) ;
+normative     = "MUST" | "MUST" , "NOT" | "SHOULD" | "SHOULD" , "NOT" | "MAY" ;
+open_marker   = indent , indent , "open" , ":" , text_to_eol , newline ;
+
+(* --- L6 (.march): components and directed edges --- *)
+(* march-typing: the first identifier in a component declaration is the
+   component-kind keyword; `component` is the generic fallback. *)
+march_body    = { component_decl | edges_block } ;
+
+component_decl = component_kind , identifier , [ "extends" , identifier ] , newline ,
+                 { component_attr } ;
+component_kind = identifier ;
+component_attr = indent , ( port_attr | expose_attr | composes_attr ) ;
+port_attr      = "port" , ":" , text_to_eol , newline ;
+expose_attr    = "expose" , ":" , text_to_eol , newline ;
+composes_attr  = "composes" , ":" , identifier , { "," , identifier } , newline ;
+
+edges_block    = "Edges" , newline , edge_line , { edge_line } ;
+edge_line      = indent , "edge" , identifier , ":" ,
+                 identifier , arrow_form , identifier , [ edge_proof ] , newline ;
+(* R8 directed_arrow / single_type_token: type slot is one identifier OR empty. *)
+arrow_type     = identifier | (* empty *) ;
+arrow_form     = "-" , "[" , arrow_type , "]" , arrow ;
+(* R23 edge_proof: source-link OR free-form justification. *)
+edge_proof     = file_ref | ( "note" , ":" , text_to_eol ) ;
+
+(* --- R24 uses_statement: layer-agnostic line-level import. The `kind`
+   slot is a closed set; the lint validator rejects any other literal. *)
+uses_statement = "uses" , "{" , uses_entries , "}" , "from" , identifier , newline ;
+uses_entries   = uses_entry , { "," , uses_entry } ;
+uses_entry     = uses_kind , ":" , identifier ;
+uses_kind      = "component" | "edge" | "edge-type" | "rule" | "define" | "spec" ;
+
+(* --- L5 (.mtypes): edge/component-type vocabulary and optional default --- *)
+mtypes_body   = { edge_types_block | component_types_block } ;
+
+edge_types_block = "EdgeTypes" , newline , edge_type_decl , { edge_type_decl } ;
+edge_type_decl   = indent , "edge-type" , identifier , newline ,
+                   { indent , indent , edge_type_attr } ;
+edge_type_attr   = identifier , ":" , text_to_eol , newline ;
+
+component_types_block = "ComponentTypes" , newline , component_type_decl , { component_type_decl } ;
+component_type_decl   = indent , "component-type" , identifier , newline ,
+                        { indent , indent , component_type_attr } ;
+component_type_attr   = identifier , ":" , text_to_eol , newline ;
+
+(* `default-edge-type:` is an OPTIONAL header field whose value names a declared
+   edge-type. It is matched by the generic `header_field` production above; the
+   token sequence is `identifier ":" text_to_eol newline` with the identifier
+   spelled `default-edge-type`. *)
+
+(* --- Terminals --- *)
+identifier    = letter , { letter | digit | "_" | "-" } ;
+anchor_name   = ( any_char - whitespace ) , { any_char - whitespace } ;
+dotted_key    = identifier , "." , identifier ;            (* reserved: success.x, invariant.x *)
+file_path     = ( any_char - whitespace ) , { any_char - whitespace } ;
+text_to_eol   = ( any_char - newline ) , { any_char - newline } ;
+(* Verbatim multi-line value: run of `| <body>` lines following a `key:` line.
+   Lexer strips `<indent>| ` framing; bodies joined with newlines → PIPE_STRING.
+   Anchor+1 indent law (lang-sci R2): a pipe_line indent MUST equal the anchor
+   depth plus 1 exactly; the lexer MUST reject a `|` line at any other depth. *)
+pipe_block    = newline , pipe_line , { pipe_line } ;
+pipe_line     = indent , { indent } , "|" , [ " " , text_to_eol ] , newline ;
+integer       = digit , { digit } ;
+indent        = "  " ;
+letter        = "a".."z" | "A".."Z" ;
+digit         = "0".."9" ;
+plain_text    = ( any_char - ( "{" | "}" | "[" | "]" | "$" | newline ) ) ,
+                { any_char - ( "{" | "}" | "[" | "]" | "$" | newline ) } ;
+newline       = "\n" ;
+whitespace    = " " | "\t" ;
+(* `arrow` is a lexer-supplied terminal corresponding to the two-character
+   sequence "->" (the ARROW token contributed by lang-march R8 lexer_extension);
+   matched by the lexer with longest-match precedence over identifier. *)
+arrow         = "->" ;

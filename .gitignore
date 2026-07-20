@@ -1,0 +1,25 @@
+.claude/worktrees/
+.claude/settings.local.json
+target/
+.cp-test.jsonl
+.claude/scheduled_tasks.lock
+.mast/loop/events.jsonl
+.mast/loop/session.json
+.mast/loop/loop.lock
+.mast/loop/sessions/
+.mast/loop/transcripts/
+editors/vscode/node_modules/
+editors/vscode/out/
+editors/vscode/*.vsix
+editors/vscode/package-lock.json
+.DS_Store
+
+mast.db
+
+# Bazel
+/bazel-*
+mast.redb
+.mast/write.lock
+
+# mast runtime lock dir, at any depth (nested example projects)
+**/.mast/

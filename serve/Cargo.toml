@@ -1,0 +1,55 @@
+[package]
+name = "mast-serve"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+async-graphql = { workspace = true }
+axum = { workspace = true }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto"] }
+mast-index = { path = "../index" }
+mast-internal-op-core = { path = "../internal/op-core" }
+mast-inspect = { path = "../inspect" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lint = { path = "../lint" }
+mast-manager = { path = "../manager" }
+mast-persist = { path = "../persist" }
+mast-schema = { path = "../schema" }
+mast-schema-write = { path = "../schema/write" }
+mast-store = { path = "../store" }
+rust-embed = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tower = { version = "0.5", features = ["util", "make"] }
+tower-http = { workspace = true }
+
+[dev-dependencies]
+# Body collection for axum 0.7's `axum::body::Body` in test assertions.
+http-body-util = "0.1"
+# TempProject + write_file fixture helpers for the DB-first loading test.
+mast-lang-testutil = { path = "../lang/testutil" }
+# content_fingerprint used in CAS tests (T3.B).
+mast-internal-utils = { path = "../internal/utils" }
+
+[package.metadata.cargo-machete]
+# `mast-index`, `mast-inspect`, and `serde` are declared per the
+# serve-daemon R1 `allowed_deps` closed set even though they are not
+# directly referenced in `serve/src/` yet:
+#   * `mast-inspect` powers later schema typed projections;
+#   * `mast-index` is reached transitively through `Corpus::load`;
+#   * `serde` is the workspace-shared serialization crate that the response
+#     bodies and Config future-load implicitly depend on (and is required by
+#     R1's allowed-deps prose).
+# Keeping the explicit edges here documents the contract for the archtest.
+# rust-embed left this list in Wave 4 when `serve/src/assets.rs` wired the
+# `WebDist` embed source.
+ignored = ["mast-index", "mast-inspect", "serde"]

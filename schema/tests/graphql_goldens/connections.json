@@ -1,0 +1,1854 @@
+{
+  "connections": [
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Implements",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/ContextRender",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "agent-experience/ContextLayoutDsl"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Reads",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/ContextRender",
+      "hasReason": false,
+      "id": "e15",
+      "toComponent": "agent-experience/ContextOnboard"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Triggers",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/PreToolUseHook",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "agent-experience/SkillSpec"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Triggers",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/PreToolUseHook",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "agent-experience/SkillSpec"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Triggers",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/SubagentContract",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "agent-experience/SkillSpec"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Writes",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/AgentOnboarding",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "agent-experience/PreToolUseHook"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Writes",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/ContextOnboard",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "agent-experience/ContextRender"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Writes",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/Plugin",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "agent-experience/PreToolUseHook"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Writes",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/Plugin",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "agent-experience/SkillSpec"
+    },
+    {
+      "debt": [],
+      "domain": "agent-experience",
+      "edgeType": "Writes",
+      "filePath": "specs/agent-experience.march",
+      "fromComponent": "agent-experience/Plugin",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "agent-experience/SubagentContract"
+    },
+    {
+      "debt": [],
+      "domain": "bench",
+      "edgeType": "Triggers",
+      "filePath": "specs/bench.march",
+      "fromComponent": "bench/LintLoop",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "bench/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "bench",
+      "edgeType": "Triggers",
+      "filePath": "specs/bench.march",
+      "fromComponent": "bench/PerfFloor",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "bench/Cmd"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Ci",
+      "hasReason": false,
+      "id": "e17",
+      "toComponent": "cli/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Cite",
+      "hasReason": false,
+      "id": "e45",
+      "toComponent": "cli/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Cite",
+      "hasReason": false,
+      "id": "e46",
+      "toComponent": "cli/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Context",
+      "hasReason": false,
+      "id": "e40",
+      "toComponent": "cli/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Context",
+      "hasReason": false,
+      "id": "e41",
+      "toComponent": "cli/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Context",
+      "hasReason": false,
+      "id": "e42",
+      "toComponent": "cli/Discover"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Context",
+      "hasReason": false,
+      "id": "e43",
+      "toComponent": "cli/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e34",
+      "toComponent": "cli/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e35",
+      "toComponent": "cli/Scope"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e36",
+      "toComponent": "cli/Status"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e37",
+      "toComponent": "cli/Graduate"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e38",
+      "toComponent": "cli/Pending"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Describe",
+      "hasReason": false,
+      "id": "e39",
+      "toComponent": "cli/Check"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Graph",
+      "hasReason": false,
+      "id": "e33",
+      "toComponent": "cli/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Init",
+      "hasReason": false,
+      "id": "e56",
+      "toComponent": "cli/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Internal",
+      "hasReason": false,
+      "id": "e18",
+      "toComponent": "cli/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e19",
+      "toComponent": "cli/Check"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e20",
+      "toComponent": "cli/Discover"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e21",
+      "toComponent": "cli/Parser"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e22",
+      "toComponent": "cli/Format"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e23",
+      "toComponent": "cli/Debug"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Lint",
+      "hasReason": false,
+      "id": "e24",
+      "toComponent": "cli/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/List",
+      "hasReason": false,
+      "id": "e32",
+      "toComponent": "cli/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e16",
+      "toComponent": "cli/SpecPatch"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e25",
+      "toComponent": "cli/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e26",
+      "toComponent": "cli/Catalog"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e27",
+      "toComponent": "cli/PerFileLint"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e28",
+      "toComponent": "cli/Parser"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e29",
+      "toComponent": "cli/Format"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e30",
+      "toComponent": "cli/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e31",
+      "toComponent": "cli/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Spec",
+      "hasReason": false,
+      "id": "e57",
+      "toComponent": "cli/CorpusHandle"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/SpecPatch",
+      "hasReason": false,
+      "id": "e53",
+      "toComponent": "cli/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Imports",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/SpecPatch",
+      "hasReason": false,
+      "id": "e54",
+      "toComponent": "cli/Parser"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Agent",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "cli/Hook"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Agent",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "cli/Init"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Cmd",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "cli/Dispatch"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "cli/Ci"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "cli/Cite"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "cli/Context"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e15",
+      "toComponent": "cli/Internal"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "cli/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "cli/Spec"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "cli/SpecPatch"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "cli/List"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e50",
+      "toComponent": "cli/Sync"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e51",
+      "toComponent": "cli/Serve"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e52",
+      "toComponent": "cli/Lsp"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "cli/Graph"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "cli/Describe"
+    },
+    {
+      "debt": [],
+      "domain": "cli",
+      "edgeType": "Triggers",
+      "filePath": "specs/cli.march",
+      "fromComponent": "cli/Dispatch",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "cli/Agent"
+    },
+    {
+      "debt": [],
+      "domain": "config",
+      "edgeType": "Imports",
+      "filePath": "specs/config.march",
+      "fromComponent": "config/MastTomlLoader",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "config/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "grammar",
+      "edgeType": "Reads",
+      "filePath": "specs/grammar.march",
+      "fromComponent": "grammar/LineCapTest",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "grammar/Grammar"
+    },
+    {
+      "debt": [],
+      "domain": "index",
+      "edgeType": "Imports",
+      "filePath": "specs/index.march",
+      "fromComponent": "index/Discover",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "index/Signature"
+    },
+    {
+      "debt": [],
+      "domain": "index",
+      "edgeType": "Imports",
+      "filePath": "specs/index.march",
+      "fromComponent": "index/Discover",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "index/MastIgnore"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Catalog",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "inspect/Pending"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Catalog",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "inspect/CatalogCore"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Catalog",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "inspect/CatalogMacros"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Catalog",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "inspect/Scope"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Graduate",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "inspect/Check"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Graduate",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "inspect/Format"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Graduate",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "inspect/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Pending",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "inspect/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Scope",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "inspect/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Scope",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "inspect/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Imports",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Status",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "inspect/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Reads",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Catalog",
+      "hasReason": false,
+      "id": "e15",
+      "toComponent": "inspect/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Reads",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Pending",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "inspect/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Reads",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Scope",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "inspect/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspect",
+      "edgeType": "Reads",
+      "filePath": "specs/inspect.march",
+      "fromComponent": "inspect/Status",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "inspect/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Connects",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/InspectorAction",
+      "hasReason": false,
+      "id": "e24",
+      "toComponent": "inspector/PrMergeEvent"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Imports",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/CertificationEngine",
+      "hasReason": false,
+      "id": "e18",
+      "toComponent": "inspector/Graduate"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Imports",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ScopeFilter",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "inspector/Scope"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Imports",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/VerdictEngine",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "inspector/Check"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Reads",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/InspectorAction",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "inspector/InspectorPrompt"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Reads",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/InspectorAction",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "inspector/SkipPolicy"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Reads",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/InspectorAction",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "inspector/LoopGuard"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Reads",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ScopeFilter",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "inspector/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/CertificationEngine",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "inspector/ApprovalGate"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/CertificationEngine",
+      "hasReason": false,
+      "id": "e15",
+      "toComponent": "inspector/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/CertificationEngine",
+      "hasReason": false,
+      "id": "e16",
+      "toComponent": "inspector/Spec"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ForkPolicy",
+      "hasReason": false,
+      "id": "e19",
+      "toComponent": "inspector/PrComment"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ForkPolicy",
+      "hasReason": false,
+      "id": "e20",
+      "toComponent": "inspector/CertificationEngine"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/InspectorAction",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "inspector/ScopeFilter"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/PullRequestEvent",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "inspector/InspectorAction"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/PullRequestTargetEvent",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "inspector/InspectorAction"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ScopeFilter",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "inspector/VerdictEngine"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/SkipPolicy",
+      "hasReason": false,
+      "id": "e21",
+      "toComponent": "inspector/CertificationEngine"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/VerdictEngine",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "inspector/Lint"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/VerdictEngine",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "inspector/PrComment"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Triggers",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/VerdictEngine",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "inspector/CertificationEngine"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Writes",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/ApprovalGate",
+      "hasReason": false,
+      "id": "e23",
+      "toComponent": "inspector/PullRequestEvent"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Writes",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/CertificationEngine",
+      "hasReason": false,
+      "id": "e17",
+      "toComponent": "inspector/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "inspector",
+      "edgeType": "Writes",
+      "filePath": "specs/inspector.march",
+      "fromComponent": "inspector/PrComment",
+      "hasReason": false,
+      "id": "e22",
+      "toComponent": "inspector/PullRequestEvent"
+    },
+    {
+      "debt": [],
+      "domain": "internal",
+      "edgeType": "Implements",
+      "filePath": "specs/internal.march",
+      "fromComponent": "internal/CatalogMacros",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "internal/CatalogCore"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Debug",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "lang/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Format",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "lang/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/LayerDispatch",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "lang/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/LayerDispatch",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "lang/Lexer"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/LayerDispatch",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "lang/Parser"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Lexer",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "lang/Token"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Parser",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "lang/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Parser",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "lang/Lexer"
+    },
+    {
+      "debt": [],
+      "domain": "lang",
+      "edgeType": "Imports",
+      "filePath": "specs/lang.march",
+      "fromComponent": "lang/Parser",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "lang/Token"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "lint/LinkerVerify"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "lint/Cite"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "lint/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e17",
+      "toComponent": "lint/Parser"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e18",
+      "toComponent": "lint/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e19",
+      "toComponent": "lint/Discover"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e23",
+      "toComponent": "lint/Export"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "lint/PerFileLint"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Check",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "lint/Linker"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Cite",
+      "hasReason": false,
+      "id": "e16",
+      "toComponent": "lint/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Cite",
+      "hasReason": false,
+      "id": "e21",
+      "toComponent": "lint/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Cite",
+      "hasReason": false,
+      "id": "e22",
+      "toComponent": "lint/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Cite",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "lint/Linker"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Linker",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "lint/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Linker",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "lint/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Linker",
+      "hasReason": false,
+      "id": "e20",
+      "toComponent": "lint/MastTomlLoader"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Linker",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "lint/DepGraph"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/Linker",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "lint/PerFileLint"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/LinkerVerify",
+      "hasReason": false,
+      "id": "e15",
+      "toComponent": "lint/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/LinkerVerify",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "lint/Linker"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/LinkerVerify",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "lint/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/PerFileLint",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "lint/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "lint",
+      "edgeType": "Imports",
+      "filePath": "specs/lint.march",
+      "fromComponent": "lint/PerFileLint",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "lint/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/CodeAction",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "lsp-adapter/Diagnostics"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/CodeAction",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "lsp-adapter/Documents"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/CodeAction",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "lsp-adapter/Check"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Diagnostics",
+      "hasReason": false,
+      "id": "e10",
+      "toComponent": "lsp-adapter/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Diagnostics",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "lsp-adapter/Documents"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Diagnostics",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "lsp-adapter/Check"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Diagnostics",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "lsp-adapter/PerFileLint"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Documents",
+      "hasReason": false,
+      "id": "e14",
+      "toComponent": "lsp-adapter/Check"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Lifecycle",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "lsp-adapter/Capabilities"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Lifecycle",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "lsp-adapter/Session"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Lifecycle",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "lsp-adapter/Sync"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Lifecycle",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "lsp-adapter/CodeAction"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Sync",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "lsp-adapter/Diagnostics"
+    },
+    {
+      "debt": [],
+      "domain": "lsp-adapter",
+      "edgeType": "Imports",
+      "filePath": "specs/lsp-adapter.march",
+      "fromComponent": "lsp-adapter/Sync",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "lsp-adapter/Session"
+    },
+    {
+      "debt": [],
+      "domain": "manager",
+      "edgeType": "Imports",
+      "filePath": "specs/manager.march",
+      "fromComponent": "manager/ManagerApply",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "manager/Check"
+    },
+    {
+      "debt": [],
+      "domain": "manager",
+      "edgeType": "Imports",
+      "filePath": "specs/manager.march",
+      "fromComponent": "manager/ManagerApply",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "manager/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "manager",
+      "edgeType": "Imports",
+      "filePath": "specs/manager.march",
+      "fromComponent": "manager/ManagerApply",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "manager/CorpusHandle"
+    },
+    {
+      "debt": [],
+      "domain": "manager",
+      "edgeType": "Imports",
+      "filePath": "specs/manager.march",
+      "fromComponent": "manager/ManagerCore",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "manager/Corpus"
+    },
+    {
+      "debt": [],
+      "domain": "manager",
+      "edgeType": "Imports",
+      "filePath": "specs/manager.march",
+      "fromComponent": "manager/ManagerCore",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "manager/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "persist",
+      "edgeType": "Imports",
+      "filePath": "specs/persist.march",
+      "fromComponent": "persist/CorpusHandle",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "persist/PersistLayer"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Reads",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/ReleasePlease",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "release-ci/ReleaseConfig"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Reads",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/ReleasePlease",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "release-ci/ReleaseManifest"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Triggers",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/PrMergeEvent",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "release-ci/RustCi"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Triggers",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/PrMergeEvent",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "release-ci/PrTitle"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Triggers",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/PushToMainEvent",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "release-ci/ReleasePlease"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Triggers",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/ReleasePlease",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "release-ci/ReleaseArtifacts"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Writes",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/ReleaseArtifacts",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "release-ci/ReleasePlease"
+    },
+    {
+      "debt": [],
+      "domain": "release-ci",
+      "edgeType": "Writes",
+      "filePath": "specs/release-ci.march",
+      "fromComponent": "release-ci/ReleasePlease",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "release-ci/ReleaseManifest"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Implements",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/GraphQLResolver",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "serve-web/ProjectionSchema"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Imports",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/ServeDaemon",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "serve-web/ProjectionSchema"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Imports",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/ServeDaemon",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "serve-web/GraphQLResolver"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Imports",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/ServeDaemon",
+      "hasReason": false,
+      "id": "e7",
+      "toComponent": "serve-web/CorpusHandle"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Reads",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/ServeDaemon",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "serve-web/WebFrontend"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Reads",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/WebFrontend",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "serve-web/ServeDaemon"
+    },
+    {
+      "debt": [],
+      "domain": "serve-web",
+      "edgeType": "Reads",
+      "filePath": "specs/serve-web.march",
+      "fromComponent": "serve-web/WebFrontend",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "serve-web/ProjectionSchema"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Catalog",
+      "hasReason": false,
+      "id": "e11",
+      "toComponent": "store/CatalogCore"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Catalog",
+      "hasReason": false,
+      "id": "e12",
+      "toComponent": "store/CatalogMacros"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Catalog",
+      "hasReason": false,
+      "id": "e13",
+      "toComponent": "store/GraphCore"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e2",
+      "toComponent": "store/Ast"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e3",
+      "toComponent": "store/Format"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e4",
+      "toComponent": "store/GraphCore"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e5",
+      "toComponent": "store/EntityCore"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e6",
+      "toComponent": "store/Utils"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e8",
+      "toComponent": "store/Export"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Imports",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Corpus",
+      "hasReason": false,
+      "id": "e9",
+      "toComponent": "store/Schema"
+    },
+    {
+      "debt": [],
+      "domain": "store",
+      "edgeType": "Reads",
+      "filePath": "specs/store.march",
+      "fromComponent": "store/Catalog",
+      "hasReason": false,
+      "id": "e1",
+      "toComponent": "store/Corpus"
+    }
+  ]
+}

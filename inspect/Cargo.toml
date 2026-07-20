@@ -1,0 +1,25 @@
+[package]
+name = "mast-inspect"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-inspect-export = { path = "export" }
+mast-internal-catalog-core = { path = "../internal/catalog-core" }
+mast-internal-catalog-macros = { path = "../internal/catalog-macros" }
+mast-lint-export = { path = "../lint/export" }
+mast-internal-utils = { path = "../internal/utils" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-format = { path = "../lang/format" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-store = { path = "../store" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint = { path = "../lint" }
+serde_json = { workspace = true }

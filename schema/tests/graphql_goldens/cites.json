@@ -1,0 +1,586 @@
+{
+  "cites": [
+    {
+      "citingRule": 1,
+      "citingSpec": "data-plane",
+      "targetRule": 1,
+      "targetSpec": "lint-load"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 1,
+      "targetSpec": "lint-per-file"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "env",
+      "targetRule": 1,
+      "targetSpec": "ci-gates"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "lint-per-file-chips",
+      "targetRule": 5,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "lint-per-file-extends",
+      "targetRule": 4,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "lint-per-file-rule-ids",
+      "targetRule": 5,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "lint-reserved-prefixes",
+      "targetRule": 1,
+      "targetSpec": "lang-sci"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 4,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "march-typing",
+      "targetRule": 1,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 1,
+      "citingSpec": "spec-access-enforcement",
+      "targetRule": 5,
+      "targetSpec": "agent-onboarding"
+    },
+    {
+      "citingRule": 10,
+      "citingSpec": "corpus-graph-unification",
+      "targetRule": 3,
+      "targetSpec": "data-plane"
+    },
+    {
+      "citingRule": 10,
+      "citingSpec": "data-plane",
+      "targetRule": 4,
+      "targetSpec": "lint-load"
+    },
+    {
+      "citingRule": 10,
+      "citingSpec": "spec-access",
+      "targetRule": 16,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 11,
+      "citingSpec": "corpus-graph-unification",
+      "targetRule": 11,
+      "targetSpec": "data-plane"
+    },
+    {
+      "citingRule": 11,
+      "citingSpec": "lang-march",
+      "targetRule": 7,
+      "targetSpec": "lint-linker-phases"
+    },
+    {
+      "citingRule": 11,
+      "citingSpec": "lint-linker-verify",
+      "targetRule": 8,
+      "targetSpec": "custom-headers"
+    },
+    {
+      "citingRule": 11,
+      "citingSpec": "lint-per-file",
+      "targetRule": 3,
+      "targetSpec": "lang-sci"
+    },
+    {
+      "citingRule": 12,
+      "citingSpec": "lang-format",
+      "targetRule": 3,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 12,
+      "citingSpec": "lang-march",
+      "targetRule": 7,
+      "targetSpec": "lint-linker-phases"
+    },
+    {
+      "citingRule": 12,
+      "citingSpec": "lint-linker-verify",
+      "targetRule": 8,
+      "targetSpec": "custom-headers"
+    },
+    {
+      "citingRule": 13,
+      "citingSpec": "lint-linker-verify",
+      "targetRule": 7,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 13,
+      "citingSpec": "manager-layer",
+      "targetRule": 7,
+      "targetSpec": "manager-transact"
+    },
+    {
+      "citingRule": 14,
+      "citingSpec": "lang-march",
+      "targetRule": 1,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 14,
+      "citingSpec": "lint-linker-verify",
+      "targetRule": 8,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 15,
+      "citingSpec": "lang-lexer",
+      "targetRule": 10,
+      "targetSpec": "lang-sci"
+    },
+    {
+      "citingRule": 17,
+      "citingSpec": "lang-parser",
+      "targetRule": 2,
+      "targetSpec": "lang-lexer"
+    },
+    {
+      "citingRule": 17,
+      "citingSpec": "lang-parser",
+      "targetRule": 3,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 18,
+      "citingSpec": "cli-api-contract",
+      "targetRule": 1,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 19,
+      "citingSpec": "cli-api-contract",
+      "targetRule": 1,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 19,
+      "citingSpec": "data-plane",
+      "targetRule": 9,
+      "targetSpec": "custom-headers"
+    },
+    {
+      "citingRule": 19,
+      "citingSpec": "lang-march",
+      "targetRule": 6,
+      "targetSpec": "lint-linker-phases"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "data-plane",
+      "targetRule": 2,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 7,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lang-format",
+      "targetRule": 5,
+      "targetSpec": "lang-parser"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lang-march",
+      "targetRule": 2,
+      "targetSpec": "grammar-contract"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lint-linker-phases",
+      "targetRule": 1,
+      "targetSpec": "index-discovery"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lint-load",
+      "targetRule": 1,
+      "targetSpec": "lint-check"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lint-per-file",
+      "targetRule": 2,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lint-reserved-prefixes",
+      "targetRule": 1,
+      "targetSpec": "lang-sci"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lint-testing",
+      "targetRule": 7,
+      "targetSpec": "lang-testutil"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 4,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "march-typing",
+      "targetRule": 5,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 2,
+      "citingSpec": "projection-schema",
+      "targetRule": 2,
+      "targetSpec": "data-plane"
+    },
+    {
+      "citingRule": 20,
+      "citingSpec": "cli-api-contract",
+      "targetRule": 1,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 20,
+      "citingSpec": "data-plane",
+      "targetRule": 3,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 21,
+      "citingSpec": "lang-march",
+      "targetRule": 10,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 21,
+      "citingSpec": "lang-march",
+      "targetRule": 9,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 22,
+      "citingSpec": "lang-march",
+      "targetRule": 16,
+      "targetSpec": "corpus-graph-unification"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "cli-api-contract",
+      "targetRule": 1,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "corpus-encoding",
+      "targetRule": 1,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "data-plane",
+      "targetRule": 5,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "env",
+      "targetRule": 1,
+      "targetSpec": "ci-gates"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lang-parser",
+      "targetRule": 2,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lint-linker-phases",
+      "targetRule": 3,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lint-per-file",
+      "targetRule": 2,
+      "targetSpec": "custom-headers"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lint-per-file",
+      "targetRule": 5,
+      "targetSpec": "lint-per-file-chips"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lint-per-file-rule-ids",
+      "targetRule": 5,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lint-reserved-prefixes",
+      "targetRule": 1,
+      "targetSpec": "lang-sci"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 1,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 4,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "march-typing",
+      "targetRule": 4,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "march-typing",
+      "targetRule": 6,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "spec-access",
+      "targetRule": 1,
+      "targetSpec": "lang-format"
+    },
+    {
+      "citingRule": 3,
+      "citingSpec": "spec-access",
+      "targetRule": 1,
+      "targetSpec": "lint-per-file"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "ci-gates",
+      "targetRule": 1,
+      "targetSpec": "release-conventions"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "corpus-encoding",
+      "targetRule": 3,
+      "targetSpec": "lsp-adapter"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 8,
+      "targetSpec": "spec-access"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lang-march",
+      "targetRule": 11,
+      "targetSpec": "lang-parser"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lang-parser",
+      "targetRule": 4,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lint-check",
+      "targetRule": 1,
+      "targetSpec": "lint-per-file"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lint-load",
+      "targetRule": 4,
+      "targetSpec": "lint-check"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lint-per-file-extends",
+      "targetRule": 3,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 8,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "march-typing",
+      "targetRule": 10,
+      "targetSpec": "lang-format"
+    },
+    {
+      "citingRule": 4,
+      "citingSpec": "mast-bot-automation",
+      "targetRule": 1,
+      "targetSpec": "ci-gates"
+    },
+    {
+      "citingRule": 5,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 10,
+      "targetSpec": "spec-access"
+    },
+    {
+      "citingRule": 5,
+      "citingSpec": "env",
+      "targetRule": 7,
+      "targetSpec": "ci-gates"
+    },
+    {
+      "citingRule": 5,
+      "citingSpec": "lint-load",
+      "targetRule": 7,
+      "targetSpec": "lint-check"
+    },
+    {
+      "citingRule": 5,
+      "citingSpec": "onboarding-testbed",
+      "targetRule": 7,
+      "targetSpec": "lang-testutil"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 10,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "diagnostic-surface",
+      "targetRule": 3,
+      "targetSpec": "spec-access"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "lint-linker-phases",
+      "targetRule": 5,
+      "targetSpec": "lint-linker-graph"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 4,
+      "targetSpec": "diagnostic-surface"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "march-typing",
+      "targetRule": 13,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "march-typing",
+      "targetRule": 22,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 6,
+      "citingSpec": "mast-config",
+      "targetRule": 1,
+      "targetSpec": "cites"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "ci-gates",
+      "targetRule": 7,
+      "targetSpec": "release-conventions"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "lang-march",
+      "targetRule": 11,
+      "targetSpec": "lang-parser"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "lsp-adapter",
+      "targetRule": 26,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "march-typing",
+      "targetRule": 1,
+      "targetSpec": "cli-api-contract"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "march-typing",
+      "targetRule": 14,
+      "targetSpec": "lang-march"
+    },
+    {
+      "citingRule": 7,
+      "citingSpec": "mast-bot-automation",
+      "targetRule": 1,
+      "targetSpec": "release-conventions"
+    },
+    {
+      "citingRule": 8,
+      "citingSpec": "corpus-graph-unification",
+      "targetRule": 2,
+      "targetSpec": "data-plane"
+    },
+    {
+      "citingRule": 8,
+      "citingSpec": "lang-format",
+      "targetRule": 2,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 8,
+      "citingSpec": "lint-check",
+      "targetRule": 7,
+      "targetSpec": "lint-linker-verify"
+    },
+    {
+      "citingRule": 8,
+      "citingSpec": "lint-per-file",
+      "targetRule": 6,
+      "targetSpec": "lang-ast"
+    },
+    {
+      "citingRule": 9,
+      "citingSpec": "corpus-graph-unification",
+      "targetRule": 7,
+      "targetSpec": "data-plane"
+    }
+  ]
+}

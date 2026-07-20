@@ -1,0 +1,23 @@
+[package]
+name = "mast-lang-parser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+mast-lang-ast = { path = "../ast" }
+mast-lang-lexer = { path = "../lexer" }
+mast-lang-token = { path = "../token" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-debug = { path = "../debug" }
+mast-lang-format = { path = "../format" }
+mast-lang-testutil = { path = "../testutil" }
+proptest = { workspace = true }

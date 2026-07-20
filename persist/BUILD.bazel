@@ -1,0 +1,43 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-persist",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_persist",
+    edition = "2021",
+    visibility = ["//:server_consumers"],
+    deps = [
+        "//internal/entity-core:mast-internal-entity-core",
+        "//internal/utils:mast-internal-utils",
+        "//store:mast-store",
+        "@crates//:redb",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+        "@crates//:tokio",
+    ],
+)
+
+rust_test(
+    name = "mast-persist_test",
+    crate = ":mast-persist",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # `layer_invariant_no_lint_imports_in_persist_src` reads persist/src/
+    # at runtime to assert layer-boundary discipline (mirror of archtest
+    # at runtime, but local). The grep is the test's whole purpose.
+    data = glob(["src/**/*.rs"]),
+    deps = [
+        ":mast-persist",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+        "//store:mast-store",
+        "@crates//:tokio",
+    ],
+)

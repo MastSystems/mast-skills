@@ -1,0 +1,28 @@
+[package]
+name = "mast"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "mast"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+# ADR-009-A1 Phase 2: the thin `mast` client links only `mast-cli` (corpus
+# read/write surface) + `mast-executor` (the in-process GraphQL executor body).
+# The `mast-schema` + `async-graphql` + engine dependency closure is quarantined
+# behind `mast-executor`'s `dyn Fn` seam — this binary names neither schema nor
+# async-graphql nor the engine crates directly (build-topology R6). It also does
+# NOT link `mast-serve`/`mast-lsp` (and their axum/hyper/redb closures) — those
+# live in the `mast-server` binary.
+mast-cli = { path = "../../cli" }
+mast-executor = { path = "../../executor" }
+
+[dev-dependencies]
+mast-inspect = { path = "../../inspect" }
+mast-lang-testutil = { path = "../../lang/testutil" }
+mast-lint = { path = "../../lint" }
+serde_json.workspace = true

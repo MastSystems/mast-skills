@@ -1,0 +1,26 @@
+load("@rules_rust//rust:defs.bzl", "rust_library")
+
+exports_files(["Cargo.toml"])
+
+# Base library (no optional features).
+rust_library(
+    name = "mast-internal-utils",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_internal_utils",
+    crate_features = [],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+)
+
+# Library with the "serde" feature enabled (adds the serde_ext module).
+rust_library(
+    name = "mast-internal-utils-serde",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_internal_utils",
+    crate_features = ["serde"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:serde",
+    ],
+)

@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Auto-fix formatting for staged files before commit.
+# Rust files → cargo fmt + clippy
+# Spec files → mast lint fmt
+#
+# Usage: run manually, or wire into lefthook/husky as a pre-commit hook.
+# Install: ln -sf ../../bin/pre-commit-fix .git/hooks/pre-commit
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACMR 2>/dev/null || true)
+
+if [ -z "$STAGED" ]; then
+  echo "Nothing staged — skipping."
+  exit 0
+fi
+
+RUST_TOUCHED=false
+SPECS_TOUCHED=false
+
+while IFS= read -r file; do
+  case "$file" in
+    *.rs|Cargo.toml|Cargo.lock) RUST_TOUCHED=true ;;
+    specs/*.mspec|specs/*.march|specs/*.mtypes) SPECS_TOUCHED=true ;;
+  esac
+done <<< "$STAGED"
+
+EXIT=0
+
+if [ "$RUST_TOUCHED" = true ]; then
+  echo "==> Rust files changed: running cargo fmt..."
+  if ! cargo fmt; then
+    echo "ERROR: cargo fmt failed"
+    EXIT=1
+  fi
+
+  echo "==> Running clippy..."
+  if ! cargo clippy --workspace --quiet -- -D warnings; then
+    echo "ERROR: clippy found warnings/errors"
+    EXIT=1
+  fi
+
+  # Re-stage any reformatted Rust files
+  echo "$STAGED" | grep -E '\.rs$' | xargs -r git add
+fi
+
+if [ "$SPECS_TOUCHED" = true ]; then
+  echo "==> Spec files changed: running mast lint fmt..."
+  MAST=./target/release/mast
+  [ -x "$MAST" ] || MAST="cargo run --release --quiet -p mast --"
+
+  if ! $MAST lint fmt .; then
+    echo "ERROR: mast lint fmt failed"
+    EXIT=1
+  fi
+
+  echo "==> Validating specs (no errors)..."
+  ERRORS=$($MAST lint check . 2>&1 | grep -c "^.*: error:" || true)
+  if [ "$ERRORS" -gt 0 ]; then
+    echo "ERROR: $ERRORS lint error(s) found in specs"
+    $MAST lint check . 2>&1 | grep ": error:" | head -10
+    EXIT=1
+  fi
+
+  # Re-stage any reformatted spec files
+  echo "$STAGED" | grep -E 'specs/\.(mspec|march|mtypes)$' | xargs -r git add
+fi
+
+if [ $EXIT -eq 0 ]; then
+  echo "==> All checks passed."
+fi
+
+exit $EXIT

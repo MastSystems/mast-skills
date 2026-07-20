@@ -1,0 +1,7 @@
+query ListDefines($spec: String, $name: String, $search: String) {
+  listDefines(filter: { spec: $spec, name: $name, search: $search }) {
+    specId
+    key
+    value
+  }
+}

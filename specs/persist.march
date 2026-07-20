@@ -1,0 +1,39 @@
+spec: persist
+title: Persistence layer: redb-backed snapshot storage, transactional CorpusRepo, and live CorpusHandle
+status: pending
+version: 1
+roots: persist/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+repository PersistLayer
+  port: read
+  port: sync_corpus
+  port: RedbStore
+  port: CorpusStore
+  port: SharedCache
+  port: CorpusRepo
+  port: transact
+  port: PersistError
+  expose: read
+  expose: sync_corpus
+  expose: RedbStore
+  expose: CorpusStore
+  expose: SharedCache
+  expose: CorpusRepo
+  expose: PersistError
+
+adapter CorpusHandle
+  port: new
+  port: get
+  port: spawn_poll
+  port: swap
+  expose: new
+  expose: get
+  expose: spawn_poll
+  expose: swap
+
+Edges
+  edge e1: CorpusHandle -[Imports]-> PersistLayer @file=persist/src/live.rs#read

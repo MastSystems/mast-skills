@@ -1,0 +1,68 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-schema",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_schema",
+    edition = "2021",
+    # P2-T4 facade: re-exports from the three sub-crates.
+    visibility = ["//:server_consumers"],
+    deps = [
+        "//inspect:mast-inspect",
+        "//schema/export:mast-schema-export",
+        "//schema/read:mast-schema-read",
+        "//schema/write:mast-schema-write",
+        "//store:mast-store",
+        "@crates//:async-graphql",
+    ],
+)
+
+rust_test(
+    name = "mast-schema_test",
+    crate = ":mast-schema",
+)
+
+rust_test(
+    name = "it",
+    size = "small",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # Resolver tests build a Corpus over the project's own specs/ via
+    # `mast_lint::load_corpus_inputs` (needs `mast.toml` + `//specs:all`).
+    # `no_hand_written_object_outside_carveouts` parses `schema/read/src/`
+    # files at runtime via `crate_path("schema/read/src")` (after P2-T4 facade).
+    # `catalog_registry_totality` parses `store/src/catalog.rs`,
+    # `inspect/src/catalog.rs`, all `schema/read/src/**` files, and all
+    # `cli/src/**` files via `workspace_root()` — bazel mounts them as
+    # runfiles through the filegroups declared in each crate's
+    # BUILD.bazel.
+    data = [
+        "//:mast.toml",
+        "//:mspec.schema",
+        # `schema_graphql_drift` reads the committed SDL at the workspace
+        # root via `workspace_root().join("schema.graphql")`.
+        "//:schema.graphql",
+        "//cli:src_files",
+        "//inspect:src_files",
+        # `catalog_registry_totality` + `no_hand_written_object_outside_carveouts`
+        # read_dir/syn-parse `schema/read/src/*.rs` (read-side `#[Object]` blocks
+        # live there after the facade split).
+        "//schema/read:src_files",
+        "//specs:all",
+        "//store:src_files",
+    ] + glob(["src/**/*.rs"]) + glob(["tests/graphql_goldens/*.json"]),
+    deps = [
+        ":mast-schema",
+        "//inspect:mast-inspect",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+        "//store:mast-store",
+        "@crates//:async-graphql",
+        "@crates//:proc-macro2",
+        "@crates//:quote",
+        "@crates//:serde_json",
+        "@crates//:syn",
+    ],
+)

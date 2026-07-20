@@ -110,4 +110,4 @@ Talk to Claude normally; skills trigger on intent, or explicitly as `/mast:<name
 
 Everything the plugin does goes through the `mast` binary; `mast --help` is the full query surface. Install the plugin, say "mine this codebase for specs", and your next session starts already briefed.
 
-MIT licensed.
+Apache-2.0 licensed.

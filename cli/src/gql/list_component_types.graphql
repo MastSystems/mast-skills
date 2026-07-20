@@ -1,0 +1,7 @@
+query ListComponentTypes {
+  componentTypes {
+    name
+    filePath
+    description
+  }
+}

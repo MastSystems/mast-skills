@@ -1,0 +1,71 @@
+spec: lsp-adapter
+title: L6 architecture for the lsp crate: LSP adapter with sync transport, diagnostic projection, and code-action handler over mast_lint
+status: pending
+version: 1
+roots: lsp/
+
+uses { component:Check, component:PerFileLint, component:Schema } from lint
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library Capabilities
+  port: server_capabilities
+  port: SERVER_INFO_NAME
+  expose: server_capabilities
+  expose: SERVER_INFO_NAME
+
+repository Documents
+  port: OpenDocuments
+  port: uri_to_path
+  expose: OpenDocuments
+  expose: uri_to_path
+
+library Session
+  port: Session
+  port: LifecycleState
+  expose: Session
+  expose: LifecycleState
+
+coordinator Lifecycle
+  port: initialize
+  port: main_loop
+  port: LifecycleError
+  expose: initialize
+  expose: main_loop
+  expose: LifecycleError
+
+dispatcher Sync
+  port: dispatch_notification
+  expose: dispatch_notification
+
+adapter Diagnostics
+  port: publish_for_all_open
+  port: publish_clear
+  port: project
+  expose: publish_for_all_open
+  expose: publish_clear
+  expose: project
+
+adapter CodeAction
+  port: handle
+  port: project_fix
+  expose: handle
+  expose: project_fix
+
+Edges
+  edge e1: Lifecycle -[Imports]-> Capabilities @file=lsp/src/lifecycle.rs#server_capabilities
+  edge e2: Lifecycle -[Imports]-> Session @file=lsp/src/lifecycle.rs#Session
+  edge e3: Lifecycle -[Imports]-> Sync @file=lsp/src/lifecycle.rs#dispatch_notification
+  edge e4: Lifecycle -[Imports]-> CodeAction @file=lsp/src/lifecycle.rs#code_action
+  edge e5: Sync -[Imports]-> Diagnostics @file=lsp/src/sync.rs#diagnostics
+  edge e6: Sync -[Imports]-> Session @file=lsp/src/sync.rs#Session
+  edge e7: Diagnostics -[Imports]-> Documents @file=lsp/src/diagnostics.rs#OpenDocuments
+  edge e8: Diagnostics -[Imports]-> Check @file=lsp/src/diagnostics.rs#check_with_overrides
+  edge e9: Diagnostics -[Imports]-> PerFileLint @file=lsp/src/diagnostics.rs#mast_lint
+  edge e10: Diagnostics -[Imports]-> Schema @file=lsp/src/diagnostics.rs#Severity
+  edge e11: CodeAction -[Imports]-> Diagnostics @file=lsp/src/code_action.rs#project
+  edge e12: CodeAction -[Imports]-> Documents @file=lsp/src/code_action.rs#uri_to_path
+  edge e13: CodeAction -[Imports]-> Check @file=lsp/src/code_action.rs#check_with_overrides
+  edge e14: Documents -[Imports]-> Check @file=lsp/src/documents.rs#Overrides

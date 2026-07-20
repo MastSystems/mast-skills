@@ -1,0 +1,43 @@
+# Lefthook config -- pre-commit auto-format + pre-push local CI gate.
+#
+# Two languages, one symmetry: Rust is formatted/linted AND so are the specs.
+# Before this config the spec gates lived only in Cloud Build, so a `.mspec`
+# left un-reflowed by a `mast spec patch`/`write` (or carried in by a merge)
+# sailed past every local check and only failed minutes later in CI's
+# `mast lint ci .` step. Mirroring the Rust gates closes that gap.
+#
+# pre-commit: `cargo fmt --all` (Rust) and `mast lint fmt --write .` (specs)
+# both run on every commit and re-stage what they touch (stage_fixed: true),
+# so committed bytes are always canonically formatted -- the local backstop for
+# the Bazel fmt aspect and the `mast lint ci .` spec-lint gate in Cloud Build.
+#
+# pre-push: `cargo clippy` + `cargo test` AND `mast lint ci .` -- the local
+# mirror of Cloud Build's rust + spec-lint gates (fmt-check + linker over every
+# .mspec). A format/lint drift is caught here, before the push, not in CI.
+#
+# Inside this repo the spec gate MUST use the working-tree binary
+# (`cargo run -q -p mast`), never `./bin/mast`: a pinned release can lag the
+# checked-out grammar/corpus and give a false verdict. Cloud Build
+# (cloudbuild.yaml) remains authoritative -- it additionally runs the hermetic
+# `bazel test //...`, which a cargo-only local run cannot reproduce.
+#
+# Install: `lefthook install` (or .claude/setup.sh handles it in sandboxes).
+# Skip a single push: `LEFTHOOK=0 git push`.
+
+pre-commit:
+  commands:
+    fmt:
+      run: cargo fmt --all
+      stage_fixed: true
+    spec-fmt:
+      glob: "*.{mspec,march,mtypes}"
+      run: cargo run -q -p mast -- lint fmt --write .
+      stage_fixed: true
+
+pre-push:
+  commands:
+    ci:
+      # fmt --check first: commits created without the pre-commit hook
+      # (cherry-pick, rebase, worktree agents) otherwise reach CI's bazel
+      # rustfmt aspect unformatted.
+      run: cargo fmt --all -- --check && cargo clippy --workspace && cargo test --workspace && cargo run -q -p mast -- lint ci .

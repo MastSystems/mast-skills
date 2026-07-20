@@ -1,0 +1,191 @@
+spec: cli
+title: L6 architecture for the cli crate: clap derive command tree dispatching thirteen top-level verbs to per-subcommand runner bodies
+status: pending
+version: 1
+roots: cli/
+
+uses { component:Corpus } from store
+uses { component:Check, component:PerFileLint } from lint
+uses { component:Scope, component:Pending, component:Status, component:Graduate, component:Catalog } from inspect
+uses { component:Ast, component:Parser, component:Format, component:Debug } from lang
+uses { component:MastTomlLoader } from config
+uses { component:Discover } from index
+uses { component:Utils } from internal
+uses { component:CorpusHandle } from persist
+uses { component:EventLog, component:Runner, component:Schedule } from loop
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+dispatcher Dispatch
+  port: run
+  port: dispatch
+  port: dispatch_for_test
+  port: Cli
+  port: Commands
+  expose: run
+  expose: Cli
+
+adapter Lint
+  port: run_lint_check
+  port: run_lint_fmt
+  port: run_lint_ci
+  port: run_lint_debug
+  port: CliOutcome
+  expose: run_lint_check
+  expose: run_lint_ci
+
+adapter Spec
+  port: run_spec_init
+  port: run_spec_create
+  port: run_spec_read
+  port: run_spec_write
+  port: run_spec_delete
+  port: WritePipeline
+  expose: run_spec_read
+  expose: run_spec_write
+
+adapter SpecPatch
+  port: run_patch
+  port: run_spec_patch
+  port: parse_stdin_rule
+  port: parse_stdin_boundary_entry
+  port: Patch
+  port: PatchError
+  expose: run_spec_patch
+  expose: Patch
+
+adapter List
+  port: run_query_specs
+  port: run_query_rules
+  port: run_query_refs
+  port: run_query_targets
+  port: run_query_defines
+  port: run_list_components
+  expose: run_query_specs
+  expose: run_list_components
+
+adapter Graph
+  port: run_graph_traverse
+  port: EdgeKind
+  port: Direction
+  expose: run_graph_traverse
+
+adapter Describe
+  port: run_query_stats
+  port: run_query_inbound
+  port: run_query_cited_by
+  port: run_describe_component
+  port: run_describe_domain
+  port: run_describe_attached
+  expose: run_query_stats
+  expose: run_describe_component
+
+adapter Agent
+  port: dispatch_agent
+  port: AgentArgs
+  port: AgentCommand
+  port: AgentHookArgs
+  port: AgentHookCommand
+  expose: dispatch_agent
+
+adapter Init
+  port: run_init_claude
+  port: embedded_mast_loop_skill
+  port: merge_claude_hooks
+  expose: run_init_claude
+
+adapter Hook
+  port: run_hook_block_mspec
+  port: HookOp
+  expose: run_hook_block_mspec
+
+adapter Internal
+  port: dispatch_internal
+  port: InternalArgs
+  port: InternalCommand
+  expose: dispatch_internal
+
+coordinator Ci
+  port: run_ci
+  expose: run_ci
+
+adapter Cite
+  port: run_cite_ack
+  port: run_cite_list
+  expose: run_cite_ack
+  expose: run_cite_list
+
+adapter Context
+  port: run_context_import
+  port: run_context_onboard
+  port: run_context_render
+  expose: run_context_import
+  expose: run_context_render
+
+adapter Sync
+  port: run_sync
+
+adapter Serve
+  port: default_serve_handler
+
+adapter Lsp
+  port: default_lsp_handler
+
+gateway Cmd
+  port: main
+  expose: main
+
+Edges
+  edge e1: Cmd -[Triggers]-> Dispatch @file=cmd/mast/src/main.rs#run
+  edge e2: Dispatch -[Triggers]-> Lint @file=cli/src/lib.rs#dispatch_lint
+  edge e3: Dispatch -[Triggers]-> Spec @file=cli/src/lib.rs#dispatch_spec
+  edge e4: Dispatch -[Triggers]-> SpecPatch @file=cli/src/lib.rs#dispatch_spec_patch
+  edge e5: Dispatch -[Triggers]-> List @file=cli/src/lib.rs#dispatch_list
+  edge e6: Dispatch -[Triggers]-> Graph @file=cli/src/lib.rs#dispatch_graph
+  edge e7: Dispatch -[Triggers]-> Describe @file=cli/src/lib.rs#dispatch_describe
+  edge e8: Dispatch -[Triggers]-> Agent @file=cli/src/lib.rs#dispatch_agent
+  edge e9: Agent -[Triggers]-> Init @file=cli/src/lib.rs#run_init_claude
+  edge e10: Agent -[Triggers]-> Hook @file=cli/src/lib.rs#dispatch_agent_hook
+  edge e11: Dispatch -[Triggers]-> Ci @file=cli/src/lib.rs#ci::run_ci
+  edge e12: Dispatch -[Triggers]-> Cite @file=cli/src/lib.rs#dispatch_cite
+  edge e14: Dispatch -[Triggers]-> Context @file=cli/src/lib.rs#dispatch_context
+  edge e15: Dispatch -[Triggers]-> Internal @file=cli/src/lib.rs#dispatch_internal
+  edge e16: Spec -[Imports]-> SpecPatch @file=cli/src/spec.rs#crate::spec_patch::Patch
+  edge e17: Ci -[Imports]-> Lint @file=cli/src/ci.rs#crate::lint::run_lint_ci
+  edge e18: Internal -[Imports]-> Lint @file=cli/src/internal.rs#crate::lint::run_lint_debug
+  edge e19: Lint -[Imports]-> Check @file=cli/src/lint.rs#mast_lint::check
+  edge e20: Lint -[Imports]-> Discover @file=cli/src/lint.rs#mast_index::discover
+  edge e21: Lint -[Imports]-> Parser @file=cli/src/lint.rs#mast_lang_parser::parse
+  edge e22: Lint -[Imports]-> Format @file=cli/src/lint.rs#mast_lang_format::format
+  edge e23: Lint -[Imports]-> Debug @file=cli/src/lint.rs#mast_lang_debug::dump_spec
+  edge e24: Lint -[Imports]-> MastTomlLoader @file=cli/src/lint.rs#mast_config::load
+  edge e25: Spec -[Imports]-> Corpus @file=cli/src/spec.rs#mast_store::Corpus
+  edge e26: Spec -[Imports]-> Catalog @file=cli/src/spec.rs#mast_inspect::InboundData
+  edge e27: Spec -[Imports]-> PerFileLint @file=cli/src/spec.rs#mast_lint::load_corpus_inputs
+  edge e28: Spec -[Imports]-> Parser note: spec.rs reaches the parser through mast_manager::write::write_spec (the WritePipeline port) rather than importing mast_lang_parser directly
+  edge e29: Spec -[Imports]-> Format note: spec.rs reaches the formatter through mast_manager::write::write_spec (the WritePipeline port) rather than importing mast_lang_format directly
+  edge e30: Spec -[Imports]-> MastTomlLoader @file=cli/src/spec.rs#mast_config::load
+  edge e31: Spec -[Imports]-> Utils @file=cli/src/spec.rs#mast_internal_utils::fs::atomic_write
+  edge e32: List -[Imports]-> Corpus @file=cli/src/query.rs#mast_store::SpecId
+  edge e33: Graph -[Imports]-> Corpus @file=cli/src/query.rs#mast_store::Direction
+  edge e34: Describe -[Imports]-> Corpus @file=cli/src/inspect.rs#mast_store::SpecId
+  edge e35: Describe -[Imports]-> Scope @file=cli/src/inspect.rs#mast_inspect::scope
+  edge e36: Describe -[Imports]-> Status @file=cli/src/inspect.rs#mast_inspect::status
+  edge e37: Describe -[Imports]-> Graduate @file=cli/src/inspect.rs#mast_inspect::graduate
+  edge e38: Describe -[Imports]-> Pending @file=cli/src/inspect.rs#mast_inspect::PendingRule
+  edge e39: Describe -[Imports]-> Check @file=cli/src/inspect.rs#mast_lint::link
+  edge e40: Context -[Imports]-> Ast @file=cli/src/context.rs#mast_lang_ast
+  edge e41: Context -[Imports]-> Corpus @file=cli/src/context.rs#mast_store::Corpus
+  edge e42: Context -[Imports]-> Discover @file=cli/src/context.rs#mast_index::discover_with_filter
+  edge e43: Context -[Imports]-> Utils @file=cli/src/context.rs#mast_internal_utils::path::ensure_within_root
+  edge e45: Cite -[Imports]-> MastTomlLoader @file=cli/src/cite.rs#mast_config::load
+  edge e46: Cite -[Imports]-> Utils @file=cli/src/cite.rs#mast_internal_utils::path::ensure_within_root
+  edge e50: Dispatch -[Triggers]-> Sync @file=cli/src/lib.rs#run_sync
+  edge e51: Dispatch -[Triggers]-> Serve note: the cli crate ships only the injection seam default_serve_handler ; the real server is wired by cmd/mast into the serve crate per serve-daemon
+  edge e52: Dispatch -[Triggers]-> Lsp note: the cli crate ships only the injection seam default_lsp_handler ; the real adapter is wired by cmd/mast into the lsp crate per lsp-adapter
+  edge e56: Init -[Imports]-> Utils @file=cli/src/init.rs#mast_internal_utils::fs::atomic_write
+  edge e57: Spec -[Imports]-> CorpusHandle note: sync.rs brace-imports sync_corpus from mast_persist and invokes it to persist the corpus snapshot
+  edge e53: SpecPatch -[Imports]-> Ast @file=cli/src/spec_patch.rs#mast_lang_ast
+  edge e54: SpecPatch -[Imports]-> Parser @file=cli/src/spec_patch.rs#mast_lang_parser::parse

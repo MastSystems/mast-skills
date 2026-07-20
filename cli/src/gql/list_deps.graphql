@@ -1,0 +1,7 @@
+query ListDeps($spec: String) {
+  listDeps(filter: { spec: $spec }) {
+    importer
+    imported
+    minVersion
+  }
+}

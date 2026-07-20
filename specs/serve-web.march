@@ -1,0 +1,107 @@
+spec: serve-web
+title: L6 architecture for the serve-web domain: GraphQL projection schema, HTTP daemon, and SPA web frontend
+status: pending
+version: 1
+roots: serve/
+
+uses { component:CorpusHandle } from persist
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library ProjectionSchema
+  port: build_schema
+  port: build_schema_with_limits
+  port: execute_sync
+  port: execute_sync_with_vars
+  port: schema_sdl
+  port: CorpusSchema
+  port: MAX_DEPTH_DEFAULT
+  port: MAX_COMPLEXITY_DEFAULT
+  port: QueryRoot
+  port: Spec
+  port: Rule
+  port: Define
+  port: Invariant
+  port: Inbound
+  port: Component
+  port: Connection
+  port: Domain
+  port: EdgeType
+  port: EdgeTypeAttr
+  port: Stats
+  port: StatusCount
+  port: SpecIdGql
+  port: RuleRef
+  port: ComponentId
+  port: DomainId
+  port: Lifecycle
+  port: SourcePos
+  port: EdgeKind
+  port: Direction
+  port: FacetFilter
+  port: TraversalArgs
+  expose: build_schema
+  expose: CorpusSchema
+  expose: QueryRoot
+
+adapter GraphQLResolver
+  port: QueryRootSpecs
+  port: QueryRootTypedLookups
+  port: QueryRootListCatalog
+  port: QueryRootTraversal
+  port: QueryRootFacetFiltered
+  port: QueryRootCore
+  port: list_specs
+  port: list_rules
+  port: list_defines
+  port: traverse
+  port: pending_rules
+  port: stats
+  port: xray_edges
+  port: cost_limits
+  port: max_depth
+  port: max_complexity
+  expose: QueryRoot
+
+service ServeDaemon
+  port: run
+  port: Config
+  port: build_router
+  port: graphql_post
+  port: graphql_get
+  port: WebDist
+  port: asset_response
+  port: spa_fallback_html
+  port: build_cors_layer
+  port: bind_warning_if_non_loopback
+  port: shutdown_signal
+  port: corpus_handle
+  expose: run
+  expose: Config
+  expose: build_router
+
+facade WebFrontend
+  port: xray_view
+  port: feature_card_view
+  port: domain_view
+  port: spec_dashboard
+  port: hero_graph
+  port: edge_kind_filter
+  port: dagre_force_layout
+  port: dependency_trail_view
+  port: status_board_view
+  port: graphql_client
+  port: typescript_codegen
+  port: build_output
+  expose: build_output
+
+Edges
+  edge e1: GraphQLResolver -[Implements]-> ProjectionSchema @file=schema/read/src/query.rs#QueryRoot
+  edge e2: ServeDaemon -[Imports]-> ProjectionSchema @file=serve/src/lib.rs#build_serve_schema
+  edge e3: ServeDaemon -[Imports]-> GraphQLResolver @file=serve/src/handler.rs#graphql_post
+  edge e4: ServeDaemon -[Reads]-> WebFrontend @file=serve/src/assets.rs#WebDist
+  edge e5: WebFrontend -[Reads]-> ServeDaemon @file=web/src/lib/client.ts#gqlClient
+  edge e6: WebFrontend -[Reads]-> ProjectionSchema @file=web/codegen.ts#schema
+  edge e7: ServeDaemon -[Imports]-> CorpusHandle @file=serve/src/lib.rs#CorpusHandle

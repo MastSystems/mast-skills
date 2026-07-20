@@ -1,0 +1,2636 @@
+{
+  "targets": [
+    {
+      "anchorKind": "code",
+      "filePath": ".bazelversion",
+      "method": null,
+      "specId": "env",
+      "symbol": "bazelversion"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".claude-plugin/marketplace.json",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "marketplace_manifest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".claude/settings.json",
+      "method": null,
+      "specId": "claude-code",
+      "symbol": "settings"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".claude/settings.json",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "project_settings"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".gitattributes",
+      "method": null,
+      "specId": "env",
+      "symbol": "gitattributes"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".github/workflows/pr-title.yml",
+      "method": null,
+      "specId": "ci-gates",
+      "symbol": "pr_title_workflow"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".github/workflows/pr-title.yml",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "pr_title"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".github/workflows/pr-title.yml",
+      "method": null,
+      "specId": "release-conventions",
+      "symbol": "pr_title_workflow"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".github/workflows/release-please.yml",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "release_please"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".github/workflows/release-please.yml",
+      "method": null,
+      "specId": "release-conventions",
+      "symbol": "release_please_workflow"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".gitignore",
+      "method": null,
+      "specId": "env",
+      "symbol": "gitignore"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": ".release-please-manifest.json",
+      "method": null,
+      "specId": "release-conventions",
+      "symbol": "release_please_manifest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "BUILD.bazel",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "dep_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "BUILD.bazel",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "import_layer"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "BUILD.bazel",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_archtest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "Cargo.toml",
+      "method": null,
+      "specId": "env",
+      "symbol": "cargo_toml"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "MODULE.bazel",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "archtest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "bench/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "bench"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cfg/src/lib.rs",
+      "method": "DEFAULT_LINE_WIDTH",
+      "specId": "prose-width",
+      "symbol": "default_line_width"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cfg/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "config_pkg"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cfg/src/lib.rs",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "config"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cfg/src/lib.rs",
+      "method": null,
+      "specId": "mast-config",
+      "symbol": "config_pkg"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cfg/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "config"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/ci.rs",
+      "method": "GATES",
+      "specId": "cli-ci",
+      "symbol": "gates_slice"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/ci.rs",
+      "method": null,
+      "specId": "cli-ci",
+      "symbol": "ci_dispatch"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/cite.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "cli_cite"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "FOOTER_TEMPLATE",
+      "specId": "context-render-layout",
+      "symbol": "footer_template"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "GENERATED_MARKER",
+      "specId": "context-render",
+      "symbol": "generated_marker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "INITIAL_ZONE_BODY",
+      "specId": "context-onboard",
+      "symbol": "initial_zone_body"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "PLACEHOLDER_MARKER",
+      "specId": "context-onboard",
+      "symbol": "placeholder_marker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "ROW_LIMIT_PER_GROUP",
+      "specId": "context-render-layout",
+      "symbol": "row_limit_per_group"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "SENTINEL_BEGIN",
+      "specId": "context-onboard",
+      "symbol": "sentinel_begin"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "SPARSE_THRESHOLD",
+      "specId": "context-render-layout",
+      "symbol": "sparse_threshold"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "STATUS_GROUP_ORDER",
+      "specId": "context-render-layout",
+      "symbol": "status_group_order"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "TITLE_MAX_LEN",
+      "specId": "context-render-layout",
+      "symbol": "title_max_len"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "build_zone_content",
+      "specId": "context-render",
+      "symbol": "build_zone_content"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "parse_agents_md",
+      "specId": "agents-import",
+      "symbol": "context_parse"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "render_draft_ast",
+      "specId": "agents-import",
+      "symbol": "context_render"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "render_help_discovery",
+      "specId": "context-render-layout",
+      "symbol": "render_help_discovery"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "run_context_import",
+      "specId": "agents-import",
+      "symbol": "context_import"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "run_context_onboard",
+      "specId": "context-onboard",
+      "symbol": "context_onboard"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/context.rs",
+      "method": "run_context_render",
+      "specId": "context-render",
+      "symbol": "context_render"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/doctor.rs",
+      "method": "detect_phase",
+      "specId": "doctor",
+      "symbol": "detect_phase"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/doctor.rs",
+      "method": "run_doctor",
+      "specId": "doctor",
+      "symbol": "run_doctor"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/doctor_checks.rs",
+      "method": "DOCTOR_CHECKS",
+      "specId": "doctor",
+      "symbol": "DOCTOR_CHECKS"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/hook.rs",
+      "method": null,
+      "specId": "agent-onboarding",
+      "symbol": "hook_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/init.rs",
+      "method": "ensure_hook_entry",
+      "specId": "agent-onboarding",
+      "symbol": "ensure_hook"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/init.rs",
+      "method": "merge_claude_hooks",
+      "specId": "agent-onboarding",
+      "symbol": "merge_hooks"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/init.rs",
+      "method": null,
+      "specId": "agent-onboarding",
+      "symbol": "init_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/inspect.rs",
+      "method": "describe_constitution",
+      "specId": "gov-cli",
+      "symbol": "describe_constitution"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/inspect.rs",
+      "method": "describe_governance",
+      "specId": "gov-cli",
+      "symbol": "describe_governance"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/inspect.rs",
+      "method": "describe_governance_for",
+      "specId": "gov-cli",
+      "symbol": "describe_governance_for"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/inspect.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "cli_describe"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/inspect.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "cli_describe"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/internal.rs",
+      "method": "run_internal_debug",
+      "specId": "cli-debug",
+      "symbol": "run_internal_debug"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": "LintCommand",
+      "specId": "cli-command-tree",
+      "symbol": "lint_command"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": "dispatch",
+      "specId": "presentation-layer",
+      "symbol": "cli_dispatch"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": "dispatch_lint",
+      "specId": "cli-command-tree",
+      "symbol": "dispatch_lint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": "run",
+      "specId": "cli-command-tree",
+      "symbol": "run"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": null,
+      "specId": "cli-api-contract",
+      "symbol": "cli"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": null,
+      "specId": "cli-debug",
+      "symbol": "internal_debug_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "cli"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_check",
+      "specId": "cli-ci",
+      "symbol": "run_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_check",
+      "specId": "lint-link",
+      "symbol": "lint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_ci_with_opts",
+      "specId": "cli-ci",
+      "symbol": "allow_empty_guard"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_debug",
+      "specId": "cli-debug",
+      "symbol": "run_lint_debug"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_fmt",
+      "specId": "cli-ci",
+      "symbol": "run_fmt"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": "run_lint_fmt",
+      "specId": "cli-fmt",
+      "symbol": "run_fmt"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": null,
+      "specId": "cli-ci",
+      "symbol": "ci_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": null,
+      "specId": "cli-ci",
+      "symbol": "exit_code"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": null,
+      "specId": "cli-fmt",
+      "symbol": "exit_code"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/lint.rs",
+      "method": null,
+      "specId": "cli-fmt",
+      "symbol": "fmt_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/query.rs",
+      "method": "list_constitutions",
+      "specId": "gov-cli",
+      "symbol": "list_constitutions"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/query.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "cli_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/query.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "cli_list"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/query.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "cli_list"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/spec.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "cli_spec"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/spec.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "spec_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/src/spec.rs",
+      "method": null,
+      "specId": "spec-access",
+      "symbol": "spec_cmd"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/tests/it/cli_spec.rs",
+      "method": null,
+      "specId": "spec-access",
+      "symbol": "spec_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/tests/it/dep_topology.rs",
+      "method": null,
+      "specId": "build-topology",
+      "symbol": "dep_topology_checker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/tests/it/doctor.rs",
+      "method": null,
+      "specId": "doctor",
+      "symbol": "doctor_tests"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cli/tests/it/doctor_catalog.rs",
+      "method": "doctor_catalog_totality",
+      "specId": "doctor",
+      "symbol": "doctor_catalog_totality"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": "cancel-stale",
+      "specId": "ci-gates",
+      "symbol": "cancel_stale_step"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": "dep-parity",
+      "specId": "ci-gates",
+      "symbol": "dep_parity_step"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": "spec-lint",
+      "specId": "ci-gates",
+      "symbol": "spec_lint_step"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": "test",
+      "specId": "ci-gates",
+      "symbol": "test_step"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": null,
+      "specId": "ci-gates",
+      "symbol": "cloudbuild"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cloudbuild.yaml",
+      "method": null,
+      "specId": "env",
+      "symbol": "rust_ci"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cmd/mast-server/src/serve.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_cli_dispatch"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "cmd/mast/src/main.rs",
+      "method": null,
+      "specId": "cmd-mast-entrypoint",
+      "symbol": "main_fn"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "docs/skill-v2-eval/spec/run.sh",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "spec_eval"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/spec.ebnf",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "grammar"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/spec.ebnf",
+      "method": null,
+      "specId": "grammar-contract",
+      "symbol": "grammar_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/spec.ebnf",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "unified_grammar"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/spec.ebnf",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "grammar_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/tests/line_cap.rs",
+      "method": null,
+      "specId": "grammar-contract",
+      "symbol": "grammar_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/tests/line_cap.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "unified_grammar_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "grammar/tests/line_cap.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "grammar_cap"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "index/src/lib.rs",
+      "method": "discover",
+      "specId": "index-discovery",
+      "symbol": "discover"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "index/src/lib.rs",
+      "method": "is_spec_file",
+      "specId": "sig",
+      "symbol": "is_spec_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "index/src/lib.rs",
+      "method": "load_ignore_file",
+      "specId": "index-discovery",
+      "symbol": "load_ignore"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "index/src/lib.rs",
+      "method": "matches_ignore",
+      "specId": "index-discovery",
+      "symbol": "matches_ignore"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "index/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "index"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "inspect/export/src/lib.rs",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "inspect_export"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "inspect/src/lib.rs",
+      "method": "graduate",
+      "specId": "design-lifecycle",
+      "symbol": "graduate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "inspect/src/lib.rs",
+      "method": "graduate",
+      "specId": "spec-graduate",
+      "symbol": "graduate_fn"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "inspect/src/patterns.rs",
+      "method": "detect_all",
+      "specId": "blueprint-patterns",
+      "symbol": "detect_all"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/entity-core/src/lib.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "entity_core"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/graph-core/src/lib.rs",
+      "method": null,
+      "specId": "corpus-graph-unification",
+      "symbol": "graph_core_lib"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/graph-core/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "graph_core"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/graph-core/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "graph_core_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/onboarding-core/src/lib.rs",
+      "method": "Phase",
+      "specId": "doctor",
+      "symbol": "phase_ladder"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/onboarding-core/src/lib.rs",
+      "method": "guidance",
+      "specId": "doctor",
+      "symbol": "guidance"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/op-core/src/lib.rs",
+      "method": null,
+      "specId": "op-core",
+      "symbol": "op_core_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/utils/src/fs.rs",
+      "method": "lock_spec_writes",
+      "specId": "manager-transact",
+      "symbol": "write_lock"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "internal/utils/src/lib.rs",
+      "method": "content_fingerprint",
+      "specId": "manager-transact",
+      "symbol": "content_fingerprint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": ":effective",
+      "specId": "lint-kind-dispatch",
+      "symbol": "effective"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": ":from_spec",
+      "specId": "lint-kind-dispatch",
+      "symbol": "from_spec"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "BoundaryEntry",
+      "specId": "lang-ast",
+      "symbol": "boundary_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "Constraint",
+      "specId": "lang-ast",
+      "symbol": "constraint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "Constraint",
+      "specId": "lang-sci",
+      "symbol": "ast_constraint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "HeaderField",
+      "specId": "lang-ast",
+      "symbol": "header_field"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "Pos",
+      "specId": "lang-ast",
+      "symbol": "pos_struct"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "Rule",
+      "specId": "lang-ast",
+      "symbol": "rule"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "RuleSegment",
+      "specId": "lang-ast",
+      "symbol": "rule_segment"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "SpecFile",
+      "specId": "lang-ast",
+      "symbol": "spec_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "SpecFile",
+      "specId": "lang-sci",
+      "symbol": "ast_specfile"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": "SpecKind",
+      "specId": "lint-kind-dispatch",
+      "symbol": "spec_kind"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "march_ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/ast/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "ast_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/debug/src/lib.rs",
+      "method": "dump",
+      "specId": "debug",
+      "symbol": "tree"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "fmt_boundary",
+      "specId": "lang-format",
+      "symbol": "fmt_boundary"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "fmt_constraint",
+      "specId": "lang-format",
+      "symbol": "fmt_constraint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "fmt_define",
+      "specId": "lang-format",
+      "symbol": "fmt_define"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "fmt_invariant_decl",
+      "specId": "lang-format",
+      "symbol": "fmt_invariant"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "format_mspec",
+      "specId": "lang-format",
+      "symbol": "spec_template"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "format_with_width",
+      "specId": "lang-format",
+      "symbol": "format_with_width"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "format_with_width",
+      "specId": "prose-width",
+      "symbol": "format_with_width"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "reflow_pipe_block",
+      "specId": "lang-format",
+      "symbol": "reflow_pipe_block"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "reflow_pipe_block",
+      "specId": "prose-width",
+      "symbol": "reflow_pipe_block"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "render_segments",
+      "specId": "lang-format",
+      "symbol": "render_segments"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "render_status_chip",
+      "specId": "lang-format",
+      "symbol": "render_status_chip"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": "spec",
+      "specId": "lang-format",
+      "symbol": "spec_function"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "formatter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "template"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "formatter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "lang-sci",
+      "symbol": "formatter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "format_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/format/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "formatter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/layer-dispatch/src/lib.rs",
+      "method": "parse_file",
+      "specId": "lang-parser",
+      "symbol": "parse_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/layer-dispatch/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "layer_dispatch"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/lexer/src/lib.rs",
+      "method": "new",
+      "specId": "lang-lexer",
+      "symbol": "lexer_new"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/lexer/src/lib.rs",
+      "method": "next_token",
+      "specId": "lang-lexer",
+      "symbol": "lexer_next"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/lexer/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "lexer_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/lexer/src/lib.rs",
+      "method": null,
+      "specId": "lang-sci",
+      "symbol": "lexer"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/lexer/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "lexer"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": "parse",
+      "specId": "lang-parser",
+      "symbol": "parse"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": "parse_compliance_block",
+      "specId": "gov-compliance",
+      "symbol": "parse_compliance_prefix"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": "parse_mspec_body",
+      "specId": "lang-parser",
+      "symbol": "parse_spec_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": "skip_to_next_keyword",
+      "specId": "lang-parser",
+      "symbol": "skip_to_next_keyword"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "gov-domain-enforcement",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "parser_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "parser_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "parser"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/parser/tests/it/parser_test.rs",
+      "method": null,
+      "specId": "lang-testutil",
+      "symbol": "parse_all_goldens"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/testutil/src/lib.rs",
+      "method": "read_fixture",
+      "specId": "lang-testutil",
+      "symbol": "read_fixture"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/testutil/src/lib.rs",
+      "method": "write_file",
+      "specId": "lang-testutil",
+      "symbol": "write_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/testutil/src/lib.rs",
+      "method": null,
+      "specId": "lang-testutil",
+      "symbol": "fixtures_fs"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/testutil/src/lib.rs",
+      "method": null,
+      "specId": "lang-testutil",
+      "symbol": "write_mast_toml"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/token/src/lib.rs",
+      "method": "Token",
+      "specId": "lang-token",
+      "symbol": "token_struct"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/token/src/lib.rs",
+      "method": "Type",
+      "specId": "lang-token",
+      "symbol": "token_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lang/token/src/lib.rs",
+      "method": null,
+      "specId": "lang-token",
+      "symbol": "type_string"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lefthook.yml",
+      "method": null,
+      "specId": "env",
+      "symbol": "lefthook"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/schema/src/lib.rs",
+      "method": "when",
+      "specId": "lint-kind-dispatch",
+      "symbol": "schema_conditional"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/schema/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "schema"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/schema/src/lib.rs",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "schema"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/cite.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "cite_module"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "GovernanceIndex",
+      "specId": "gov-linker-verify",
+      "symbol": "governance_index"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "compliance_check",
+      "specId": "gov-compliance",
+      "symbol": "compliance_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "compliance_check",
+      "specId": "gov-domain-enforcement",
+      "symbol": "compliance_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "compliance_check",
+      "specId": "gov-linker-verify",
+      "symbol": "compliance_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "compliance_severity_fn",
+      "specId": "gov-compliance",
+      "symbol": "compliance_severity"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "compliance_severity_fn",
+      "specId": "gov-linker-verify",
+      "symbol": "compliance_severity"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "coverage_check",
+      "specId": "gov-linker-verify",
+      "symbol": "coverage_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "enforces_target_valid_check",
+      "specId": "gov-domain-enforcement",
+      "symbol": "enforces_target_valid"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "enforces_target_valid_check",
+      "specId": "gov-linker-verify",
+      "symbol": "enforces_target_valid"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "normalize_file_ref",
+      "specId": "gov-linker-verify",
+      "symbol": "normalize_file_ref"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "roots_overlap_check",
+      "specId": "gov-domain-enforcement",
+      "symbol": "roots_overlap"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "roots_overlap_check",
+      "specId": "gov-linker-verify",
+      "symbol": "roots_overlap"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "structural_constraint_check",
+      "specId": "gov-linker-verify",
+      "symbol": "structural_constraint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/gov_verify.rs",
+      "method": "verify_governance",
+      "specId": "gov-linker-verify",
+      "symbol": "verify_governance"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "FEATURE_VALIDATORS",
+      "specId": "lint-kind-dispatch",
+      "symbol": "kind_slices"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "FileRefPath",
+      "specId": "lint-linker-verify",
+      "symbol": "file_ref_path"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "Result",
+      "specId": "lint-check",
+      "symbol": "result_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "Result",
+      "specId": "lint-per-file",
+      "symbol": "result_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "Severity",
+      "specId": "lint-per-file",
+      "symbol": "severity_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "SpecGraph",
+      "specId": "lint-linker-graph",
+      "symbol": "dep_graph_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "SpecGraph",
+      "specId": "lint-linker-phases",
+      "symbol": "spec_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "any_depends_on",
+      "specId": "lint-linker-verify",
+      "symbol": "any_depends_on"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "any_depends_on_from",
+      "specId": "lint-linker-verify",
+      "symbol": "any_depends_on_from"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "build_dep_graph",
+      "specId": "lint-linker-graph",
+      "symbol": "build_dep_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check",
+      "specId": "lint-check",
+      "symbol": "check_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_boundary_directions",
+      "specId": "lint-per-file",
+      "symbol": "boundary_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_completeness",
+      "specId": "lint-per-file",
+      "symbol": "completeness_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_compliance_block",
+      "specId": "gov-compliance",
+      "symbol": "collect_compliance"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_define_no_file_refs",
+      "specId": "lint-per-file",
+      "symbol": "define_no_file_ref_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_duplicate_defines",
+      "specId": "lint-per-file",
+      "symbol": "dup_defines"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_exports_valid",
+      "specId": "lint-per-file-extends",
+      "symbol": "exports_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_extends_constraints",
+      "specId": "lint-per-file-extends",
+      "symbol": "extends_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_header_fields",
+      "specId": "lint-per-file",
+      "symbol": "header_fields"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_invariant_placeholders",
+      "specId": "lint-per-file",
+      "symbol": "invariant_placeholders"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_march_enforces_syntax",
+      "specId": "gov-domain-enforcement",
+      "symbol": "enforces_validators"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_march_roots_trailing_slash",
+      "specId": "gov-domain-enforcement",
+      "symbol": "roots_validators"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_new_spec_open_markers",
+      "specId": "lint-per-file",
+      "symbol": "new_open_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_non_empty_blocks",
+      "specId": "lint-per-file",
+      "symbol": "blocks_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_open_markers",
+      "specId": "lint-per-file",
+      "symbol": "open_markers_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_placeholders",
+      "specId": "lint-per-file",
+      "symbol": "placeholders_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_prose_width",
+      "specId": "prose-width",
+      "symbol": "check_prose_width"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_rationale_keys",
+      "specId": "lint-per-file",
+      "symbol": "rationale_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_reserved_constraint_prefixes",
+      "specId": "lint-reserved-prefixes",
+      "symbol": "reserved_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_rule_ids",
+      "specId": "lint-per-file-rule-ids",
+      "symbol": "id_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_rule_status",
+      "specId": "lint-per-file-chips",
+      "symbol": "chip_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_symbol_table",
+      "specId": "lint-per-file",
+      "symbol": "symbol_table"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "check_weasel_words",
+      "specId": "lint-per-file",
+      "symbol": "weasel_check"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "collect_from_ast",
+      "specId": "lint-linker-phases",
+      "symbol": "collect_from_ast"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "governance",
+      "specId": "gov-linker-verify",
+      "symbol": "governance_mod"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "link",
+      "specId": "lint-linker-phases",
+      "symbol": "link_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "link_from_unlinked",
+      "specId": "lint-linker-phases",
+      "symbol": "link_from_unlinked"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "lint",
+      "specId": "gov-compliance",
+      "symbol": "linter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "lint",
+      "specId": "gov-domain-enforcement",
+      "symbol": "linter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "lint",
+      "specId": "lint-kind-dispatch",
+      "symbol": "lint_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "lint",
+      "specId": "lint-per-file",
+      "symbol": "lint_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "lint_with_schema",
+      "specId": "lint-kind-dispatch",
+      "symbol": "lint_with_schema"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "load",
+      "specId": "lint-load",
+      "symbol": "load_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "resolve_spec",
+      "specId": "lint-linker-phases",
+      "symbol": "resolve_spec"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "topo_sort",
+      "specId": "lint-linker-graph",
+      "symbol": "topo_sort"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "valid_rule_statuses",
+      "specId": "lint-per-file-chips",
+      "symbol": "chip_valid_set"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "validators_for_kind",
+      "specId": "lint-kind-dispatch",
+      "symbol": "validators_for_kind"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_file_ref_paths",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_file_ref_paths"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_graph",
+      "specId": "gov-compliance",
+      "symbol": "linker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_graph",
+      "specId": "gov-domain-enforcement",
+      "symbol": "linker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_graph",
+      "specId": "gov-linker-verify",
+      "symbol": "verify_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_graph",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_graph"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_missing_deps",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_missing_deps"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_ref_target_overlap",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_ref_target_overlap"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_shadowing",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_shadowing"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_spec_constraint_resolution",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_spec_constraint_resolution"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_spec_ref_resolution",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_spec_ref_resolution"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_target_conflicts",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_target_conflicts"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "verify_unresolved_refs",
+      "specId": "lint-linker-verify",
+      "symbol": "verify_unresolved_refs"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": "weasel_words",
+      "specId": "lint-per-file",
+      "symbol": "weasel_table"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "linker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "linter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "linker"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "linter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "lint_validators"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "gov-constitution",
+      "symbol": "linter"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "resolver"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "lint_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "lint"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/tests/it/link_test.rs",
+      "method": null,
+      "specId": "lint-testing",
+      "symbol": "link_tests"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/tests/it/lint_test.rs",
+      "method": "parse_spec",
+      "specId": "lint-testing",
+      "symbol": "parse_spec"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "lint/tests/it/lint_test.rs",
+      "method": null,
+      "specId": "lang-testutil",
+      "symbol": "lint_helpers"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/core/src/patch.rs",
+      "method": "RuleSetStatus",
+      "specId": "spec-graduate",
+      "symbol": "rule_set_status"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/core/src/pipeline.rs",
+      "method": "BaselineMismatch",
+      "specId": "manager-transact",
+      "symbol": "baseline_mismatch"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/core/src/pipeline.rs",
+      "method": "pipeline_tail",
+      "specId": "manager-transact",
+      "symbol": "pipeline_tail"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/access.rs",
+      "method": ":Access",
+      "specId": "manager-layer",
+      "symbol": "access_markers"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/access.rs",
+      "method": "ReadOnly",
+      "specId": "manager-layer",
+      "symbol": "read_only_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/access.rs",
+      "method": "ReadWrite",
+      "specId": "manager-layer",
+      "symbol": "read_write_type"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/apply.rs",
+      "method": "Manager",
+      "specId": "manager-layer",
+      "symbol": "manager_trait"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/apply.rs",
+      "method": "apply",
+      "specId": "manager-transact",
+      "symbol": "apply_fn"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/apply.rs",
+      "method": "is_active_constitution",
+      "specId": "manager-layer",
+      "symbol": "is_active_constitution"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/apply.rs",
+      "method": "is_legal_transition",
+      "specId": "manager-layer",
+      "symbol": "is_legal_transition"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/apply.rs",
+      "method": "run_evolution_constraints",
+      "specId": "manager-layer",
+      "symbol": "evolution_fn"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "ManagerError",
+      "specId": "manager-layer",
+      "symbol": "manager_error"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "MutationOutcome",
+      "specId": "manager-layer",
+      "symbol": "mutation_outcome"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "Repository",
+      "specId": "manager-layer",
+      "symbol": "manager_repo"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "apply",
+      "specId": "manager-layer",
+      "symbol": "manager_apply"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "corpus_repo",
+      "specId": "manager-layer",
+      "symbol": "repo_write_impl"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "get_spec",
+      "specId": "manager-layer",
+      "symbol": "repo_read_impl"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": "reader",
+      "specId": "manager-layer",
+      "symbol": "reader_method"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/lib.rs",
+      "method": null,
+      "specId": "manager-layer",
+      "symbol": "manager_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "manager/src/policy.rs",
+      "method": "OrgPolicy",
+      "specId": "manager-layer",
+      "symbol": "org_policy_trait"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "mast.toml",
+      "method": null,
+      "specId": "mast-bot-automation",
+      "symbol": "mast_toml"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "mast.toml",
+      "method": null,
+      "specId": "mast-config",
+      "symbol": "config_file"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "mise.toml",
+      "method": null,
+      "specId": "env",
+      "symbol": "mise"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "mspec.schema",
+      "method": null,
+      "specId": "design-lifecycle",
+      "symbol": "schema"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/error.rs",
+      "method": "TransactError",
+      "specId": "manager-transact",
+      "symbol": "transact_error"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/error.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "persist_error"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/lib.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "persist_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/live.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "persist_live"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/redb_store.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "persist_redb_store"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/store.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "persist_store"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/transact.rs",
+      "method": ":transact",
+      "specId": "manager-transact",
+      "symbol": "transact_method"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/transact.rs",
+      "method": "CorpusRepo",
+      "specId": "manager-transact",
+      "symbol": "corpus_repo"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "persist/src/transact.rs",
+      "method": "ProjectionState",
+      "specId": "manager-transact",
+      "symbol": "projection_state"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "plugins/mast/.claude-plugin/plugin.json",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_manifest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "plugins/mast/.mast-version",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_version_pin"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "plugins/mast/bin/mast",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_shim"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "plugins/mast/hooks/hooks.json",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_hooks"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "plugins/mast/hooks/hooks.json",
+      "method": null,
+      "specId": "spec-access-enforcement",
+      "symbol": "hooks"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "release-please-config.json",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "release_please_config"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "release-please-config.json",
+      "method": null,
+      "specId": "release-conventions",
+      "symbol": "release_please_config"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "schema/src/lib.rs",
+      "method": null,
+      "specId": "projection-schema",
+      "symbol": "schema_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "schema/tests/it/no_generic_args.rs",
+      "method": null,
+      "specId": "projection-schema",
+      "symbol": "schema_no_generic_args_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "schema/tests/it/r_cost_and_depth_limits.rs",
+      "method": null,
+      "specId": "projection-schema",
+      "symbol": "schema_cost_limits_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "schema/tests/it/r_resolver_completeness.rs",
+      "method": null,
+      "specId": "projection-schema",
+      "symbol": "schema_resolver_completeness_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/assets.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_assets"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/cors.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_cors"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/handler.rs",
+      "method": "graphql_post",
+      "specId": "presentation-layer",
+      "symbol": "serve_handler"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/handler.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_handler"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": "load_corpus",
+      "specId": "serve-daemon",
+      "symbol": "load_corpus"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": "run",
+      "specId": "presentation-layer",
+      "symbol": "serve_entry"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": "spawn_watchdog",
+      "specId": "serve-daemon",
+      "symbol": "idle_watchdog"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": "touch_activity",
+      "specId": "serve-daemon",
+      "symbol": "idle_activity_refresh"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": null,
+      "specId": "persist-layer",
+      "symbol": "serve_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/src/lib.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_crate"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/tests/it/r_asset_embed_test.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_embed_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/tests/it/r_graphql_handler_test.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "serve_handler_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/tests/it/r_idle_lifecycle_test.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "idle_serve_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "serve/tests/it/r_stale_snapshot_test.rs",
+      "method": null,
+      "specId": "serve-daemon",
+      "symbol": "reconcile_test"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "specs/mast.lock",
+      "method": null,
+      "specId": "cites",
+      "symbol": "lockfile"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": "governance_for",
+      "specId": "gov-domain-enforcement",
+      "symbol": "domain_for_path"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "cites",
+      "symbol": "store_def"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "corpus-graph-unification",
+      "symbol": "store_unify"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "loader"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "custom-headers",
+      "symbol": "store_def"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "data-plane",
+      "symbol": "store"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "data-plane",
+      "symbol": "store_load"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "lang-march",
+      "symbol": "store"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "march-typing",
+      "symbol": "store_ext"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "store/src/lib.rs",
+      "method": null,
+      "specId": "mast-governance",
+      "symbol": "store"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/Cargo.toml",
+      "method": null,
+      "specId": "onboarding-testbed",
+      "symbol": "crate_manifest"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/engine.rs",
+      "method": "apply_transition",
+      "specId": "onboarding-testbed",
+      "symbol": "engine"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/engine.rs",
+      "method": "run_scenario",
+      "specId": "onboarding-testbed",
+      "symbol": "sweep"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/expectation_matrix.rs",
+      "method": "bare_repo_asymmetry",
+      "specId": "onboarding-testbed",
+      "symbol": "bare_cells"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/expectation_matrix.rs",
+      "method": "expect",
+      "specId": "onboarding-testbed",
+      "symbol": "matrix"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/expectation_matrix.rs",
+      "method": "matrix_table",
+      "specId": "onboarding-testbed",
+      "symbol": "matrix_table"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/finding.rs",
+      "method": "Finding",
+      "specId": "onboarding-testbed",
+      "symbol": "findings"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/phase_ladder.rs",
+      "method": null,
+      "specId": "onboarding-testbed",
+      "symbol": "ladder"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/runner.rs",
+      "method": "SubprocessRunner",
+      "specId": "onboarding-testbed",
+      "symbol": "runner"
+    },
+    {
+      "anchorKind": "code",
+      "filePath": "testbed/src/scenario.rs",
+      "method": "Scenario",
+      "specId": "onboarding-testbed",
+      "symbol": "scenario"
+    },
+    {
+      "anchorKind": "context",
+      "filePath": "AGENTS.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "agents_md"
+    },
+    {
+      "anchorKind": "design",
+      "filePath": "docs/skill-v2-design.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "design_ref"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "README.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "readme"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "docs/skill-v2-eval/foreign-blind/RESULTS-2026-07-01.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "foreign_blind_results"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "docs/skill-v2-fragment-inventory.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "inventory"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "docs/skill-v2-fragment-ledger.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "ledger"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-author.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_agent_spec_author"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-author.md",
+      "method": null,
+      "specId": "subagent-contract",
+      "symbol": "plugin_agent_spec_author"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-explorer.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_agent_spec_explorer"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-explorer.md",
+      "method": null,
+      "specId": "subagent-contract",
+      "symbol": "plugin_agent_spec_explorer"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-red-team.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_agent_spec_red_team"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-red-team.md",
+      "method": null,
+      "specId": "subagent-contract",
+      "symbol": "plugin_agent_spec_red_team"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-refactor.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_agent_spec_refactor"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/agents/spec-refactor.md",
+      "method": null,
+      "specId": "subagent-contract",
+      "symbol": "plugin_agent_spec_refactor"
+    },
+    {
+      "anchorKind": "doc",
+      "filePath": "plugins/mast/skill-reference/REF-HOOKRULE.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "ref_hookrule"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/check/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_check"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/dag-plan/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_dag_plan"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/dag-plan/SKILL.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "dag_plan_skill"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/guide/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_guide"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/guide/SKILL.md",
+      "method": null,
+      "specId": "skill-suite",
+      "symbol": "guide_skill"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/mine/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_mine"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/orient/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_orient"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/spec/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_spec"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/spec/SKILL.md",
+      "method": null,
+      "specId": "spec-access-enforcement",
+      "symbol": "spec_skill"
+    },
+    {
+      "anchorKind": "skill",
+      "filePath": "plugins/mast/skills/start/SKILL.md",
+      "method": null,
+      "specId": "claude-plugin",
+      "symbol": "plugin_skill_start"
+    }
+  ]
+}

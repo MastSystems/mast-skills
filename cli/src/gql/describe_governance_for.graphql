@@ -1,0 +1,13 @@
+query DescribeGovernanceFor($path: String!) {
+  governanceFor(path: $path) {
+    file
+    domain
+    marchFile
+    root
+    enforcedConstitutions {
+      constitutionId
+      tierName
+      ruleRange
+    }
+  }
+}

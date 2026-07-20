@@ -1,0 +1,5 @@
+query DescribeGovernanceForRoots($domainId: String!) {
+  domainGovernanceDetail(domainId: $domainId) {
+    roots
+  }
+}

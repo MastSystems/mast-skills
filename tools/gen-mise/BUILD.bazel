@@ -1,0 +1,57 @@
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Generates mise.toml from each toolchain version's single authoritative home
+# (rust+node in MODULE.bazel, pnpm in web/package.json). See `src/lib.rs`.
+rust_library(
+    name = "mast-tools-gen-mise",
+    srcs = ["src/lib.rs"],
+    crate_name = "mast_tools_gen_mise",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+    ],
+)
+
+# Writer / genrule tool.
+#   `--emit <module> <pkgjson>`  prints mise.toml (used by :mise_generated below)
+#   `bazel run //tools/gen-mise -- --write`  regenerates mise.toml in the tree
+rust_binary(
+    name = "gen-mise",
+    srcs = ["src/main.rs"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [":mast-tools-gen-mise"],
+)
+
+# Pure generation/parsing unit tests (no filesystem) -- run under bazel.
+rust_test(
+    name = "mast-tools-gen-mise_test",
+    crate = ":mast-tools-gen-mise",
+)
+
+# Freshness gate. Inputs are just two files, so unlike the cargo<->bazel parity
+# check (which must `bazel run` to walk the whole tree) this rides the standard
+# `bazel test //...` sweep -- no dedicated CI step. The genrule regenerates
+# mise.toml from the sources; diff_test fails if the committed copy drifts.
+genrule(
+    name = "mise_generated",
+    srcs = [
+        "//:MODULE.bazel",
+        "//web:package.json",
+    ],
+    outs = ["mise.generated.toml"],
+    cmd = "$(execpath :gen-mise) --emit $(execpath //:MODULE.bazel) $(execpath //web:package.json) > $@",
+    tools = [":gen-mise"],
+)
+
+diff_test(
+    name = "mise_check",
+    failure_message = "mise.toml is stale or hand-edited. Run:  bazel run //tools/gen-mise -- --write",
+    file1 = "mise.generated.toml",
+    file2 = "//:mise.toml",
+)

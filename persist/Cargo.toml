@@ -1,0 +1,26 @@
+[package]
+name = "mast-persist"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+mast-internal-entity-core = { path = "../internal/entity-core" }
+mast-internal-utils = { path = "../internal/utils" }
+mast-store = { path = "../store" }
+redb = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint = { path = "../lint" }
+tokio = { workspace = true }

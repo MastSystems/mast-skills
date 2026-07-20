@@ -1,0 +1,16 @@
+{
+  "extendsEdges": [
+    {
+      "child": "agents-import",
+      "parent": "cli-api-contract"
+    },
+    {
+      "child": "context-onboard",
+      "parent": "cli-api-contract"
+    },
+    {
+      "child": "context-render",
+      "parent": "context-render-layout"
+    }
+  ]
+}

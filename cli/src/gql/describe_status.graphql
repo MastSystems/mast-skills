@@ -1,0 +1,17 @@
+query DescribeStatus {
+  specs {
+    id
+    status
+    ruleCount
+  }
+  pendingRules {
+    specId
+    ruleId
+  }
+  invariants {
+    specId
+    invId
+    name
+    status
+  }
+}

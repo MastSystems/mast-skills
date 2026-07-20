@@ -1,0 +1,9 @@
+{
+  "spec": {
+    "id": "core",
+    "ruleCount": 0,
+    "status": "DRAFT",
+    "title": "Core architectural invariants",
+    "version": 1
+  }
+}

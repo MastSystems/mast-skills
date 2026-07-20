@@ -1,0 +1,6 @@
+query DescribeGraduate($specId: SpecIdGql!, $anchors: [AnchorInput!]!) {
+  graduate(specId: $specId, anchors: $anchors) {
+    canonicalText
+    graduatedIds
+  }
+}

@@ -1,0 +1,23 @@
+spec: config
+title: L6 architecture for the config crate: mast.toml loader with ancestor walk
+status: pending
+version: 1
+roots: cfg/
+
+uses { component:Utils } from internal
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+scanner MastTomlLoader
+  port: load
+  port: Config
+  port: ConfigError
+  port: lockfile_path
+  expose: load
+  expose: Config
+  expose: ConfigError
+
+Edges
+  edge e1: MastTomlLoader -[Imports]-> Utils @file=cfg/src/lib.rs#mast_internal_utils

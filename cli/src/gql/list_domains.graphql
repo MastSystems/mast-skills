@@ -1,0 +1,11 @@
+query ListDomains {
+  domains {
+    id
+    title
+    status
+    version
+    componentCount
+    edgeCount
+    filePath
+  }
+}

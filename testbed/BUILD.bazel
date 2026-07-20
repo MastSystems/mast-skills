@@ -1,0 +1,49 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-testbed",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_testbed",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/onboarding-core:mast-internal-onboarding-core",
+        "//lang/testutil:mast-lang-testutil",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_binary(
+    name = "mast-testbed-bin",
+    srcs = ["src/main.rs"],
+    edition = "2021",
+    deps = [
+        ":mast-testbed",
+        "@crates//:serde_json",
+    ],
+)
+
+rust_test(
+    name = "mast-testbed_test",
+    crate = ":mast-testbed",
+    deps = [
+        "@crates//:proptest",
+    ],
+)
+
+rust_test(
+    name = "it",
+    srcs = ["tests/it.rs"],
+    edition = "2021",
+    # The IT binary drives the real compiled `mast` binary as runfiles data
+    # (onboarding-testbed R7 `binary_locator`).
+    data = ["//cmd/mast:mast"],
+    deps = [
+        ":mast-testbed",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)

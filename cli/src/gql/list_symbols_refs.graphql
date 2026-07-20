@@ -1,0 +1,7 @@
+query ListSymbolsRefs($search: String) {
+  listRefs(filter: { search: $search }) {
+    specId
+    symbol
+    filePath
+  }
+}

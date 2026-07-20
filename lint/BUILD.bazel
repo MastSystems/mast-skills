@@ -1,0 +1,48 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lint",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lint",
+    edition = "2021",
+    visibility = ["//:lint_consumers"],
+    deps = [
+        "//cfg:mast-config",
+        "//index:mast-index",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/parser:mast-lang-parser",
+        "//lint/export:mast-lint-export",
+        "//lint/schema:mast-lint-schema",
+        "@crates//:aho-corasick",
+        "@crates//:blake3",
+        "@crates//:serde",
+        "@crates//:thiserror",
+        "@crates//:toml",
+    ],
+)
+
+rust_test(
+    name = "mast-lint_test",
+    crate = ":mast-lint",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # `lint_test::*` walks the workspace `specs/` corpus and
+    # `gov_constitution_validator_test` reads `mast-governance.mspec`
+    # directly — both resolve via `mast_lang_testutil::corpus_dir()`.
+    data = ["//specs:all"],
+    deps = [
+        ":mast-lint",
+        "//lang/ast:mast-lang-ast",
+        "//lang/parser:mast-lang-parser",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint/schema:mast-lint-schema",
+        "@crates//:serde_json",
+    ],
+)

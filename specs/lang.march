@@ -1,0 +1,75 @@
+spec: lang
+title: L6 architecture for the lang crate: tokenization, parsing, AST, formatting, debug printing, and test utilities
+status: pending
+version: 1
+roots: lang/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library Token
+  port: Type
+  port: Token
+  expose: Type
+  expose: Token
+
+library Lexer
+  port: Lexer
+  port: new
+  port: next_token
+  expose: Lexer
+
+library Ast
+  port: SpecFile
+  port: Rule
+  port: Constraint
+  port: RuleSegment
+  port: BlockKind
+  port: Pos
+  expose: SpecFile
+  expose: BlockKind
+
+library Parser
+  port: parse
+  port: parse_str
+  port: parse_tokens
+  port: ParseError
+  port: Active
+  port: Bailed
+  expose: parse
+  expose: ParseError
+
+library Format
+  port: format
+  port: format_spec
+  port: render_segments
+  expose: format
+  expose: render_segments
+
+library Debug
+  port: dump
+  port: dump_spec
+  expose: dump
+
+harness Testutil
+  port: TempProject
+  port: write_file
+  port: read_fixture
+  expose: TempProject
+  expose: write_file
+
+dispatcher LayerDispatch
+  port: parse_file
+  expose: parse_file
+
+Edges
+  edge e1: Lexer -[Imports]-> Token @file=lang/lexer/src/lib.rs#mast_lang_token
+  edge e2: Parser -[Imports]-> Ast @file=lang/parser/src/lib.rs#mast_lang_ast
+  edge e3: Parser -[Imports]-> Lexer @file=lang/parser/src/lib.rs#mast_lang_lexer
+  edge e4: Parser -[Imports]-> Token @file=lang/parser/src/lib.rs#mast_lang_token
+  edge e5: Format -[Imports]-> Ast @file=lang/format/src/lib.rs#mast_lang_ast
+  edge e6: Debug -[Imports]-> Ast @file=lang/debug/src/lib.rs#mast_lang_ast
+  edge e7: LayerDispatch -[Imports]-> Ast @file=lang/layer-dispatch/src/lib.rs#mast_lang_ast
+  edge e8: LayerDispatch -[Imports]-> Lexer @file=lang/layer-dispatch/src/lib.rs#mast_lang_lexer
+  edge e9: LayerDispatch -[Imports]-> Parser @file=lang/layer-dispatch/src/lib.rs#mast_lang_parser

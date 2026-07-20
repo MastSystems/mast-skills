@@ -1,0 +1,8 @@
+query ListCites {
+  cites {
+    citingSpec
+    citingRule
+    targetSpec
+    targetRule
+  }
+}

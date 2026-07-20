@@ -1,0 +1,92 @@
+spec: internal
+title: L6 architecture for internal/: workspace-private leaf crates for archtest, typed-catalog primitives, typed-graph vocabulary, and shared utilities
+status: pending
+version: 1
+roots: internal/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+validator Archtest
+  port: assert_imports
+  port: assert_no_import
+  port: arch_edges
+  port: dep_graph
+  port: forbid_unsafe
+  port: import_layer_constraints
+  port: rust_ci_workflow
+  expose: assert_imports
+  expose: assert_no_import
+
+library CatalogCore
+  port: CatalogEntry
+  port: SchemaField
+  port: run
+  expose: CatalogEntry
+  expose: SchemaField
+  expose: run
+
+library CatalogMacros
+  port: SchemaField
+  port: register_catalog_entries
+  expose: SchemaField
+  expose: register_catalog_entries
+
+library EntityCore
+  port: ContentHash
+  port: EntityKind
+  port: Entity
+  port: entity_id
+  port: content_hash
+  expose: ContentHash
+  expose: EntityKind
+  expose: Entity
+
+library GraphCore
+  port: Node
+  port: Edge
+  port: NodeKind
+  port: EdgeKind
+  port: NodeId
+  port: ScopedNodeId
+  port: GlobalNodeId
+  port: NodePayload
+  port: EdgePayload
+  port: Layer
+  port: Direction
+  port: CrossLayerLink
+  port: Pos
+  expose: Node
+  expose: Edge
+  expose: NodeKind
+  expose: EdgeKind
+  expose: NodeId
+  expose: NodePayload
+  expose: EdgePayload
+  expose: Layer
+  expose: CrossLayerLink
+
+library Utils
+  port: fs
+  port: path
+  port: sort
+  port: serde_ext
+  port: atomic_write
+  port: ensure_within_root
+  port: to_slash
+  port: rel_slash
+  port: normalize_lexical
+  port: sorted_keys
+  port: sorted_keys_by
+  port: serialize_map_sorted_by_str
+  expose: atomic_write
+  expose: ensure_within_root
+  expose: sorted_keys
+  expose: sorted_keys_by
+  expose: to_slash
+  expose: rel_slash
+  expose: serialize_map_sorted_by_str
+
+Edges
+  edge e1: CatalogMacros -[Implements]-> CatalogCore @file=internal/catalog-macros/src/lib.rs#derive_schema_field

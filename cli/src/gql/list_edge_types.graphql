@@ -1,0 +1,10 @@
+query ListEdgeTypes {
+  edgeTypes {
+    name
+    filePath
+    attrs {
+      key
+      value
+    }
+  }
+}

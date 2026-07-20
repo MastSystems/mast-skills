@@ -1,0 +1,23 @@
+[package]
+name = "mast-manager-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-lang-ast = { path = "../../lang/ast" }
+mast-lang-format = { path = "../../lang/format" }
+mast-lang-parser = { path = "../../lang/parser" }
+mast-lint = { path = "../../lint" }
+mast-lint-export = { path = "../../lint/export" }
+mast-internal-utils = { path = "../../internal/utils" }
+mast-store = { path = "../../store" }
+mast-config = { path = "../../cfg" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-ast = { path = "../../lang/ast" }
+mast-lang-parser = { path = "../../lang/parser" }
+mast-lang-testutil = { path = "../../lang/testutil" }
+mast-lint-schema = { path = "../../lint/schema" }

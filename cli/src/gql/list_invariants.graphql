@@ -1,0 +1,6 @@
+query ListInvariants($spec: String) {
+  listInvariants(filter: { spec: $spec }) {
+    specId
+    value
+  }
+}

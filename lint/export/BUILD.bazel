@@ -1,0 +1,21 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lint-export",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lint_export",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//lang/ast:mast-lang-ast",
+        "//lint/schema:mast-lint-schema",
+        "@crates//:serde",
+    ],
+)
+
+rust_test(
+    name = "mast-lint-export_test",
+    crate = ":mast-lint-export",
+)

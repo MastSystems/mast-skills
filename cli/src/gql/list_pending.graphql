@@ -1,0 +1,12 @@
+query ListPending {
+  pendingRules {
+    specId
+    ruleId
+  }
+  invariants {
+    specId
+    invId
+    name
+    status
+  }
+}

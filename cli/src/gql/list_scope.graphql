@@ -1,0 +1,7 @@
+query ListScope($root: String!, $files: [String!]!) {
+  scope(root: $root, files: $files) {
+    specId
+    path
+    reason
+  }
+}

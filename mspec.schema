@@ -1,0 +1,89 @@
+# mspec.schema — extension header fields for the mast-spec corpus.
+#
+# Core fields (lang, spec, title, status, version, extends) live in
+# lint/schema/core.go and are always validated. The fields below extend
+# the header with archetype, grouping, and lifecycle signals used by the
+# linter, store, and agent pipeline (ADR-010, ADR-012).
+#
+# Attribute syntax is "key: value" with exactly 2-space indentation.
+# See lint/schema/extension.go for the parser.
+
+# attached_to — RETIRED in mast/3 (Phase 4a). Attachment now derives from
+# `uses { component:X } from <domain>` imports; a residual `attached_to:`
+# header is flagged by the `imports/attached-to-deprecated` linter warning.
+
+# archetype — primary axis for linter behavior and pipeline gating.
+# Required on every spec. See ADR-012 for how archetype gates the
+# autonomous agent pipeline.
+field archetype
+  type: enum
+  required: false
+  cardinality: single
+  values: feature, component, invariant, process, grammar
+
+# phase — lifecycle within a feature spec's implementation. Only
+# meaningful when archetype: feature. Linter warns when a feature has
+# no phase; errors when a non-feature has one.
+field phase
+  type: enum
+  required: false
+  cardinality: single
+  values: planning, building, stabilizing, shipped
+
+# milestone — free-text release or deadline tag (e.g. v0.3, 2026-Q2).
+# Text rather than enum to avoid churn in this schema file as
+# milestones turn over.
+field milestone
+  type: text
+  required: false
+  cardinality: single
+
+# epic — optional pointer to a parent feature spec that owns a cluster
+# of smaller specs. spec-ref so the linker verifies the target exists.
+# Distinct from `extends` (which carries inherited Defines/Invariants);
+# epic is narrative grouping only.
+field epic
+  type: spec-ref
+  required: false
+  cardinality: single
+
+# tracks — free-text workstream tags (e.g. lexer, linker, tooling).
+# Multiple because a component often participates in several tracks.
+field tracks
+  type: text
+  required: false
+  cardinality: multiple
+
+# supersedes — explicit replacement relation. A new spec replacing a
+# retired one declares `supersedes: old-id` to make the retirement
+# chain queryable through the corpus without overloading `extends`.
+field supersedes
+  type: spec-ref
+  required: false
+  cardinality: multiple
+
+# kind — governance spec kind. Used on constitution specs to distinguish
+# their role in the governance stack (gov-constitution R1).
+field kind
+  type: enum
+  required: false
+  cardinality: single
+  values: constitution, component, feature, workflow
+
+# design — relative file path to a design document (*-design.md) that
+# captures the design rationale for the spec. Validated for existence
+# by the linter. A warning fires when an active spec still carries
+# this header (design-lifecycle R7).
+field design
+  type: text
+  required: false
+  cardinality: single
+
+# plan — relative file path to a plan document (*-plan.md) that
+# captures the implementation plan for the spec. Validated for
+# existence by the linter. A warning fires when an active spec still
+# carries this header (design-lifecycle R7).
+field plan
+  type: text
+  required: false
+  cardinality: single

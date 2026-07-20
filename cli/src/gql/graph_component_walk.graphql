@@ -1,0 +1,5 @@
+query GraphComponentWalk($domain: DomainId!, $name: String!, $edge: EdgeKind!, $direction: Direction!, $depth: Int) {
+  component(args: { domain: $domain, name: $name }) {
+    connected(args: { edge: $edge, direction: $direction, depth: $depth })
+  }
+}

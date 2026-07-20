@@ -1,0 +1,8 @@
+query DescribeAttached($id: SpecIdGql!) {
+  spec(args: { id: $id }) {
+    attachedComponents {
+      domain
+      name
+    }
+  }
+}

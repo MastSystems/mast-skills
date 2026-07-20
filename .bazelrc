@@ -1,0 +1,48 @@
+# Bazel configuration for mast-spec.
+# PoC only — this file will grow as the migration progresses.
+
+# Work around Java TLS certificate resolution on Ubuntu 24.04 where
+# Bazel's embedded JVM doesn't pick up the system trust store by default.
+startup --host_jvm_args=-Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+startup --host_jvm_args=-Djavax.net.ssl.trustStorePassword=changeit
+
+# Clippy aspect — runs clippy on every rust_library/rust_test/
+# rust_binary in the transitive closure of the requested target set.
+# Warnings are turned into errors by default (rust_clippy_action in
+# @rules_rust//rust/private/clippy.bzl). Per-crate actions are
+# cacheable via the GCS HTTP remote cache, so reruns on unchanged
+# crates are near-zero-cost.
+build:clippy --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
+build:clippy --output_groups=+clippy_checks
+
+# Rustfmt aspect — runs `rustfmt --check` on every
+# rust_library/rust_test/rust_binary. Fails the build on any
+# unformatted file.
+build:fmt --aspects=@rules_rust//rust:defs.bzl%rustfmt_aspect
+build:fmt --output_groups=+rustfmt_checks
+
+# Both aspects are enabled by default so local `bazel build` / `bazel test`
+# match Cloud Build (cloudbuild.yaml runs
+# `bazel test //... --build_tests_only=false --config=fmt --config=clippy`).
+# Without this default, a push can fail CI on rustfmt/clippy alone after
+# a green local `bazel test` -- the asymmetry that motivated the change.
+# Caching keeps the overhead near zero on unchanged crates.
+build --config=fmt
+build --config=clippy
+
+# Compress remote-cache traffic on the wire. ~10-15% bandwidth saved on
+# both uploads and downloads in exchange for a small CPU tax. No semantic
+# change; safe to enable globally.
+build --remote_cache_compression=true
+
+# CI-only: skip downloading intermediate action outputs from the remote
+# cache. Cloud Build only needs test results and the //cmd/mast:mast
+# binary (consumed by the spec-lint step); leaving 1900+ cached rlibs on
+# GCS instead of pulling them into the sandbox cuts warm-cache wall time
+# by roughly two-thirds. Local dev keeps the default (all outputs on disk)
+# so `./bazel-bin/...` debugging still works.
+#
+# The regex carveout keeps //cmd/mast:mast available locally for the
+# downstream spec-lint step's `bazel-bin/cmd/mast/mast` invocation.
+build:ci --remote_download_minimal
+build:ci --remote_download_regex=.*/cmd/mast/mast$

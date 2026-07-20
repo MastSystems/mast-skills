@@ -1,0 +1,39 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Source-file filegroup consumed by `//schema/write:it`'s
+# `mask_registry_totality` test, which `syn`-parses `lang/ast/src/lib.rs` at
+# runtime to enumerate every `SpecFile` field and assert mask-registry totality.
+filegroup(
+    name = "src_files",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//schema/write:__pkg__"],
+)
+
+rust_library(
+    name = "mast-lang-ast",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lang_ast",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:serde",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "mast-lang-ast_test",
+    crate = ":mast-lang-ast",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        ":mast-lang-ast",
+        "@crates//:serde_json",
+    ],
+)

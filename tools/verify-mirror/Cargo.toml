@@ -1,0 +1,27 @@
+[package]
+name = "mast-tools-verify-mirror"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "verify-mirror"
+path = "src/main.rs"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+# Leak gate: faithful extended-regex matching (regex, already in the lockfile),
+# JSON validation, and the mirrored-Cargo.toml workspace-members check (toml).
+# No first-party deps -- a CI gate has no workspace edges.
+[dependencies]
+regex = "1"
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = { workspace = true }

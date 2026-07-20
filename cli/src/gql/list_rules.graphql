@@ -1,0 +1,8 @@
+query ListRules($status: Lifecycle, $spec: String) {
+  listRules(filter: { status: $status, spec: $spec }) {
+    specId
+    ruleId
+    status
+    constraintCount
+  }
+}

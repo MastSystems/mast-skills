@@ -1,0 +1,56 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Cargo<->Bazel first-party dependency-graph parity checker. See
+# `parity/AGENTS.md` and `src/lib.rs` for the contract.
+rust_library(
+    name = "mast-parity-cargo-bazel",
+    srcs = ["src/lib.rs"],
+    crate_name = "mast_parity_cargo_bazel",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:serde",
+        "@crates//:thiserror",
+        "@crates//:toml",
+    ],
+)
+
+# The CI gate entry point: `bazel run //parity/cargo-bazel:check` reads
+# $BUILD_WORKSPACE_DIRECTORY and exits non-zero on drift.
+rust_binary(
+    name = "check",
+    srcs = ["src/main.rs"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":mast-parity-cargo-bazel",
+        "@crates//:serde_json",
+    ],
+)
+
+# Pure parsing/comparison unit tests (no filesystem) -- run under bazel.
+rust_test(
+    name = "mast-parity-cargo-bazel_test",
+    crate = ":mast-parity-cargo-bazel",
+)
+
+# Lockfile-freshness gate: Cargo.lock's workspace-member versions must match
+# [workspace.package].version (release-please bumps the manifest but never
+# regenerates the lock, and the bazel build ignores Cargo.lock). A pure TOML
+# comparison — no cargo resolution (cold-registry `cargo update --offline`
+# fails outright), no git, no network — so it runs inside the single
+# `bazel test //...` action graph in CI and under `cargo test --workspace`
+# locally via the same tests/lockfile.rs.
+rust_test(
+    name = "lockfile",
+    size = "small",
+    srcs = ["tests/lockfile.rs"],
+    edition = "2021",
+    data = [
+        "//:Cargo.lock",
+        "//:Cargo.toml",
+    ],
+    deps = [":mast-parity-cargo-bazel"],
+)

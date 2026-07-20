@@ -1,0 +1,252 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "mast",
+  "scopeName": "source.mast",
+  "patterns": [
+    { "include": "#block-keywords" },
+    { "include": "#rule-header" },
+    { "include": "#rule-clauses" },
+    { "include": "#constraint-line" },
+    { "include": "#component-decl" },
+    { "include": "#component-attr" },
+    { "include": "#edge-line" },
+    { "include": "#edge-type-decl" },
+    { "include": "#uses-statement" },
+    { "include": "#header-field" },
+    { "include": "#inline-tokens" }
+  ],
+  "repository": {
+    "block-keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.block.mast",
+          "match": "^(References|Targets|Exports|Define|Boundary|Invariants|Edges|EdgeTypes)\\s*$"
+        },
+        {
+          "match": "^(Depends)\\s+(on)\\s*$",
+          "captures": {
+            "1": { "name": "keyword.control.block.mast" },
+            "2": { "name": "keyword.control.block.mast" }
+          }
+        }
+      ]
+    },
+    "rule-header": {
+      "match": "^(Rule)\\s+(R\\d+)(?:\\s+(\\[(?:new|active|amended|retired)(?:\\s*\\$[A-Za-z][A-Za-z0-9_-]*)*\\]))?\\s*$",
+      "captures": {
+        "1": { "name": "keyword.control.rule.mast" },
+        "2": { "name": "entity.name.type.rule-id.mast" },
+        "3": {
+          "patterns": [
+            { "include": "#status-chip-inner" }
+          ]
+        }
+      }
+    },
+    "status-chip-inner": {
+      "patterns": [
+        {
+          "match": "\\[(new|active|amended|retired)((?:\\s*\\$[A-Za-z][A-Za-z0-9_-]*)*)\\]",
+          "captures": {
+            "1": { "name": "entity.name.tag.status.mast" },
+            "2": {
+              "patterns": [
+                { "name": "variable.other.constant.anchor.mast", "match": "\\$[A-Za-z][A-Za-z0-9_-]*" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "rule-clauses": {
+      "patterns": [
+        {
+          "match": "^  (Given|When|Then)\\b(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.clause.mast" },
+            "2": { "patterns": [ { "include": "#rule-text-inner" } ] }
+          }
+        },
+        {
+          "match": "^  (Cites)\\b(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.clause.mast" },
+            "2": { "patterns": [ { "include": "#cite-entries" } ] }
+          }
+        }
+      ]
+    },
+    "cite-entries": {
+      "patterns": [
+        {
+          "match": "([A-Za-z][A-Za-z0-9_-]*)(\\.)(R\\d+)",
+          "captures": {
+            "1": { "name": "entity.name.module.cite.mast" },
+            "2": { "name": "punctuation.accessor.mast" },
+            "3": { "name": "entity.name.type.rule-id.mast" }
+          }
+        },
+        { "match": ",", "name": "punctuation.separator.mast" }
+      ]
+    },
+    "rule-text-inner": {
+      "patterns": [
+        { "include": "#placeholder" },
+        { "include": "#anchor" }
+      ]
+    },
+    "constraint-line": {
+      "patterns": [
+        {
+          "match": "^    (open)\\s*(:)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.open.mast" },
+            "2": { "name": "punctuation.separator.mast" },
+            "3": { "patterns": [ { "include": "#rule-text-inner" } ] }
+          }
+        },
+        {
+          "match": "^    (?:(MUST\\s+NOT|SHOULD\\s+NOT|MUST|SHOULD|MAY)\\s+)?(success|invariant)(\\.)([A-Za-z][A-Za-z0-9_-]*)\\s*(:)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.other.normative.mast" },
+            "2": { "name": "support.type.reserved.mast" },
+            "3": { "name": "punctuation.accessor.mast" },
+            "4": { "name": "entity.other.attribute-name.constraint.mast" },
+            "5": { "name": "punctuation.separator.mast" },
+            "6": { "patterns": [ { "include": "#rule-text-inner" } ] }
+          }
+        },
+        {
+          "match": "^    (?:(MUST\\s+NOT|SHOULD\\s+NOT|MUST|SHOULD|MAY)\\s+)?([A-Za-z][A-Za-z0-9_-]*)\\s*(:)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.other.normative.mast" },
+            "2": { "name": "entity.other.attribute-name.constraint.mast" },
+            "3": { "name": "punctuation.separator.mast" },
+            "4": { "patterns": [ { "include": "#rule-text-inner" } ] }
+          }
+        }
+      ]
+    },
+    "component-decl": {
+      "match": "^(component)\\s+([A-Za-z][A-Za-z0-9_-]*)(?:\\s*(:)\\s*([A-Za-z][A-Za-z0-9_-]*))?(?:\\s+(extends)\\s+([A-Za-z][A-Za-z0-9_-]*))?\\s*$",
+      "captures": {
+        "1": { "name": "storage.type.component.mast" },
+        "2": { "name": "entity.name.type.component.mast" },
+        "3": { "name": "punctuation.separator.mast" },
+        "4": { "name": "support.type.mast" },
+        "5": { "name": "storage.modifier.extends.mast" },
+        "6": { "name": "entity.name.type.component.mast" }
+      }
+    },
+    "component-attr": {
+      "match": "^  (port|expose)\\s*(:)(.*)$",
+      "captures": {
+        "1": { "name": "storage.modifier.attr.mast" },
+        "2": { "name": "punctuation.separator.mast" },
+        "3": { "name": "string.unquoted.attr-value.mast" }
+      }
+    },
+    "edge-line": {
+      "patterns": [
+        {
+          "match": "^  (edge)\\s+([A-Za-z][A-Za-z0-9_-]*)\\s*(:)\\s*([A-Za-z][A-Za-z0-9_-]*)\\s*(-\\[)([A-Za-z][A-Za-z0-9_-]*)?(\\]->)\\s*([A-Za-z][A-Za-z0-9_-]*)(.*)$",
+          "captures": {
+            "1": { "name": "storage.type.edge.mast" },
+            "2": { "name": "entity.name.tag.edge-id.mast" },
+            "3": { "name": "punctuation.separator.mast" },
+            "4": { "name": "entity.name.type.component.mast" },
+            "5": { "name": "keyword.operator.arrow.mast" },
+            "6": { "name": "support.type.edge-kind.mast" },
+            "7": { "name": "keyword.operator.arrow.mast" },
+            "8": { "name": "entity.name.type.component.mast" },
+            "9": { "patterns": [ { "include": "#edge-proof" } ] }
+          }
+        }
+      ]
+    },
+    "edge-proof": {
+      "patterns": [
+        { "include": "#file-ref" },
+        {
+          "match": "\\s*(note)\\s*(:)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.control.edge-proof.mast" },
+            "2": { "name": "punctuation.separator.mast" },
+            "3": { "name": "string.unquoted.note.mast" }
+          }
+        }
+      ]
+    },
+    "edge-type-decl": {
+      "match": "^  (edge-type)\\s+([A-Za-z][A-Za-z0-9_-]*)\\s*$",
+      "captures": {
+        "1": { "name": "storage.type.edge-type.mast" },
+        "2": { "name": "entity.name.type.edge-type.mast" }
+      }
+    },
+    "uses-statement": {
+      "match": "^(uses)\\s*(\\{)([^}]*)(\\})\\s*(from)\\s+([A-Za-z][A-Za-z0-9_-]*)\\s*$",
+      "captures": {
+        "1": { "name": "keyword.control.import.mast" },
+        "2": { "name": "punctuation.section.braces.begin.mast" },
+        "3": { "patterns": [ { "include": "#uses-entries" } ] },
+        "4": { "name": "punctuation.section.braces.end.mast" },
+        "5": { "name": "keyword.control.import.mast" },
+        "6": { "name": "entity.name.module.mast" }
+      }
+    },
+    "uses-entries": {
+      "patterns": [
+        {
+          "match": "(component|edge|edge-type|rule|define|spec)\\s*(:)\\s*([A-Za-z][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "support.type.uses-kind.mast" },
+            "2": { "name": "punctuation.separator.mast" },
+            "3": { "name": "entity.name.mast" }
+          }
+        },
+        { "match": ",", "name": "punctuation.separator.mast" }
+      ]
+    },
+    "header-field": {
+      "match": "^([A-Za-z][A-Za-z0-9_-]*)\\s*(:)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.header.mast" },
+        "2": { "name": "punctuation.separator.mast" },
+        "3": { "name": "string.unquoted.header-value.mast" }
+      }
+    },
+    "inline-tokens": {
+      "patterns": [
+        { "include": "#placeholder" },
+        { "include": "#anchor" },
+        { "include": "#file-ref" },
+        {
+          "name": "keyword.operator.version.mast",
+          "match": ">="
+        },
+        {
+          "name": "constant.numeric.mast",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "placeholder": {
+      "name": "variable.other.placeholder.mast",
+      "match": "\\{[A-Za-z][A-Za-z0-9_-]*(?:\\.[A-Za-z][A-Za-z0-9_-]*)*\\}"
+    },
+    "anchor": {
+      "name": "variable.other.constant.anchor.mast",
+      "match": "\\$[A-Za-z][A-Za-z0-9_-]*"
+    },
+    "file-ref": {
+      "match": "(@file=)(\\S+?)(?:(#|:)(\\S+))?(?=\\s|$)",
+      "captures": {
+        "1": { "name": "keyword.operator.file-ref.mast" },
+        "2": { "name": "string.unquoted.path.mast" },
+        "3": { "name": "punctuation.separator.anchor.mast" },
+        "4": { "name": "entity.name.anchor.mast" }
+      }
+    }
+  }
+}

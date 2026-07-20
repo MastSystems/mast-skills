@@ -1,0 +1,9 @@
+query RulesBySpec($specId: SpecIdGql!) {
+  spec(args: { id: $specId }) {
+    rules {
+      ruleId
+      status
+      constraintCount
+    }
+  }
+}

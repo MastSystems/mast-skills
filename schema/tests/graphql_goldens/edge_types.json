@@ -1,0 +1,64 @@
+{
+  "edgeTypes": [
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "a component implements a contract or interface declared by another component"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Implements"
+    },
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "a data-flow read ; a component reads bytes or structured data produced by another component"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Reads"
+    },
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "a data-flow write ; a component writes bytes or structured data consumed by another component"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Writes"
+    },
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "an event or signal flow ; one component triggers execution of another (workflow trigger , CLI hook , process spawn)"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Triggers"
+    },
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "generic build-time or run-time dependency edge ; the default used when an `.march` Edges block writes empty brackets `-[]->`"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Connects"
+    },
+    {
+      "attrs": [
+        {
+          "key": "semantics",
+          "value": "source-level symbol or type import ; a component pulls type definitions , traits , or constants from another"
+        }
+      ],
+      "filePath": "specs/arch.mtypes",
+      "name": "Imports"
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+# Root BUILD.bazel for mast-spec.
+# Exports Cargo.toml and Cargo.lock for crate_universe resolution.
+
+exports_files([
+    "Cargo.toml",
+    "Cargo.lock",
+    "schema.graphql",
+    # Inputs to //tools/gen-mise:mise_generated (rust+node pins) and the
+    # //tools/gen-mise:mise_check diff_test (committed copy).
+    "MODULE.bazel",
+    "mise.toml",
+    # `mast.toml` is mounted as runfiles by tests that load the
+    # workspace corpus (`mast_lint::load_corpus_inputs` walks ancestors
+    # for it). `mspec.schema` is referenced by `mast.toml` via its
+    # `schema_file` field and is read when the corpus loader resolves
+    # the extension schema — both must appear in runfiles for the
+    # workspace corpus to load under bazel.
+    "mast.toml",
+    "mspec.schema",
+])
+
+# ────────────────────────────────────────────────────────────────────
+#  Release cross-compilation platforms
+# ────────────────────────────────────────────────────────────────────
+#
+#  Target platforms for `bazel build //cmd/mast:mast --platforms=...` in
+#  .github/workflows/release-artifacts.yml. rules_rust selects the matching
+#  registered toolchain (MODULE.bazel `extra_target_triples`) by matching
+#  these constraints. NOTE: `@rules_rust//rust/platform:<triple>` labels are
+#  constraint/config targets, NOT `platform()` targets — passing them to
+#  --platforms fails with "does not provide PlatformInfo". Define real
+#  platforms here instead.
+
+platform(
+    name = "linux_x86_64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+platform(
+    name = "macos_x86_64",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:x86_64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+platform(
+    name = "macos_arm64",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:arm64",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# ────────────────────────────────────────────────────────────────────
+#  Architectural visibility groups
+# ────────────────────────────────────────────────────────────────────
+#
+#  These package_groups encode the layering invariants previously
+#  enforced by `internal/archtest` runtime tests (R22, R7 import-edge
+#  checks). Each "high" crate sets `visibility = ["//:<group>"]` on
+#  its rust_library, so a forbidden dep edge is rejected at
+#  `bazel build` analysis time rather than caught by a runtime test
+#  shelling out to `cargo tree`.
+#
+#  Known slack: bazel visibility is per-package. Integration-test
+#  targets (e.g. //lang/format:format_test) share their package with
+#  the library target, so listing "//lang/format" in a group permits
+#  both. The library's `deps = [...]` remains code-review-visible and
+#  bazel-queryable for true enforcement. Sub-crates whose visibility
+#  should differ (e.g. //inspect/export vs //inspect) already live in
+#  their own packages with their own BUILD.bazel files.
+
+# Only the binary entry point may depend on the CLI library.
+package_group(
+    name = "cli_consumers",
+    packages = [
+        "//cli",  # cli's own integration tests
+        "//cmd/mast",
+        # build-topology v12 R14 (cmd_server_topology): the PURE `mast-server`
+        # daemon links only {clap, mast-serve, mast-lsp} — NOT mast-cli.
+    ],
+)
+
+# Lint is consumed by the CLI, manager, and feature/persistence layers.
+# Lang/* crates MAY NOT depend on lint (layer invariant from R22).
+package_group(
+    name = "lint_consumers",
+    packages = [
+        "//cli",
+        "//cmd/mast",
+        # build-topology v12 R14: the PURE mast-server daemon does NOT link
+        # mast-lint directly (it arrives transitively via //serve).
+        # ADR-009-A1 Phase 2: the in-process executor crate links mast-lint
+        # (load_corpus_inputs) for the in-process GraphQL read/write path.
+        "//executor",
+        "//inspect",
+        "//lint/...",  # lint/schema, lint/export sub-crates
+        "//lsp",
+        "//manager",
+        "//manager/core",
+        "//persist",
+        "//schema",
+        # schema crate-split: schema/read projects the data plane and links
+        # mast-lint (load_corpus_inputs) for the in-process read path.
+        "//schema/read",
+        "//serve",
+        "//store",  # test-only dep edge; see slack note above
+    ],
+)
+
+# Store is consumed by feature/manager crates and the CLI.
+# Lang/* and lint MAY NOT depend on store (R22, data-plane invariant).
+package_group(
+    name = "store_consumers",
+    packages = [
+        "//cli",
+        "//cmd/mast",
+        # build-topology v12 R14: the PURE mast-server daemon does NOT link
+        # mast-store directly (it arrives transitively via //serve).
+        # ADR-009-A1 Phase 2: the in-process executor crate builds the Corpus
+        # (Corpus::from_specs) for the in-process GraphQL read/write path.
+        "//executor",
+        "//inspect",
+        "//manager",
+        "//manager/core",
+        "//persist",
+        "//schema",
+        # schema crate-split: export/read project the data plane directly.
+        "//schema/export",
+        "//schema/read",
+        "//serve",
+        "//store/...",  # store/export
+    ],
+)
+
+# lang/format is consumed by cli, manager, store, inspect, and tests
+# in lang/debug, lang/parser. Lint MAY NOT depend on lang/format
+# (lint/AGENTS.md invariant).
+package_group(
+    name = "lang_format_consumers",
+    packages = [
+        "//inspect",
+        "//lang/debug",  # test
+        "//lang/parser",  # test
+        "//manager",
+        "//manager/core",
+        "//store",
+    ],
+)
+
+# lang/lexer is internal to the lang frontend: only lang/parser and
+# lang/layer-dispatch may depend on it.
+package_group(
+    name = "lang_lexer_consumers",
+    packages = [
+        "//lang/layer-dispatch",
+        "//lang/parser",
+    ],
+)
+
+# lang/token is the lowest leaf: only lang/lexer and lang/parser.
+package_group(
+    name = "lang_token_consumers",
+    packages = [
+        "//lang/lexer",
+        "//lang/parser",
+    ],
+)
+
+# lang/parser is the public lang entry point for downstream layers.
+# lang/lexer and lang/token MAY NOT depend on parser (no upward edge
+# inside lang/).
+package_group(
+    name = "lang_parser_consumers",
+    packages = [
+        "//cli",
+        # inspect gained a corpus-free format_text helper (parses raw text) for
+        # the schema-read formatText resolver (Card 1.1b, narrow-waist routing).
+        "//inspect",
+        "//lang/debug",  # test
+        "//lang/format",  # test
+        "//lang/layer-dispatch",
+        "//lint",
+        "//manager",
+        "//manager/core",
+    ],
+)
+
+# lang/debug is consumed by CLI and a lang/parser test fixture.
+# Lint MAY NOT depend on lang/debug.
+package_group(
+    name = "lang_debug_consumers",
+    packages = [
+        "//cli",
+        "//lang/parser",  # test
+    ],
+)
+
+# The server tier (persist, serve, schema, manager) is the upward
+# complement of the CORE downward layering: only server-side crates and
+# the server-linking binary may depend on it. The CLI client MUST NOT —
+# this is the structural complement to the cargo-level ratchet (now at
+# 0). A `cli -> server-tier` edge is rejected at `bazel build` analysis
+# time. `manager/core` (mast-manager-core) stays public: it is a
+# legitimate cli dep and is intentionally NOT walled here. After the
+# ADR-009 D2 split, `//cmd/mast-server` is the full binary (it links
+# serve/lsp/schema). After ADR-009-A1 Phase 2, the thin `//cmd/mast` client no
+# longer links `mast-schema` directly — that edge moved to the `//executor`
+# quarantine crate (the in-process GraphQL executor body, scoped-visible to
+# `//cmd/mast` only). `//cmd/mast` stays listed here until Card 4.1 flips the
+# fence; the wall is about the cli *library* not linking schema, which holds.
+package_group(
+    name = "server_consumers",
+    packages = [
+        "//cmd/mast",
+        "//cmd/mast-server",
+        "//executor",
+        "//lsp",
+        "//manager",
+        "//persist/...",
+        "//schema",
+        "//serve",
+    ],
+)

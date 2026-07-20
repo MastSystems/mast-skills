@@ -1,0 +1,57 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Source-file filegroup consumed by `//schema:it`'s
+# `catalog_registry_totality` test, which parses
+# `store/src/catalog.rs` to verify every `impl CatalogEntry` has
+# a registered consumer in schema or CLI.
+filegroup(
+    name = "src_files",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//schema:__pkg__"],
+)
+
+rust_library(
+    name = "mast-store",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_store",
+    edition = "2021",
+    visibility = ["//:store_consumers"],
+    proc_macro_deps = [
+        "//internal/catalog-macros:mast-internal-catalog-macros",
+    ],
+    deps = [
+        "//cfg:mast-config",
+        "//internal/catalog-core:mast-internal-catalog-core",
+        "//internal/entity-core:mast-internal-entity-core",
+        "//internal/graph-core:mast-internal-graph-core",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/format:mast-lang-format",
+        "//lint/export:mast-lint-export",
+        "//lint/schema:mast-lint-schema",
+        "//store/export:mast-store-export",
+        "@crates//:serde",
+    ],
+)
+
+rust_test(
+    name = "mast-store_test",
+    crate = ":mast-store",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        ":mast-store",
+        "//cfg:mast-config",
+        "//internal/catalog-core:mast-internal-catalog-core",
+        "//internal/graph-core:mast-internal-graph-core",
+        "//lang/ast:mast-lang-ast",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+    ],
+)

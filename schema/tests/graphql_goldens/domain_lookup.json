@@ -1,0 +1,10 @@
+{
+  "domain": {
+    "componentCount": 8,
+    "edgeCount": 9,
+    "id": "lang",
+    "status": "PENDING",
+    "title": "L6 architecture for the lang crate: tokenization, parsing, AST, formatting, debug printing, and test utilities",
+    "version": 1
+  }
+}
