@@ -1,0 +1,68 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-serve",
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = glob(["assets/**"]),
+    crate_name = "mast_serve",
+    edition = "2021",
+    visibility = ["//:server_consumers"],
+    deps = [
+        "//index:mast-index",
+        "//inspect:mast-inspect",
+        "//internal/op-core:mast-internal-op-core",
+        "//lang/ast:mast-lang-ast",
+        "//lint:mast-lint",
+        "//manager:mast-manager",
+        "//persist:mast-persist",
+        "//schema:mast-schema",
+        "//schema/write:mast-schema-write",
+        "//store:mast-store",
+        "@crates//:async-graphql",
+        "@crates//:axum",
+        "@crates//:hyper-util",
+        "@crates//:rust-embed",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:thiserror",
+        "@crates//:tokio",
+        "@crates//:tower",
+        "@crates//:tower-http",
+    ],
+)
+
+rust_test(
+    name = "mast-serve_test",
+    crate = ":mast-serve",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # `r_graphql_handler_test` and `r_asset_embed_test` load the
+    # workspace corpus via `mast_lint::load_corpus_inputs`, which walks
+    # ancestors for `mast.toml`. Mounting `mast.toml` + `//specs:all`
+    # under runfiles lets the walker find the project root.
+    data = [
+        "//:mast.toml",
+        "//:mspec.schema",
+        "//specs:all",
+    ],
+    deps = [
+        ":mast-serve",
+        "//internal/utils:mast-internal-utils",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+        "//manager:mast-manager",
+        "//persist:mast-persist",
+        "//store:mast-store",
+        "@crates//:axum",
+        "@crates//:http-body-util",
+        "@crates//:serde_json",
+        "@crates//:tokio",
+        "@crates//:tower",
+    ],
+)

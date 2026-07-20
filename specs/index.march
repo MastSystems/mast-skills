@@ -1,0 +1,41 @@
+spec: index
+title: L6 architecture for the index crate: recursive spec-file discovery, ignore matching, and first-line signature check
+status: pending
+version: 1
+roots: index/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+scanner Discover
+  port: discover
+  port: discover_entries
+  port: discover_with_filter
+  port: DiscoverEntry
+  port: DiscoverError
+  port: SkipReason
+  port: LoadIssue
+  port: LoadIssueKind
+  expose: discover
+  expose: discover_entries
+  expose: discover_with_filter
+  expose: DiscoverEntry
+  expose: DiscoverError
+  expose: SkipReason
+  expose: LoadIssue
+  expose: LoadIssueKind
+
+library MastIgnore
+  port: load_ignore_file
+  port: matches_ignore
+  port: glob_match
+
+library Signature
+  port: is_spec_file
+  port: has_recognized_extension
+  expose: is_spec_file
+
+Edges
+  edge e1: Discover -[Imports]-> Signature @file=index/src/lib.rs#is_spec_file
+  edge e2: Discover -[Imports]-> MastIgnore @file=index/src/lib.rs#load_ignore_file

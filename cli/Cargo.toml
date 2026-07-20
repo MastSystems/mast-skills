@@ -1,0 +1,40 @@
+[package]
+name = "mast-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+clap.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+toml.workspace = true
+mast-bench = { path = "../bench" }
+mast-config = { path = "../cfg" }
+mast-index = { path = "../index" }
+mast-inspect = { path = "../inspect" }
+mast-internal-utils = { path = "../internal/utils", features = ["serde"] }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-debug = { path = "../lang/debug" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-lint = { path = "../lint" }
+mast-store = { path = "../store" }
+mast-internal-onboarding-core = { path = "../internal/onboarding-core" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint-schema = { path = "../lint/schema" }
+# Card 2.1 (narrow waist): the in-process GraphQL executor used by tests that
+# exercise the facade-routed write verbs (create/write/delete + context import).
+# Dev-only — the `mast-cli` library itself stays engine-free; only the binary
+# (`cmd/mast`) and these tests inject the real executor through the seam.
+mast-executor = { path = "../executor" }
+serde_json.workspace = true
+tempfile.workspace = true

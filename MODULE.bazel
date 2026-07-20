@@ -1,0 +1,176 @@
+"""
+Bazel module definition for mast-spec.
+
+External dep resolution is wired through `crate.from_cargo` so that
+Cargo.toml is the single source of truth: the workspace's root
+Cargo.toml + every member Cargo.toml are spliced into a single
+bazel-resolved crate set, anchored to Cargo.lock for reproducibility.
+Drift between cargo's view and bazel's view becomes structurally
+impossible -- a feature/version change in Cargo.toml is picked up by
+bazel at the next repin (`CARGO_BAZEL_REPIN=1 bazel build //...`).
+
+Historical incident this prevents: pre-from_cargo, MODULE.bazel
+pinned `toml = "1.1.2"` while Cargo.toml had `toml = "0.8"`. The CLI
+silently fell into a toml-parse-failure branch under bazel and wrote
+`specs/` instead of the configured `specs_dir`.
+
+Note on workspace member naming: the workspace member that owns
+`mast-config` lives at `cfg/`, not `config/`. The rules_rust splicer's
+`setup_cargo_config` (crate_universe/src/splicing/splicer.rs:296-380)
+unconditionally removes any symlink at `<workspace_dir>/config`
+treating it as a stale cargo-config file. Renaming the directory
+sidesteps that bug; the crate name stays `mast-config`, so
+`use mast_config::...` in source files is unchanged.
+"""
+
+module(
+    name = "mast-spec",
+    version = "0.13.0",
+)
+
+# ---------- rules_rust (Rust compilation + crate_universe) ----------
+
+bazel_dep(name = "rules_rust", version = "0.70.0")
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    # Workspace-wide: forbid `unsafe` code. First-party crates already
+    # declare `#![forbid(unsafe_code)]` on every crate root; this flag
+    # is the safety net for new crates that forget the attribute (the
+    # case the deleted `internal/archtest/tests/it/forbid_unsafe.rs`
+    # used to catch via a runtime filesystem scan). External crates
+    # from @crates//... are not affected: rustc caps dependency lints
+    # at `warn` by default, so tokio/axum/blake3's legitimate unsafe
+    # surfaces as a (suppressed) warning that does not fail compilation.
+    extra_rustc_flags = ["-Funsafe_code"],
+    versions = ["1.94.1"],
+    # Cross-target triples for release-artifacts.yml — keeps the
+    # macOS x86_64 + aarch64 + Linux x86_64 release binaries on a
+    # single bazel toolchain so the GCS remote cache (4-day TTL)
+    # stays hit-compatible across hosts and absorbs them.
+    extra_target_triples = [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+    ],
+)
+use_repo(rust, "rust_toolchains")
+
+register_toolchains("@rust_toolchains//:all")
+
+# ---------- crate_universe: third-party crate resolution ----------
+#
+# Cargo.toml is the single source of truth for external dep versions
+# and features. To repin after a Cargo.toml or Cargo.lock edit:
+#
+#   CARGO_BAZEL_REPIN=1 bazel build //...
+#
+# (`bazel sync` was removed in Bazel 9; the next analysis-phase build
+# triggers the repin when the env var is set.)
+#
+# Note: every workspace member Cargo.toml is listed explicitly. The
+# rules_rust splicer reads the root [workspace] members list AND
+# requires each member's manifest as a label so it can stage them
+# into the splicing-workspace tree. Adding a new workspace member
+# requires extending both `Cargo.toml`'s members array AND the
+# `manifests` list below.
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+
+crate.from_cargo(
+    name = "crates",
+    cargo_lockfile = "//:Cargo.lock",
+    # Resolve third-party crate compatibility for every release target triple,
+    # not just each runner's host. Without this, building a NON-host triple
+    # (e.g. x86_64-apple-darwin on the arm64 macos-14 runner) marks every crate
+    # `@platforms//:incompatible` and `//cmd/mast:mast` fails analysis. Must
+    # match release-artifacts.yml's matrix + rust.toolchain extra_target_triples.
+    supported_platform_triples = [
+        "x86_64-unknown-linux-gnu",
+        "x86_64-apple-darwin",
+        "aarch64-apple-darwin",
+    ],
+    manifests = [
+        "//:Cargo.toml",
+        "//bench:Cargo.toml",
+        "//cfg:Cargo.toml",
+        "//cli:Cargo.toml",
+        "//cmd/mast:Cargo.toml",
+        "//cmd/mast-server:Cargo.toml",
+        "//grammar:Cargo.toml",
+        "//index:Cargo.toml",
+        "//inspect:Cargo.toml",
+        "//inspect/export:Cargo.toml",
+        "//internal/catalog-core:Cargo.toml",
+        "//internal/catalog-macros:Cargo.toml",
+        "//internal/convert:Cargo.toml",
+        "//internal/entity-core:Cargo.toml",
+        "//internal/graph-core:Cargo.toml",
+        "//internal/onboarding-core:Cargo.toml",
+        "//internal/op-core:Cargo.toml",
+        "//internal/utils:Cargo.toml",
+        "//lang/ast:Cargo.toml",
+        "//lang/debug:Cargo.toml",
+        "//lang/format:Cargo.toml",
+        "//lang/layer-dispatch:Cargo.toml",
+        "//lang/lexer:Cargo.toml",
+        "//lang/parser:Cargo.toml",
+        "//lang/testutil:Cargo.toml",
+        "//lang/token:Cargo.toml",
+        "//lint:Cargo.toml",
+        "//lint/export:Cargo.toml",
+        "//lint/schema:Cargo.toml",
+        "//lsp:Cargo.toml",
+        "//manager:Cargo.toml",
+        "//manager/core:Cargo.toml",
+        "//parity/cargo-bazel:Cargo.toml",
+        "//persist:Cargo.toml",
+        "//schema:Cargo.toml",
+        "//serve:Cargo.toml",
+        "//store:Cargo.toml",
+        "//store/export:Cargo.toml",
+        "//testbed:Cargo.toml",
+    ],
+)
+
+use_repo(crate, "crates")
+
+# ---------- rules_js / rules_ts (web frontend) ----------
+#
+# The `//web` package is a React + Vite + TS SPA built under bazel via
+# aspect_rules_js. `pnpm dev` continues to work outside bazel for fast
+# local iteration; CI and `bazel test //...` exercise the bazel path.
+
+bazel_dep(name = "aspect_rules_js", version = "3.0.1")
+bazel_dep(name = "aspect_rules_ts", version = "3.8.5")
+bazel_dep(name = "rules_nodejs", version = "6.7.3")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+
+# Needed so the root BUILD.bazel can reference `@platforms//os:*` /
+# `@platforms//cpu:*` in the release cross-compile `platform()` targets.
+# 1.0.0 is already the MVS-resolved version (transitive via rules_rust), so
+# declaring it bumps nothing — it just makes `@platforms` visible here.
+bazel_dep(name = "platforms", version = "1.0.0")
+
+node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
+node.toolchain(node_version = "22.13.0")
+use_repo(node, "nodejs_toolchains")
+
+pnpm = use_extension("@aspect_rules_js//npm:extensions.bzl", "pnpm")
+pnpm.pnpm(pnpm_version_from = "//web:package.json")
+use_repo(pnpm, "pnpm")
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    pnpm_lock = "//web:pnpm-lock.yaml",
+    verify_node_modules_ignored = "//:.bazelignore",
+)
+use_repo(npm, "npm")
+
+rules_ts_ext = use_extension("@aspect_rules_ts//ts:extensions.bzl", "ext")
+rules_ts_ext.deps(
+    ts_version_from = "//web:package.json",
+)
+use_repo(rules_ts_ext, "npm_typescript")

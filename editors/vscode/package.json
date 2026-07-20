@@ -1,0 +1,87 @@
+{
+  "name": "mast-vscode",
+  "displayName": "mast — spec language",
+  "description": "Syntax highlighting and LSP support for .mspec, .march, and .mtypes files.",
+  "version": "0.1.0",
+  "publisher": "mast",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Programming Languages", "Linters"],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:mspec",
+    "onLanguage:march",
+    "onLanguage:mtypes"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mspec",
+        "aliases": ["mast spec", "mspec"],
+        "extensions": [".mspec"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "march",
+        "aliases": ["mast architecture", "march"],
+        "extensions": [".march"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "mtypes",
+        "aliases": ["mast edge-types", "mtypes"],
+        "extensions": [".mtypes"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mspec",
+        "scopeName": "source.mast",
+        "path": "./syntaxes/mast.tmLanguage.json"
+      },
+      {
+        "language": "march",
+        "scopeName": "source.mast",
+        "path": "./syntaxes/mast.tmLanguage.json"
+      },
+      {
+        "language": "mtypes",
+        "scopeName": "source.mast",
+        "path": "./syntaxes/mast.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "mast",
+      "properties": {
+        "mast.path": {
+          "type": "string",
+          "default": "mast",
+          "description": "Path to the `mast` executable. Defaults to `mast` on PATH; set to an absolute path or `./bin/mast` to pin a specific build."
+        },
+        "mast.trace.server": {
+          "type": "string",
+          "enum": ["off", "messages", "verbose"],
+          "default": "off",
+          "description": "Traces the LSP communication between VS Code and the mast language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.0"
+  }
+}

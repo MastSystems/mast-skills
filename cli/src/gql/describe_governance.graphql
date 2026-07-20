@@ -1,0 +1,21 @@
+query DescribeGovernance($domainId: String!) {
+  domainGovernanceDetail(domainId: $domainId) {
+    domainId
+    marchFile
+    roots
+    enforcements {
+      constitutionId
+      tierName
+      certified
+      pending
+      waived
+      status
+      certifiedRules
+      pendingRules
+      waivedRules
+      tierTotal
+    }
+    unenforcedActiveConstitutions
+    governedSpecCount
+  }
+}

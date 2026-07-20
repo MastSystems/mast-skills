@@ -1,0 +1,11 @@
+{
+  "positionEncoding": "utf-8",
+  "textDocumentSync": {
+    "openClose": true,
+    "change": 1,
+    "save": {
+      "includeText": false
+    }
+  },
+  "codeActionProvider": true
+}

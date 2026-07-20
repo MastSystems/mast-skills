@@ -1,0 +1,1769 @@
+{
+  "deps": [
+    {
+      "imported": "agent-onboarding",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "agent-onboarding",
+      "importer": "mast-loop",
+      "minVersion": 1
+    },
+    {
+      "imported": "agent-onboarding",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "agents-import",
+      "importer": "context-onboard",
+      "minVersion": 1
+    },
+    {
+      "imported": "agents-import",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "build-topology",
+      "importer": "cli-schema-client",
+      "minVersion": 5
+    },
+    {
+      "imported": "build-topology",
+      "importer": "corpus-graph-unification",
+      "minVersion": 5
+    },
+    {
+      "imported": "build-topology",
+      "importer": "lang-march",
+      "minVersion": 3
+    },
+    {
+      "imported": "build-topology",
+      "importer": "manager-layer",
+      "minVersion": 9
+    },
+    {
+      "imported": "build-topology",
+      "importer": "march-typing",
+      "minVersion": 3
+    },
+    {
+      "imported": "build-topology",
+      "importer": "mast-governance",
+      "minVersion": 8
+    },
+    {
+      "imported": "build-topology",
+      "importer": "op-core",
+      "minVersion": 9
+    },
+    {
+      "imported": "build-topology",
+      "importer": "persist-layer",
+      "minVersion": 3
+    },
+    {
+      "imported": "build-topology",
+      "importer": "presentation-layer",
+      "minVersion": 9
+    },
+    {
+      "imported": "build-topology",
+      "importer": "projection-schema",
+      "minVersion": 5
+    },
+    {
+      "imported": "build-topology",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "build-topology",
+      "importer": "serve-daemon",
+      "minVersion": 3
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "claude-code",
+      "minVersion": 1
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "env",
+      "minVersion": 2
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "mast-bot-automation",
+      "minVersion": 1
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "mast-governance",
+      "minVersion": 3
+    },
+    {
+      "imported": "ci-gates",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cites",
+      "importer": "cli-api-contract",
+      "minVersion": 0
+    },
+    {
+      "imported": "cites",
+      "importer": "corpus-graph-unification",
+      "minVersion": 1
+    },
+    {
+      "imported": "cites",
+      "importer": "lang-march",
+      "minVersion": 1
+    },
+    {
+      "imported": "claude-code",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "claude-code",
+      "importer": "mast-bot-automation",
+      "minVersion": 1
+    },
+    {
+      "imported": "claude-code",
+      "importer": "spec-access-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "claude-plugin",
+      "importer": "skill-suite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "agent-onboarding",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "ci-gates",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "cli-debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "cli-schema-client",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "diagnostic-surface",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "doctor",
+      "minVersion": 4
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "gov-cli",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "lsp-adapter",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "march-typing",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "mast-loop",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "next-projection",
+      "minVersion": 4
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "onboarding-testbed",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "presentation-layer",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "projection-schema",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "serve-daemon",
+      "minVersion": 2
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "spec-access",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "spec-access-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-api-contract",
+      "importer": "spec-graduate",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-ci",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-ci",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "cli-fmt",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "cmd-mast-entrypoint",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-command-tree",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-debug",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-debug",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-fmt",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-fmt",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "cli-fmt",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "cmd-mast-entrypoint",
+      "importer": "agent-onboarding",
+      "minVersion": 1
+    },
+    {
+      "imported": "cmd-mast-entrypoint",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "cmd-mast-entrypoint",
+      "importer": "mast-loop",
+      "minVersion": 1
+    },
+    {
+      "imported": "cmd-mast-entrypoint",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "context-onboard",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "context-onboard",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "core",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-encoding",
+      "importer": "lint-testing",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-graph-unification",
+      "importer": "blueprint-patterns",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-graph-unification",
+      "importer": "lang-march",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-graph-unification",
+      "importer": "march-typing",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-graph-unification",
+      "importer": "projection-schema",
+      "minVersion": 1
+    },
+    {
+      "imported": "corpus-graph-unification",
+      "importer": "web-frontend",
+      "minVersion": 1
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "design-lifecycle",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "gov-constitution",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "lint-kind-dispatch",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "custom-headers",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "blueprint-patterns",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "cli-schema-client",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "context-render-layout",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "corpus-graph-unification",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "lang-march",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "manager-layer",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "manager-transact",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "march-typing",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "mast-governance",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "mast-loop",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "next-projection",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "op-core",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "persist-layer",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "presentation-layer",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "projection-schema",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "data-plane",
+      "importer": "serve-daemon",
+      "minVersion": 3
+    },
+    {
+      "imported": "data-plane",
+      "importer": "spec-access",
+      "minVersion": 1
+    },
+    {
+      "imported": "debug",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "debug",
+      "importer": "cli-debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "debug",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "design-lifecycle",
+      "importer": "spec-graduate",
+      "minVersion": 4
+    },
+    {
+      "imported": "diagnostic-surface",
+      "importer": "corpus-encoding",
+      "minVersion": 2
+    },
+    {
+      "imported": "diagnostic-surface",
+      "importer": "lsp-adapter",
+      "minVersion": 2
+    },
+    {
+      "imported": "gov-compliance",
+      "importer": "gov-cli",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-compliance",
+      "importer": "gov-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-constitution",
+      "importer": "gov-cli",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-constitution",
+      "importer": "gov-compliance",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-constitution",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-constitution",
+      "importer": "gov-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-constitution",
+      "importer": "mast-governance",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-domain-enforcement",
+      "importer": "gov-cli",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-domain-enforcement",
+      "importer": "gov-compliance",
+      "minVersion": 1
+    },
+    {
+      "imported": "gov-domain-enforcement",
+      "importer": "gov-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "gov-constitution",
+      "minVersion": 2
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "march-typing",
+      "minVersion": 2
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "grammar-contract",
+      "importer": "sig",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "agents-import",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "cli-fmt",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "context-onboard",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 2
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "inspector",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "lint-linker-phases",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "lint-load",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "mast-config",
+      "minVersion": 1
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "index-discovery",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "inspector",
+      "importer": "inspector-certification",
+      "minVersion": 1
+    },
+    {
+      "imported": "inspector",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "agents-import",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "corpus-encoding",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "corpus-graph-unification",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "data-plane",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "design-lifecycle",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "diagnostic-surface",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "gov-constitution",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lang-format",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lang-parser",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lang-sci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-kind-dispatch",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-linker-phases",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-per-file",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-per-file-chips",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-per-file-extends",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lint-per-file-rule-ids",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "lsp-adapter",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "march-typing",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-ast",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "agents-import",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "cli-fmt",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "diagnostic-surface",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "gov-constitution",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "lang-sci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "march-typing",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "mast-governance",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "prose-width",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-format",
+      "importer": "spec-access",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "corpus-encoding",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "lang-parser",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "lang-sci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "march-typing",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-lexer",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "diagnostic-surface",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "lsp-adapter",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "march-typing",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "projection-schema",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-march",
+      "importer": "web-frontend",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "cli-debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "cli-fmt",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "corpus-encoding",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "debug",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "design-lifecycle",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "gov-constitution",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lang-format",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lang-sci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lang-testutil",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lint-linker-phases",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lint-load",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "lint-per-file",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "march-typing",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-parser",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-sci",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-sci",
+      "importer": "gov-constitution",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-sci",
+      "importer": "grammar-contract",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-sci",
+      "importer": "lint-per-file",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-sci",
+      "importer": "lint-reserved-prefixes",
+      "minVersion": 2
+    },
+    {
+      "imported": "lang-testutil",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-testutil",
+      "importer": "lint-testing",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-testutil",
+      "importer": "onboarding-testbed",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-testutil",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-token",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-token",
+      "importer": "lang-lexer",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-token",
+      "importer": "lang-parser",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-token",
+      "importer": "lang-sci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lang-token",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "corpus-encoding",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "data-plane",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "diagnostic-surface",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "inspector",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "inspector-certification",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "lint-load",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "lint-testing",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "lsp-adapter",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "manager-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "manager-transact",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "mast-governance",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-check",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-kind-dispatch",
+      "importer": "gov-constitution",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-kind-dispatch",
+      "importer": "gov-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-kind-dispatch",
+      "importer": "manager-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-link",
+      "importer": "cli-ci",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-link",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-link",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-graph",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-graph",
+      "importer": "lint-linker-phases",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-graph",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "data-plane",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "gov-compliance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "gov-linker-verify",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "lang-march",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "lint-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "lint-load",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-linker-phases",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "gov-compliance",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "gov-linker-verify",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "mast-governance",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-linker-verify",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-load",
+      "importer": "data-plane",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-load",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "build-topology",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "design-lifecycle",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "diagnostic-surface",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "gov-domain-enforcement",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-check",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-kind-dispatch",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-per-file-chips",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-per-file-extends",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-per-file-rule-ids",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-reserved-prefixes",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "lint-testing",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "mast-governance",
+      "minVersion": 2
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file",
+      "importer": "spec-access",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file-chips",
+      "importer": "design-lifecycle",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file-chips",
+      "importer": "inspector",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file-chips",
+      "importer": "inspector-certification",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file-chips",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-per-file-extends",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-reserved-prefixes",
+      "importer": "lang-march",
+      "minVersion": 1
+    },
+    {
+      "imported": "lint-testing",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "manager-layer",
+      "importer": "manager-transact",
+      "minVersion": 1
+    },
+    {
+      "imported": "manager-layer",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "manager-transact",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "mast-bot-automation",
+      "importer": "inspector",
+      "minVersion": 1
+    },
+    {
+      "imported": "mast-config",
+      "importer": "cites",
+      "minVersion": 1
+    },
+    {
+      "imported": "mast-config",
+      "importer": "custom-headers",
+      "minVersion": 1
+    },
+    {
+      "imported": "mast-config",
+      "importer": "mast-bot-automation",
+      "minVersion": 1
+    },
+    {
+      "imported": "mast-config",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "onboarding-testbed",
+      "importer": "doctor",
+      "minVersion": 1
+    },
+    {
+      "imported": "op-core",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "persist-layer",
+      "importer": "manager-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "persist-layer",
+      "importer": "manager-transact",
+      "minVersion": 1
+    },
+    {
+      "imported": "persist-layer",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "blueprint-patterns",
+      "minVersion": 5
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "cli-schema-client",
+      "minVersion": 5
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "diagnostic-surface",
+      "minVersion": 5
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "presentation-layer",
+      "minVersion": 5
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "serve-daemon",
+      "minVersion": 1
+    },
+    {
+      "imported": "projection-schema",
+      "importer": "web-frontend",
+      "minVersion": 1
+    },
+    {
+      "imported": "release-conventions",
+      "importer": "ci-gates",
+      "minVersion": 1
+    },
+    {
+      "imported": "release-conventions",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "release-conventions",
+      "importer": "mast-bot-automation",
+      "minVersion": 1
+    },
+    {
+      "imported": "release-conventions",
+      "importer": "mast-governance",
+      "minVersion": 1
+    },
+    {
+      "imported": "release-conventions",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "serve-daemon",
+      "importer": "persist-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "serve-daemon",
+      "importer": "presentation-layer",
+      "minVersion": 2
+    },
+    {
+      "imported": "serve-daemon",
+      "importer": "web-frontend",
+      "minVersion": 4
+    },
+    {
+      "imported": "sig",
+      "importer": "build-topology",
+      "minVersion": 2
+    },
+    {
+      "imported": "sig",
+      "importer": "index-discovery",
+      "minVersion": 1
+    },
+    {
+      "imported": "sig",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "agent-onboarding",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "agents-import",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "context-onboard",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "context-render",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "diagnostic-surface",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "inspector-certification",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "mast-loop",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "presentation-layer",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "rust-rewrite",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "serve-daemon",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "spec-access-enforcement",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "spec-graduate",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access",
+      "importer": "subagent-contract",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access-enforcement",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "spec-access-enforcement",
+      "importer": "skill-suite",
+      "minVersion": 1
+    },
+    {
+      "imported": "subagent-contract",
+      "importer": "claude-plugin",
+      "minVersion": 1
+    },
+    {
+      "imported": "subagent-contract",
+      "importer": "next-projection",
+      "minVersion": 1
+    },
+    {
+      "imported": "subagent-contract",
+      "importer": "skill-suite",
+      "minVersion": 1
+    },
+    {
+      "imported": "web-frontend",
+      "importer": "blueprint-patterns",
+      "minVersion": 2
+    }
+  ]
+}

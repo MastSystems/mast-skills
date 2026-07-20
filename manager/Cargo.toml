@@ -1,0 +1,36 @@
+[package]
+name = "mast-manager"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+mast-manager-core = { path = "core" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-format = { path = "../lang/format" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-lint = { path = "../lint" }
+mast-lint-export = { path = "../lint/export" }
+mast-persist = { path = "../persist" }
+mast-internal-op-core = { path = "../internal/op-core" }
+mast-internal-utils = { path = "../internal/utils" }
+mast-store = { path = "../store" }
+mast-config = { path = "../cfg" }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync"] }
+
+[dev-dependencies]
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-format = { path = "../lang/format" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint = { path = "../lint" }
+mast-manager-core = { path = "core" }
+tokio = { workspace = true }
+trybuild = "1"

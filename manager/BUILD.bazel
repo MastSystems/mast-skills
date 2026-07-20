@@ -1,0 +1,57 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-manager",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_manager",
+    edition = "2021",
+    visibility = ["//:server_consumers"],
+    deps = [
+        "//cfg:mast-config",
+        "//internal/op-core:mast-internal-op-core",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/format:mast-lang-format",
+        "//lang/parser:mast-lang-parser",
+        "//lint:mast-lint",
+        "//lint/export:mast-lint-export",
+        "//manager/core:mast-manager-core",
+        "//persist:mast-persist",
+        "//store:mast-store",
+        "@crates//:thiserror",
+        "@crates//:tokio",
+    ],
+)
+
+rust_test(
+    name = "mast-manager_test",
+    crate = ":mast-manager",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    data = glob(["tests/compile_fail/**"]),
+    # `compile_fail_readonly_cannot_call_persist` (and any other
+    # `trybuild`-using test in this target) shells out to `cargo` to
+    # compile fixtures from `tests/compile_fail/`. The bazel sandbox
+    # does not (and shouldn't) host the cargo binary or the workspace
+    # Cargo.toml graph. Excluded from `bazel test //...` via the
+    # `manual` tag; still runs under `cargo test -p mast-manager
+    # --test it`, which CI already invokes via the clippy step.
+    tags = ["manual"],
+    deps = [
+        ":mast-manager",
+        "//internal/op-core:mast-internal-op-core",
+        "//lang/ast:mast-lang-ast",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+        "//lint/export:mast-lint-export",
+        "//store:mast-store",
+        "@crates//:tokio",
+        "@crates//:trybuild",
+    ],
+)

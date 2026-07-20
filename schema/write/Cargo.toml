@@ -1,0 +1,24 @@
+[package]
+name = "mast-schema-write"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+async-graphql = { workspace = true }
+mast-internal-catalog-macros = { path = "../../internal/catalog-macros" }
+mast-manager-core = { path = "../../manager/core" }
+mast-schema-export = { path = "../export" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../../lang/testutil" }
+syn = { workspace = true }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }

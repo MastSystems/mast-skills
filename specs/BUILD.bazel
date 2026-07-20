@@ -1,0 +1,18 @@
+# Exposes the workspace `specs/` directory as a single filegroup so
+# `rust_test` rules that walk the on-disk corpus (e.g.
+# `lang/parser:corpus_no_parse_errors`, `lint/it::lint_test`,
+# `lang/format:format_test::corpus_format_idempotency`) can declare
+# the corpus as `data = ["//specs:all"]` and locate it at runtime via
+# `mast_lang_testutil::corpus_dir()`.
+
+filegroup(
+    name = "all",
+    srcs = glob(
+        [
+            "**/*.mspec",
+            "**/*.march",
+            "**/*.mtypes",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)

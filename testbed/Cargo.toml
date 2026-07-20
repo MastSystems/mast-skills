@@ -1,0 +1,36 @@
+# mast-testbed — onboarding testbed harness (spec: onboarding-testbed).
+#
+# Synthesizes a foreign host repository, walks it up the onboarding phase
+# ladder, and asserts the expectation matrix against the real `mast` binary
+# at every phase. Leaf harness crate like `bench/`: nothing in the shipping
+# closure depends on it.
+#
+# `autotests = false` + the single `[[test]]` below keep the crate at ONE
+# integration-test binary (onboarding-testbed R11 `single_test_binary`),
+# mirroring `cli/tests/it.rs`.
+
+[package]
+name = "mast-testbed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[bin]]
+name = "mast-testbed"
+path = "src/main.rs"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+mast-internal-onboarding-core = { path = "../internal/onboarding-core" }
+mast-lang-testutil = { path = "../lang/testutil" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

@@ -1,0 +1,684 @@
+{
+  "specs": [
+    {
+      "id": "agent-onboarding",
+      "refCount": 1,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 1
+    },
+    {
+      "id": "agents-import",
+      "refCount": 9,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 1
+    },
+    {
+      "id": "blueprint-patterns",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "build-topology",
+      "refCount": 21,
+      "ruleCount": 15,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 14
+    },
+    {
+      "id": "ci-gates",
+      "refCount": 2,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 6,
+      "version": 4
+    },
+    {
+      "id": "cites",
+      "refCount": 3,
+      "ruleCount": 14,
+      "status": "ACTIVE",
+      "targetCount": 10,
+      "version": 1
+    },
+    {
+      "id": "claude-code",
+      "refCount": 3,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 2
+    },
+    {
+      "id": "claude-plugin",
+      "refCount": 4,
+      "ruleCount": 10,
+      "status": "ACTIVE",
+      "targetCount": 20,
+      "version": 1
+    },
+    {
+      "id": "cli-api-contract",
+      "refCount": 0,
+      "ruleCount": 25,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 6
+    },
+    {
+      "id": "cli-ci",
+      "refCount": 3,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 3
+    },
+    {
+      "id": "cli-command-tree",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 2
+    },
+    {
+      "id": "cli-debug",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 1
+    },
+    {
+      "id": "cli-fmt",
+      "refCount": 1,
+      "ruleCount": 9,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 1
+    },
+    {
+      "id": "cli-schema-client",
+      "refCount": 0,
+      "ruleCount": 4,
+      "status": "RETIRED",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "cmd-mast-entrypoint",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "context-onboard",
+      "refCount": 5,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 1
+    },
+    {
+      "id": "context-render",
+      "refCount": 7,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 5
+    },
+    {
+      "id": "context-render-layout",
+      "refCount": 4,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 6,
+      "version": 1
+    },
+    {
+      "id": "core",
+      "refCount": 0,
+      "ruleCount": 0,
+      "status": "DRAFT",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "corpus-encoding",
+      "refCount": 2,
+      "ruleCount": 5,
+      "status": "PENDING",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "corpus-graph-unification",
+      "refCount": 3,
+      "ruleCount": 16,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 2
+    },
+    {
+      "id": "custom-headers",
+      "refCount": 4,
+      "ruleCount": 11,
+      "status": "ACTIVE",
+      "targetCount": 8,
+      "version": 2
+    },
+    {
+      "id": "data-plane",
+      "refCount": 0,
+      "ruleCount": 20,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 3
+    },
+    {
+      "id": "debug",
+      "refCount": 0,
+      "ruleCount": 7,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "design-lifecycle",
+      "refCount": 0,
+      "ruleCount": 10,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 4
+    },
+    {
+      "id": "diagnostic-surface",
+      "refCount": 5,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 0,
+      "version": 2
+    },
+    {
+      "id": "doctor",
+      "refCount": 0,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 2
+    },
+    {
+      "id": "env",
+      "refCount": 1,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 2
+    },
+    {
+      "id": "foreign-blind-eval",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "DRAFT",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "gov-cli",
+      "refCount": 2,
+      "ruleCount": 15,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 1
+    },
+    {
+      "id": "gov-compliance",
+      "refCount": 2,
+      "ruleCount": 18,
+      "status": "ACTIVE",
+      "targetCount": 6,
+      "version": 1
+    },
+    {
+      "id": "gov-constitution",
+      "refCount": 0,
+      "ruleCount": 20,
+      "status": "ACTIVE",
+      "targetCount": 6,
+      "version": 2
+    },
+    {
+      "id": "gov-domain-enforcement",
+      "refCount": 3,
+      "ruleCount": 17,
+      "status": "ACTIVE",
+      "targetCount": 9,
+      "version": 1
+    },
+    {
+      "id": "gov-linker-verify",
+      "refCount": 0,
+      "ruleCount": 20,
+      "status": "ACTIVE",
+      "targetCount": 11,
+      "version": 1
+    },
+    {
+      "id": "grammar-contract",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 2
+    },
+    {
+      "id": "index-discovery",
+      "refCount": 0,
+      "ruleCount": 10,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 3
+    },
+    {
+      "id": "inspector",
+      "refCount": 0,
+      "ruleCount": 11,
+      "status": "PENDING",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "inspector-certification",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "PENDING",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "lang-ast",
+      "refCount": 0,
+      "ruleCount": 12,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 2
+    },
+    {
+      "id": "lang-format",
+      "refCount": 0,
+      "ruleCount": 14,
+      "status": "ACTIVE",
+      "targetCount": 10,
+      "version": 1
+    },
+    {
+      "id": "lang-lexer",
+      "refCount": 0,
+      "ruleCount": 15,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 2
+    },
+    {
+      "id": "lang-march",
+      "refCount": 3,
+      "ruleCount": 22,
+      "status": "ACTIVE",
+      "targetCount": 13,
+      "version": 1
+    },
+    {
+      "id": "lang-parser",
+      "refCount": 0,
+      "ruleCount": 19,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 2
+    },
+    {
+      "id": "lang-sci",
+      "refCount": 0,
+      "ruleCount": 11,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 4
+    },
+    {
+      "id": "lang-testutil",
+      "refCount": 0,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 7,
+      "version": 1
+    },
+    {
+      "id": "lang-token",
+      "refCount": 0,
+      "ruleCount": 4,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 2
+    },
+    {
+      "id": "lint-check",
+      "refCount": 0,
+      "ruleCount": 9,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "lint-kind-dispatch",
+      "refCount": 0,
+      "ruleCount": 18,
+      "status": "ACTIVE",
+      "targetCount": 8,
+      "version": 1
+    },
+    {
+      "id": "lint-link",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "lint-linker-graph",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 1
+    },
+    {
+      "id": "lint-linker-phases",
+      "refCount": 2,
+      "ruleCount": 11,
+      "status": "ACTIVE",
+      "targetCount": 5,
+      "version": 2
+    },
+    {
+      "id": "lint-linker-verify",
+      "refCount": 0,
+      "ruleCount": 15,
+      "status": "ACTIVE",
+      "targetCount": 12,
+      "version": 3
+    },
+    {
+      "id": "lint-load",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "lint-per-file",
+      "refCount": 0,
+      "ruleCount": 15,
+      "status": "ACTIVE",
+      "targetCount": 17,
+      "version": 2
+    },
+    {
+      "id": "lint-per-file-chips",
+      "refCount": 0,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "lint-per-file-extends",
+      "refCount": 0,
+      "ruleCount": 5,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "lint-per-file-rule-ids",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "lint-reserved-prefixes",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "lint-testing",
+      "refCount": 2,
+      "ruleCount": 2,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 2
+    },
+    {
+      "id": "lsp-adapter",
+      "refCount": 13,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "manager-layer",
+      "refCount": 0,
+      "ruleCount": 29,
+      "status": "ACTIVE",
+      "targetCount": 16,
+      "version": 4
+    },
+    {
+      "id": "manager-transact",
+      "refCount": 0,
+      "ruleCount": 23,
+      "status": "ACTIVE",
+      "targetCount": 9,
+      "version": 2
+    },
+    {
+      "id": "march-typing",
+      "refCount": 3,
+      "ruleCount": 8,
+      "status": "PENDING",
+      "targetCount": 9,
+      "version": 2
+    },
+    {
+      "id": "mast-bot-automation",
+      "refCount": 0,
+      "ruleCount": 15,
+      "status": "PENDING",
+      "targetCount": 1,
+      "version": 1
+    },
+    {
+      "id": "mast-config",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "mast-governance",
+      "refCount": 0,
+      "ruleCount": 24,
+      "status": "ACTIVE",
+      "targetCount": 15,
+      "version": 1
+    },
+    {
+      "id": "mast-loop",
+      "refCount": 0,
+      "ruleCount": 28,
+      "status": "RETIRED",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "next-projection",
+      "refCount": 0,
+      "ruleCount": 4,
+      "status": "DRAFT",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "onboarding-testbed",
+      "refCount": 0,
+      "ruleCount": 11,
+      "status": "ACTIVE",
+      "targetCount": 10,
+      "version": 1
+    },
+    {
+      "id": "op-core",
+      "refCount": 0,
+      "ruleCount": 10,
+      "status": "PENDING",
+      "targetCount": 1,
+      "version": 5
+    },
+    {
+      "id": "persist-layer",
+      "refCount": 3,
+      "ruleCount": 11,
+      "status": "ACTIVE",
+      "targetCount": 8,
+      "version": 4
+    },
+    {
+      "id": "presentation-layer",
+      "refCount": 10,
+      "ruleCount": 8,
+      "status": "ACTIVE",
+      "targetCount": 3,
+      "version": 5
+    },
+    {
+      "id": "projection-schema",
+      "refCount": 3,
+      "ruleCount": 13,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 6
+    },
+    {
+      "id": "prose-width",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 2
+    },
+    {
+      "id": "release-conventions",
+      "refCount": 2,
+      "ruleCount": 7,
+      "status": "ACTIVE",
+      "targetCount": 4,
+      "version": 1
+    },
+    {
+      "id": "rust-rewrite",
+      "refCount": 0,
+      "ruleCount": 33,
+      "status": "RETIRED",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "serve-daemon",
+      "refCount": 2,
+      "ruleCount": 9,
+      "status": "ACTIVE",
+      "targetCount": 13,
+      "version": 4
+    },
+    {
+      "id": "sig",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 1,
+      "version": 3
+    },
+    {
+      "id": "skill-suite",
+      "refCount": 0,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 8,
+      "version": 1
+    },
+    {
+      "id": "spec-access",
+      "refCount": 4,
+      "ruleCount": 6,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 2
+    },
+    {
+      "id": "spec-access-enforcement",
+      "refCount": 0,
+      "ruleCount": 2,
+      "status": "PENDING",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "spec-graduate",
+      "refCount": 0,
+      "ruleCount": 3,
+      "status": "ACTIVE",
+      "targetCount": 2,
+      "version": 1
+    },
+    {
+      "id": "subagent-contract",
+      "refCount": 0,
+      "ruleCount": 1,
+      "status": "PENDING",
+      "targetCount": 4,
+      "version": 1
+    },
+    {
+      "id": "type-reflexes",
+      "refCount": 0,
+      "ruleCount": 10,
+      "status": "PENDING",
+      "targetCount": 0,
+      "version": 1
+    },
+    {
+      "id": "web-frontend",
+      "refCount": 0,
+      "ruleCount": 22,
+      "status": "PENDING",
+      "targetCount": 0,
+      "version": 4
+    }
+  ]
+}

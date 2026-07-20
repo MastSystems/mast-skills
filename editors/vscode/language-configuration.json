@@ -1,0 +1,21 @@
+{
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["\"", "\""]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "^(Rule\\s+R\\d+|  (Given|When|Then|Cites)\\b|component\\s+\\w|^  edge\\s+\\w|Edges|EdgeTypes|References|Targets|Depends\\s+on|Exports|Define|Boundary|Invariants)\\b",
+    "decreaseIndentPattern": "^$"
+  },
+  "wordPattern": "[A-Za-z][A-Za-z0-9_-]*"
+}

@@ -1,0 +1,25 @@
+query DescribeStats {
+  stats {
+    specCount
+    ruleCount
+    refCount
+    targetCount
+    depCount
+    defCount
+    invCount
+    specsByStatus {
+      status
+      count
+    }
+    rulesByStatus {
+      status
+      count
+    }
+    governanceConstitutions
+    governanceGovernedSpecs
+    governanceGovernedSpecsRaw
+    governanceCertified
+    governancePending
+    governanceWaived
+  }
+}

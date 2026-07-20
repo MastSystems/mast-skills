@@ -1,0 +1,7 @@
+query ListRefs($spec: String, $search: String) {
+  listRefs(filter: { spec: $spec, search: $search }) {
+    specId
+    symbol
+    filePath
+  }
+}

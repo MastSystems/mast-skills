@@ -1,0 +1,10 @@
+query ListSpecs($status: Lifecycle, $file: String, $filePrefix: String, $search: String) {
+  listSpecs(filter: { status: $status, file: $file, filePrefix: $filePrefix, search: $search }) {
+    id
+    title
+    status
+    version
+    filePath
+    ruleCount
+  }
+}

@@ -1,0 +1,153 @@
+"""Web frontend (React + Vite + TS) built under Bazel via aspect rules_js.
+
+Targets:
+  :node_modules         — linked third-party packages (npm_link_all_packages)
+  :codegen              — runs graphql-codegen, consuming //:schema.graphql,
+                          producing src/generated/ as a Bazel output tree
+  :typecheck            — `tsc -b --noEmit` over src + generated (test target)
+  :build                — `vite build`, produces dist/
+  :test                 — vitest run
+
+`pnpm dev` continues to work outside Bazel via the existing scripts.
+"""
+
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//web:@graphql-codegen/cli/package_json.bzl", graphql_codegen_bin = "bin")
+load("@npm//web:typescript/package_json.bzl", typescript_bin = "bin")
+load("@npm//web:vite/package_json.bzl", vite_bin = "bin")
+load("@npm//web:vitest/package_json.bzl", vitest_bin = "bin")
+
+# Stage //:schema.graphql inside //web so js_run_binary (which requires its
+# srcs to live in the same package) can consume it as :schema.graphql.
+copy_file(
+    name = "schema_in_web",
+    src = "//:schema.graphql",
+    # Keep the .graphql extension so graphql-codegen recognises it by
+    # filetype. The "_root" suffix avoids any output-name collision with
+    # an in-package schema.graphql source file (none exists today).
+    out = "schema_root.graphql",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+# ── pnpm-linked node_modules for this package ───────────────────────
+npm_link_all_packages(name = "node_modules")
+
+# ── make package-local source files & configs Bazel-visible ─────────
+exports_files([
+    "package.json",
+    "pnpm-lock.yaml",
+    "tsconfig.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "codegen.ts",
+    "tailwind.config.ts",
+    "postcss.config.js",
+    "index.html",
+])
+
+# Hand-written sources split by what each tool actually consumes, so a
+# style-only edit doesn't bust the codegen/typecheck caches:
+#   * TS_SRCS    — graphql-codegen (gql document scan) and tsc both read
+#     only .ts/.tsx. tsc resolves `import "*.css"` / `*.svg` via the
+#     ambient `declare module` decls in vite/client.d.ts (tsconfig `types`
+#     includes "vite/client"), so it never needs the asset files on disk.
+#   * ASSET_SRCS — .css/.svg, needed by the bundler (`vite build`) and by
+#     vitest, which resolves css imports at test runtime inside the sandbox.
+TS_SRCS = glob(
+    [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+    ],
+    exclude = ["src/generated/**"],
+    allow_empty = True,
+)
+
+ASSET_SRCS = glob(
+    [
+        "src/**/*.css",
+        "src/**/*.svg",
+    ],
+    allow_empty = True,
+)
+
+# Configs needed at codegen / typecheck / build time.
+CONFIGS = [
+    ":package.json",
+    ":tsconfig.json",
+    ":vite.config.ts",
+    ":vitest.config.ts",
+    ":codegen.ts",
+    ":tailwind.config.ts",
+    ":postcss.config.js",
+    ":index.html",
+]
+
+# ── codegen ──────────────────────────────────────────────────────────
+# graphql-codegen reads //:schema.graphql (workspace root) + the src/*.tsx
+# documents, then writes src/generated/. We pass the schema path and output
+# dir via env so codegen.ts uses Bazel-sandboxed locations.
+graphql_codegen_bin.graphql_codegen(
+    name = "codegen",
+    srcs = TS_SRCS + CONFIGS + [
+        ":schema_in_web",
+        ":node_modules/@graphql-codegen/cli",
+        ":node_modules/@graphql-codegen/client-preset",
+        ":node_modules/@graphql-typed-document-node/core",
+        ":node_modules/graphql",
+        ":node_modules/typescript",
+    ],
+    args = ["--config", "codegen.ts"],
+    chdir = package_name(),
+    out_dirs = ["src/generated"],
+    env = {
+        # cwd is bazel-bin/web/; the copied schema is at ./schema_root.graphql.
+        "MAST_SCHEMA_PATH": "./schema_root.graphql",
+        "MAST_CODEGEN_OUT": "./src/generated/",
+    },
+)
+
+# Re-export generated TS as a js_library so downstream targets get a clean
+# dependency edge (Bazel tracks the generated tree as one logical artifact).
+js_library(
+    name = "generated_lib",
+    srcs = [":codegen"],
+)
+
+# ── typecheck (run via `bazel test`) ─────────────────────────────────
+# `tsc -b --noEmit` is conceptually a test: it returns 0 on success and
+# non-zero on type error. js_test gives us caching + `bazel test` UX.
+typescript_bin.tsc_test(
+    name = "typecheck",
+    args = ["-b", "--noEmit"],
+    chdir = package_name(),
+    data = TS_SRCS + CONFIGS + [
+        ":generated_lib",
+        ":node_modules",
+    ],
+)
+
+# ── vite production build ────────────────────────────────────────────
+vite_bin.vite(
+    name = "build",
+    srcs = TS_SRCS + ASSET_SRCS + CONFIGS + [
+        ":generated_lib",
+        ":node_modules",
+    ],
+    args = ["build"],
+    chdir = package_name(),
+    out_dirs = ["dist"],
+)
+
+# ── vitest unit tests ────────────────────────────────────────────────
+vitest_bin.vitest_test(
+    name = "test",
+    args = ["run", "--config", "vitest.config.ts"],
+    chdir = package_name(),
+    data = TS_SRCS + ASSET_SRCS + CONFIGS + [
+        ":generated_lib",
+        ":node_modules",
+    ],
+)

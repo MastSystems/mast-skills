@@ -1,0 +1,22 @@
+lang: march-types/1
+spec: full-vocab
+title: Full mtypes fixture with edge-type vocabulary
+status: pending
+version: 1
+default-edge-type: Connects
+
+EdgeTypes
+  edge-type Connects
+    transport: tcp
+    direction: out
+  edge-type Exposes
+    transport: in-process
+  edge-type gRPC
+    transport: http2
+    protocol: grpc
+
+ComponentTypes
+  component-type service
+    description: serves application requests
+  component-type gateway
+    description: crosses a trust or network boundary

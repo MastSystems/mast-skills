@@ -1,0 +1,84 @@
+spec: agent-experience
+title: L6 architecture for the agent-experience domain: skills, hooks, subagents, plugin packaging, and AGENTS.md context surface that the project exposes to AI coding agents
+status: pending
+version: 2
+roots: plugins/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+coordinator ContextRender
+  port: run_context_render
+  port: build_zone_content
+  port: GENERATED_MARKER
+  port: STATUS_GROUP_ORDER
+  port: FOOTER_TEMPLATE
+  expose: mast-context-render
+
+coordinator ContextOnboard
+  port: run_context_onboard
+  port: SENTINEL_BEGIN
+  port: SENTINEL_END
+  port: PLACEHOLDER_MARKER
+  port: INITIAL_ZONE_BODY
+  expose: mast-context-onboard
+
+library ContextLayoutDsl
+  port: TITLE_MAX_LEN
+  port: ROW_LIMIT_PER_GROUP
+  port: SPARSE_THRESHOLD
+  port: STATUS_GROUP_ORDER
+  port: FOOTER_TEMPLATE
+  expose: zone-layout
+
+adapter AgentsImport
+  port: run_context_import
+  port: ContextError
+  port: IMPORT_PROVENANCE_KEY
+  expose: mast-context-import
+
+gateway Plugin
+  port: plugin_manifest
+  port: marketplace_manifest
+  port: plugin_root
+  expose: mast-plugin
+
+adapter SkillSpec
+  port: SKILL.md
+  port: read_mode
+  port: write_mode
+  port: patch_mode
+  expose: mast:spec
+
+validator PreToolUseHook
+  port: hook_read
+  port: hook_edit
+  port: SessionStart
+  expose: PreToolUse
+
+library SubagentContract
+  port: spec-author
+  port: spec-explorer
+  port: spec-red-team
+  port: spec-refactor
+  expose: packaged-agents
+
+coordinator AgentOnboarding
+  port: run_init_claude
+  port: merge_claude_hooks
+  port: ensure_hook_entry
+  port: run_hook_block_mspec
+  expose: mast-agent-init
+
+Edges
+  edge e1: AgentOnboarding -[Writes]-> PreToolUseHook @file=cli/src/init.rs#merge_claude_hooks
+  edge e2: Plugin -[Writes]-> PreToolUseHook @file=plugins/mast/hooks/hooks.json#PreToolUse
+  edge e3: Plugin -[Writes]-> SkillSpec @file=plugins/mast/skills/spec/SKILL.md#spec
+  edge e6: Plugin -[Writes]-> SubagentContract note: plugins/mast/agents/ ships spec-author, spec-explorer, spec-red-team, and spec-refactor subagent definitions
+  edge e7: PreToolUseHook -[Triggers]-> SkillSpec @file=plugins/mast/hooks/hooks.json#"Read"
+  edge e8: PreToolUseHook -[Triggers]-> SkillSpec @file=plugins/mast/hooks/hooks.json#"Write|Edit|MultiEdit"
+  edge e10: SubagentContract -[Triggers]-> SkillSpec @file=plugins/mast/agents/spec-author.md#/mast:spec
+  edge e13: ContextRender -[Implements]-> ContextLayoutDsl @file=cli/src/context.rs#STATUS_GROUP_ORDER
+  edge e14: ContextOnboard -[Writes]-> ContextRender @file=cli/src/context.rs#INITIAL_ZONE_BODY
+  edge e15: ContextRender -[Reads]-> ContextOnboard @file=cli/src/context.rs#classify_onboard_state

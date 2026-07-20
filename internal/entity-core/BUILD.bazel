@@ -1,0 +1,19 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-internal-entity-core",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_internal_entity_core",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/convert:mast-internal-convert",
+    ],
+)
+
+rust_test(
+    name = "mast-internal-entity-core_test",
+    crate = ":mast-internal-entity-core",
+)

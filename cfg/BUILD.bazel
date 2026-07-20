@@ -1,0 +1,28 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-config",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_config",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/utils:mast-internal-utils",
+        "@crates//:thiserror",
+        "@crates//:toml",
+    ],
+)
+
+rust_test(
+    name = "mast-config_test",
+    crate = ":mast-config",
+)
+
+rust_test(
+    name = "load",
+    srcs = ["tests/load.rs"],
+    edition = "2021",
+    deps = [":mast-config"],
+)

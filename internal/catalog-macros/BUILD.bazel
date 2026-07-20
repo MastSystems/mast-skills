@@ -1,0 +1,38 @@
+load("@rules_rust//rust:defs.bzl", "rust_proc_macro", "rust_test", "rust_test_suite")
+
+exports_files(["Cargo.toml"])
+
+rust_proc_macro(
+    name = "mast-internal-catalog-macros",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_internal_catalog_macros",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:proc-macro2",
+        "@crates//:quote",
+        "@crates//:syn",
+    ],
+)
+
+rust_test(
+    name = "mast-internal-catalog-macros_test",
+    crate = ":mast-internal-catalog-macros",
+)
+
+rust_test_suite(
+    name = "mast-internal-catalog-macros_integration",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    proc_macro_deps = [
+        ":mast-internal-catalog-macros",
+    ],
+    deps = [
+        "//internal/catalog-core:mast-internal-catalog-core",
+        "//manager/core:mast-manager-core",
+        "//schema/write:mast-schema-write",
+        "@crates//:async-graphql",
+        "@crates//:futures-lite",
+        "@crates//:serde_json",
+    ],
+)

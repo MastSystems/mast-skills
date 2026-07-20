@@ -1,0 +1,39 @@
+[package]
+name = "mast-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+mast-config = { path = "../cfg" }
+mast-internal-catalog-core = { path = "../internal/catalog-core" }
+mast-store-export = { path = "export" }
+mast-internal-catalog-macros = { path = "../internal/catalog-macros" }
+mast-internal-entity-core = { path = "../internal/entity-core" }
+mast-internal-graph-core = { path = "../internal/graph-core" }
+mast-lint-export = { path = "../lint/export" }
+mast-internal-utils = { path = "../internal/utils", features = ["serde"] }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-format = { path = "../lang/format" }
+mast-lint-schema = { path = "../lint/schema" }
+serde = { workspace = true }
+
+[dev-dependencies]
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint = { path = "../lint" }
+
+# Pinned by the Go-parity dep graph contract: Go's `store/` package imports
+# `lint/schema` directly (see `internal/archtest/tests/dep_graph.rs::
+# store_imports_required_edges`). The Rust port keeps the edge to preserve
+# the structural assertion even though `mast-lint-schema`'s types reach
+# `mast_store` today via re-export through `mast-lint`. Without this dep
+# declaration the archtest fails (`mast-store` would be missing the
+# `mast-lint-schema` edge in the workspace dep graph).
+[package.metadata.cargo-machete]
+ignored = ["mast-lint-schema"]

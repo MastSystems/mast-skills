@@ -1,0 +1,1422 @@
+{
+  "components": [
+    {
+      "componentKind": "adapter",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/AgentsImport",
+      "name": "AgentsImport",
+      "ports": [
+        "ContextError",
+        "IMPORT_PROVENANCE_KEY",
+        "run_context_import"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/SkillSpec",
+      "name": "SkillSpec",
+      "ports": [
+        "SKILL.md",
+        "patch_mode",
+        "read_mode",
+        "write_mode"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Agent",
+      "name": "Agent",
+      "ports": [
+        "AgentArgs",
+        "AgentCommand",
+        "AgentHookArgs",
+        "AgentHookCommand",
+        "dispatch_agent"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Cite",
+      "name": "Cite",
+      "ports": [
+        "run_cite_ack",
+        "run_cite_list"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Context",
+      "name": "Context",
+      "ports": [
+        "run_context_import",
+        "run_context_onboard",
+        "run_context_render"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Describe",
+      "name": "Describe",
+      "ports": [
+        "run_describe_attached",
+        "run_describe_component",
+        "run_describe_domain",
+        "run_query_cited_by",
+        "run_query_inbound",
+        "run_query_stats"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Graph",
+      "name": "Graph",
+      "ports": [
+        "Direction",
+        "EdgeKind",
+        "run_graph_traverse"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Hook",
+      "name": "Hook",
+      "ports": [
+        "HookOp",
+        "run_hook_block_mspec"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Init",
+      "name": "Init",
+      "ports": [
+        "embedded_mast_loop_skill",
+        "merge_claude_hooks",
+        "run_init_claude"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Internal",
+      "name": "Internal",
+      "ports": [
+        "InternalArgs",
+        "InternalCommand",
+        "dispatch_internal"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Lint",
+      "name": "Lint",
+      "ports": [
+        "CliOutcome",
+        "run_lint_check",
+        "run_lint_ci",
+        "run_lint_debug",
+        "run_lint_fmt"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/List",
+      "name": "List",
+      "ports": [
+        "run_list_components",
+        "run_query_defines",
+        "run_query_refs",
+        "run_query_rules",
+        "run_query_specs",
+        "run_query_targets"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Lsp",
+      "name": "Lsp",
+      "ports": [
+        "default_lsp_handler"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Serve",
+      "name": "Serve",
+      "ports": [
+        "default_serve_handler"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Spec",
+      "name": "Spec",
+      "ports": [
+        "WritePipeline",
+        "run_spec_create",
+        "run_spec_delete",
+        "run_spec_init",
+        "run_spec_read",
+        "run_spec_write"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/SpecPatch",
+      "name": "SpecPatch",
+      "ports": [
+        "Patch",
+        "PatchError",
+        "parse_stdin_boundary_entry",
+        "parse_stdin_rule",
+        "run_patch",
+        "run_spec_patch"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Sync",
+      "name": "Sync",
+      "ports": [
+        "run_sync"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/ApprovalGate",
+      "name": "ApprovalGate",
+      "ports": [
+        "approval_gate",
+        "pr_review_approve"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/PrComment",
+      "name": "PrComment",
+      "ports": [
+        "hidden_marker",
+        "multi_spec_section",
+        "summary_checklist",
+        "update_not_duplicate",
+        "verdict_table"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/CodeAction",
+      "name": "CodeAction",
+      "ports": [
+        "handle",
+        "project_fix"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Diagnostics",
+      "name": "Diagnostics",
+      "ports": [
+        "project",
+        "publish_clear",
+        "publish_for_all_open"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "persist",
+      "extends": null,
+      "filePath": "specs/persist.march",
+      "id": "persist/CorpusHandle",
+      "name": "CorpusHandle",
+      "ports": [
+        "get",
+        "new",
+        "spawn_poll",
+        "swap"
+      ]
+    },
+    {
+      "componentKind": "adapter",
+      "domain": "serve-web",
+      "extends": null,
+      "filePath": "specs/serve-web.march",
+      "id": "serve-web/GraphQLResolver",
+      "name": "GraphQLResolver",
+      "ports": [
+        "QueryRootCore",
+        "QueryRootFacetFiltered",
+        "QueryRootListCatalog",
+        "QueryRootSpecs",
+        "QueryRootTraversal",
+        "QueryRootTypedLookups",
+        "cost_limits",
+        "list_defines",
+        "list_rules",
+        "list_specs",
+        "max_complexity",
+        "max_depth",
+        "pending_rules",
+        "stats",
+        "traverse",
+        "xray_edges"
+      ]
+    },
+    {
+      "componentKind": "component",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/PrMergeEvent",
+      "name": "PrMergeEvent",
+      "ports": [
+        "pull_request"
+      ]
+    },
+    {
+      "componentKind": "component",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/PushToMainEvent",
+      "name": "PushToMainEvent",
+      "ports": [
+        "push_main"
+      ]
+    },
+    {
+      "componentKind": "component",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/ReleaseConfig",
+      "name": "ReleaseConfig",
+      "ports": [
+        "bump_minor_pre_major",
+        "changelog_sections",
+        "extra_files",
+        "release_type_simple"
+      ]
+    },
+    {
+      "componentKind": "component",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/ReleaseManifest",
+      "name": "ReleaseManifest",
+      "ports": [
+        "workspace_version"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/AgentOnboarding",
+      "name": "AgentOnboarding",
+      "ports": [
+        "ensure_hook_entry",
+        "merge_claude_hooks",
+        "run_hook_block_mspec",
+        "run_init_claude"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/ContextOnboard",
+      "name": "ContextOnboard",
+      "ports": [
+        "INITIAL_ZONE_BODY",
+        "PLACEHOLDER_MARKER",
+        "SENTINEL_BEGIN",
+        "SENTINEL_END",
+        "run_context_onboard"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/ContextRender",
+      "name": "ContextRender",
+      "ports": [
+        "FOOTER_TEMPLATE",
+        "GENERATED_MARKER",
+        "STATUS_GROUP_ORDER",
+        "build_zone_content",
+        "run_context_render"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Ci",
+      "name": "Ci",
+      "ports": [
+        "run_ci"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/CertificationEngine",
+      "name": "CertificationEngine",
+      "ports": [
+        "alias_convention",
+        "certification",
+        "chip_transition",
+        "code_anchor",
+        "idempotent_anchors",
+        "no_mixed_new",
+        "status_chip",
+        "validation_gate"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/InspectorAction",
+      "name": "InspectorAction",
+      "ports": [
+        "concurrency_group",
+        "mast_inspector_workflow"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/Linker",
+      "name": "Linker",
+      "ports": [
+        "LinkError",
+        "SpecGraph",
+        "collect_from_ast",
+        "link",
+        "link_pure",
+        "link_pure_all",
+        "resolve_spec"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Lifecycle",
+      "name": "Lifecycle",
+      "ports": [
+        "LifecycleError",
+        "initialize",
+        "main_loop"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/ReleasePlease",
+      "name": "ReleasePlease",
+      "ports": [
+        "build_artifacts",
+        "release_please",
+        "sync_lockfile",
+        "tap_publish"
+      ]
+    },
+    {
+      "componentKind": "coordinator",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/RustCi",
+      "name": "RustCi",
+      "ports": [
+        "cancel_stale",
+        "dep_parity",
+        "spec_lint",
+        "test"
+      ]
+    },
+    {
+      "componentKind": "dispatcher",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Dispatch",
+      "name": "Dispatch",
+      "ports": [
+        "Cli",
+        "Commands",
+        "dispatch",
+        "dispatch_for_test",
+        "run"
+      ]
+    },
+    {
+      "componentKind": "dispatcher",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/LayerDispatch",
+      "name": "LayerDispatch",
+      "ports": [
+        "parse_file"
+      ]
+    },
+    {
+      "componentKind": "dispatcher",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Sync",
+      "name": "Sync",
+      "ports": [
+        "dispatch_notification"
+      ]
+    },
+    {
+      "componentKind": "facade",
+      "domain": "inspect",
+      "extends": null,
+      "filePath": "specs/inspect.march",
+      "id": "inspect/Catalog",
+      "name": "Catalog",
+      "ports": [
+        "CatalogEntry",
+        "Inbound",
+        "Pending"
+      ]
+    },
+    {
+      "componentKind": "facade",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/Check",
+      "name": "Check",
+      "ports": [
+        "check",
+        "load",
+        "load_io",
+        "load_with_schema"
+      ]
+    },
+    {
+      "componentKind": "facade",
+      "domain": "serve-web",
+      "extends": null,
+      "filePath": "specs/serve-web.march",
+      "id": "serve-web/WebFrontend",
+      "name": "WebFrontend",
+      "ports": [
+        "build_output",
+        "dagre_force_layout",
+        "dependency_trail_view",
+        "domain_view",
+        "edge_kind_filter",
+        "feature_card_view",
+        "graphql_client",
+        "hero_graph",
+        "spec_dashboard",
+        "status_board_view",
+        "typescript_codegen",
+        "xray_view"
+      ]
+    },
+    {
+      "componentKind": "gateway",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/Plugin",
+      "name": "Plugin",
+      "ports": [
+        "marketplace_manifest",
+        "plugin_manifest",
+        "plugin_root"
+      ]
+    },
+    {
+      "componentKind": "gateway",
+      "domain": "cli",
+      "extends": null,
+      "filePath": "specs/cli.march",
+      "id": "cli/Cmd",
+      "name": "Cmd",
+      "ports": [
+        "main"
+      ]
+    },
+    {
+      "componentKind": "gateway",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/PullRequestEvent",
+      "name": "PullRequestEvent",
+      "ports": [
+        "pull_request"
+      ]
+    },
+    {
+      "componentKind": "gateway",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/PullRequestTargetEvent",
+      "name": "PullRequestTargetEvent",
+      "ports": [
+        "labeled",
+        "pull_request_target"
+      ]
+    },
+    {
+      "componentKind": "harness",
+      "domain": "bench",
+      "extends": null,
+      "filePath": "specs/bench.march",
+      "id": "bench/LintLoop",
+      "name": "LintLoop",
+      "ports": [
+        "iterations",
+        "main"
+      ]
+    },
+    {
+      "componentKind": "harness",
+      "domain": "bench",
+      "extends": null,
+      "filePath": "specs/bench.march",
+      "id": "bench/PerfFloor",
+      "name": "PerfFloor",
+      "ports": [
+        "PERF_FLOOR_MS",
+        "RUNS",
+        "find_rust_binary",
+        "median_ms",
+        "perf_floor_lint_check",
+        "repo_root",
+        "time_once"
+      ]
+    },
+    {
+      "componentKind": "harness",
+      "domain": "grammar",
+      "extends": null,
+      "filePath": "specs/grammar.march",
+      "id": "grammar/LineCapTest",
+      "name": "LineCapTest",
+      "ports": [
+        "grammar_has_cites_clause_productions",
+        "grammar_line_count_under_200"
+      ]
+    },
+    {
+      "componentKind": "harness",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Testutil",
+      "name": "Testutil",
+      "ports": [
+        "TempProject",
+        "read_fixture",
+        "write_file"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/ContextLayoutDsl",
+      "name": "ContextLayoutDsl",
+      "ports": [
+        "FOOTER_TEMPLATE",
+        "ROW_LIMIT_PER_GROUP",
+        "SPARSE_THRESHOLD",
+        "STATUS_GROUP_ORDER",
+        "TITLE_MAX_LEN"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/SubagentContract",
+      "name": "SubagentContract",
+      "ports": [
+        "spec-author",
+        "spec-explorer",
+        "spec-red-team",
+        "spec-refactor"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "grammar",
+      "extends": null,
+      "filePath": "specs/grammar.march",
+      "id": "grammar/Grammar",
+      "name": "Grammar",
+      "ports": [
+        "EBNF"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "index",
+      "extends": null,
+      "filePath": "specs/index.march",
+      "id": "index/MastIgnore",
+      "name": "MastIgnore",
+      "ports": [
+        "glob_match",
+        "load_ignore_file",
+        "matches_ignore"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "index",
+      "extends": null,
+      "filePath": "specs/index.march",
+      "id": "index/Signature",
+      "name": "Signature",
+      "ports": [
+        "has_recognized_extension",
+        "is_spec_file"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "inspect",
+      "extends": null,
+      "filePath": "specs/inspect.march",
+      "id": "inspect/Graduate",
+      "name": "Graduate",
+      "ports": [
+        "GraduateError",
+        "GraduationResult",
+        "graduate"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "inspect",
+      "extends": null,
+      "filePath": "specs/inspect.march",
+      "id": "inspect/Pending",
+      "name": "Pending",
+      "ports": [
+        "PendingRule",
+        "pending"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "inspect",
+      "extends": null,
+      "filePath": "specs/inspect.march",
+      "id": "inspect/Scope",
+      "name": "Scope",
+      "ports": [
+        "Reason",
+        "ScopeEntry",
+        "scope"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "inspect",
+      "extends": null,
+      "filePath": "specs/inspect.march",
+      "id": "inspect/Status",
+      "name": "Status",
+      "ports": [
+        "SpecStatus",
+        "status"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/InspectorPrompt",
+      "name": "InspectorPrompt",
+      "ports": [
+        "inspector_prompt"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/CatalogCore",
+      "name": "CatalogCore",
+      "ports": [
+        "CatalogEntry",
+        "SchemaField",
+        "run"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/CatalogMacros",
+      "name": "CatalogMacros",
+      "ports": [
+        "SchemaField",
+        "register_catalog_entries"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/EntityCore",
+      "name": "EntityCore",
+      "ports": [
+        "ContentHash",
+        "Entity",
+        "EntityKind",
+        "content_hash",
+        "entity_id"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/GraphCore",
+      "name": "GraphCore",
+      "ports": [
+        "CrossLayerLink",
+        "Direction",
+        "Edge",
+        "EdgeKind",
+        "EdgePayload",
+        "GlobalNodeId",
+        "Layer",
+        "Node",
+        "NodeId",
+        "NodeKind",
+        "NodePayload",
+        "Pos",
+        "ScopedNodeId"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/Utils",
+      "name": "Utils",
+      "ports": [
+        "atomic_write",
+        "ensure_within_root",
+        "fs",
+        "normalize_lexical",
+        "path",
+        "rel_slash",
+        "serde_ext",
+        "serialize_map_sorted_by_str",
+        "sort",
+        "sorted_keys",
+        "sorted_keys_by",
+        "to_slash"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Ast",
+      "name": "Ast",
+      "ports": [
+        "BlockKind",
+        "Constraint",
+        "Pos",
+        "Rule",
+        "RuleSegment",
+        "SpecFile"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Debug",
+      "name": "Debug",
+      "ports": [
+        "dump",
+        "dump_spec"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Format",
+      "name": "Format",
+      "ports": [
+        "format",
+        "format_spec",
+        "render_segments"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Lexer",
+      "name": "Lexer",
+      "ports": [
+        "Lexer",
+        "new",
+        "next_token"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Parser",
+      "name": "Parser",
+      "ports": [
+        "Active",
+        "Bailed",
+        "ParseError",
+        "parse",
+        "parse_str",
+        "parse_tokens"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lang",
+      "extends": null,
+      "filePath": "specs/lang.march",
+      "id": "lang/Token",
+      "name": "Token",
+      "ports": [
+        "Token",
+        "Type"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/DepGraph",
+      "name": "DepGraph",
+      "ports": [
+        "build_dep_graph",
+        "topo_sort"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/Export",
+      "name": "Export",
+      "ports": [
+        "SpecGraph",
+        "shared_types"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/Schema",
+      "name": "Schema",
+      "ports": [
+        "FieldDef",
+        "Schema",
+        "SchemaCode",
+        "Severity"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Capabilities",
+      "name": "Capabilities",
+      "ports": [
+        "SERVER_INFO_NAME",
+        "server_capabilities"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Session",
+      "name": "Session",
+      "ports": [
+        "LifecycleState",
+        "Session"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "manager",
+      "extends": null,
+      "filePath": "specs/manager.march",
+      "id": "manager/ManagerApply",
+      "name": "ManagerApply",
+      "ports": [
+        "Manager",
+        "apply"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "manager",
+      "extends": null,
+      "filePath": "specs/manager.march",
+      "id": "manager/ManagerCore",
+      "name": "ManagerCore",
+      "ports": [
+        "ManagerError",
+        "Mutation",
+        "MutationOutcome",
+        "OrgPolicy",
+        "ReadOnly",
+        "ReadWrite",
+        "Repository",
+        "apply"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "serve-web",
+      "extends": null,
+      "filePath": "specs/serve-web.march",
+      "id": "serve-web/ProjectionSchema",
+      "name": "ProjectionSchema",
+      "ports": [
+        "Component",
+        "ComponentId",
+        "Connection",
+        "CorpusSchema",
+        "Define",
+        "Direction",
+        "Domain",
+        "DomainId",
+        "EdgeKind",
+        "EdgeType",
+        "EdgeTypeAttr",
+        "FacetFilter",
+        "Inbound",
+        "Invariant",
+        "Lifecycle",
+        "MAX_COMPLEXITY_DEFAULT",
+        "MAX_DEPTH_DEFAULT",
+        "QueryRoot",
+        "Rule",
+        "RuleRef",
+        "SourcePos",
+        "Spec",
+        "SpecIdGql",
+        "Stats",
+        "StatusCount",
+        "TraversalArgs",
+        "build_schema",
+        "build_schema_with_limits",
+        "execute_sync",
+        "execute_sync_with_vars",
+        "schema_sdl"
+      ]
+    },
+    {
+      "componentKind": "library",
+      "domain": "store",
+      "extends": null,
+      "filePath": "specs/store.march",
+      "id": "store/Catalog",
+      "name": "Catalog",
+      "ports": [
+        "catalog_entry",
+        "catalog_module",
+        "projection"
+      ]
+    },
+    {
+      "componentKind": "repository",
+      "domain": "lsp-adapter",
+      "extends": null,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter/Documents",
+      "name": "Documents",
+      "ports": [
+        "OpenDocuments",
+        "uri_to_path"
+      ]
+    },
+    {
+      "componentKind": "repository",
+      "domain": "persist",
+      "extends": null,
+      "filePath": "specs/persist.march",
+      "id": "persist/PersistLayer",
+      "name": "PersistLayer",
+      "ports": [
+        "CorpusRepo",
+        "CorpusStore",
+        "PersistError",
+        "RedbStore",
+        "SharedCache",
+        "read",
+        "sync_corpus",
+        "transact"
+      ]
+    },
+    {
+      "componentKind": "repository",
+      "domain": "store",
+      "extends": null,
+      "filePath": "specs/store.march",
+      "id": "store/Corpus",
+      "name": "Corpus",
+      "ports": [
+        "cites",
+        "custom_fields",
+        "defines",
+        "deps",
+        "extends",
+        "from_specs",
+        "invariants",
+        "l6",
+        "lifecycle",
+        "load",
+        "refs",
+        "rules",
+        "search",
+        "specs",
+        "stats",
+        "symbols",
+        "targets",
+        "traversal"
+      ]
+    },
+    {
+      "componentKind": "scanner",
+      "domain": "config",
+      "extends": null,
+      "filePath": "specs/config.march",
+      "id": "config/MastTomlLoader",
+      "name": "MastTomlLoader",
+      "ports": [
+        "Config",
+        "ConfigError",
+        "load",
+        "lockfile_path"
+      ]
+    },
+    {
+      "componentKind": "scanner",
+      "domain": "index",
+      "extends": null,
+      "filePath": "specs/index.march",
+      "id": "index/Discover",
+      "name": "Discover",
+      "ports": [
+        "DiscoverEntry",
+        "DiscoverError",
+        "LoadIssue",
+        "LoadIssueKind",
+        "SkipReason",
+        "discover",
+        "discover_entries",
+        "discover_with_filter"
+      ]
+    },
+    {
+      "componentKind": "scanner",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/ScopeFilter",
+      "name": "ScopeFilter",
+      "ports": [
+        "changed_files",
+        "file_match",
+        "label_inference",
+        "new_mspec_inclusion",
+        "path_normalization",
+        "spec_inventory"
+      ]
+    },
+    {
+      "componentKind": "service",
+      "domain": "serve-web",
+      "extends": null,
+      "filePath": "specs/serve-web.march",
+      "id": "serve-web/ServeDaemon",
+      "name": "ServeDaemon",
+      "ports": [
+        "Config",
+        "WebDist",
+        "asset_response",
+        "bind_warning_if_non_loopback",
+        "build_cors_layer",
+        "build_router",
+        "corpus_handle",
+        "graphql_get",
+        "graphql_post",
+        "run",
+        "shutdown_signal",
+        "spa_fallback_html"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "agent-experience",
+      "extends": null,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience/PreToolUseHook",
+      "name": "PreToolUseHook",
+      "ports": [
+        "SessionStart",
+        "hook_edit",
+        "hook_read"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/ForkPolicy",
+      "name": "ForkPolicy",
+      "ports": [
+        "fork_no_push",
+        "fork_pr",
+        "label_authorization_model",
+        "label_only_target",
+        "no_fork_secret_forwarding",
+        "no_secret_exposure",
+        "pull_request_target_permissions"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/LoopGuard",
+      "name": "LoopGuard",
+      "ports": [
+        "actor_bot_check",
+        "agent_prompt_verify",
+        "latest_commit_author_check"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/SkipPolicy",
+      "name": "SkipPolicy",
+      "ports": [
+        "job_level_if",
+        "mast_skip",
+        "mast_skip_certify"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "inspector",
+      "extends": null,
+      "filePath": "specs/inspector.march",
+      "id": "inspector/VerdictEngine",
+      "name": "VerdictEngine",
+      "ports": [
+        "compliance_verdict",
+        "constraint_eval",
+        "lint_scope",
+        "verdict_values"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "internal",
+      "extends": null,
+      "filePath": "specs/internal.march",
+      "id": "internal/Archtest",
+      "name": "Archtest",
+      "ports": [
+        "arch_edges",
+        "assert_imports",
+        "assert_no_import",
+        "dep_graph",
+        "forbid_unsafe",
+        "import_layer_constraints",
+        "rust_ci_workflow"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/Cite",
+      "name": "Cite",
+      "ports": [
+        "verify_cite_checks"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/LinkerVerify",
+      "name": "LinkerVerify",
+      "ports": [
+        "LINK_VERIFIERS",
+        "LinkVerifier",
+        "VerifyCtx",
+        "build_file_index",
+        "verify_graph"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "lint",
+      "extends": null,
+      "filePath": "specs/lint.march",
+      "id": "lint/PerFileLint",
+      "name": "PerFileLint",
+      "ports": [
+        "CORE_VALIDATORS",
+        "Result",
+        "Validator",
+        "lint",
+        "lint_with_schema"
+      ]
+    },
+    {
+      "componentKind": "validator",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/PrTitle",
+      "name": "PrTitle",
+      "ports": [
+        "lint"
+      ]
+    },
+    {
+      "componentKind": "worker",
+      "domain": "release-ci",
+      "extends": null,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci/ReleaseArtifacts",
+      "name": "ReleaseArtifacts",
+      "ports": [
+        "build",
+        "package",
+        "upload"
+      ]
+    }
+  ]
+}

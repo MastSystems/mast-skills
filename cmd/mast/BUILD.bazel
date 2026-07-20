@@ -1,0 +1,212 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# ── bazel-hermeticity rule for test targets ──────────────────────────────────
+#
+# Every `rust_test` wired here runs under `bazel test //...` in a hermetic
+# sandbox whose CWD is the runfiles tree -- NOT the repo checkout. A test is a
+# valid bazel target ONLY if it is self-contained: it stages its own corpus via
+# `mast_lang_testutil::TempProject`, or it declares every file it reads in `data`
+# (`//:mast.toml`, `//:mspec.schema`, `//specs:all`, the relevant `:src_files`
+# filegroups). A test that reads the live repo by relative path -- a real-corpus
+# `--root .` walk, an `env!("CARGO_MANIFEST_DIR")`-relative path, or a `@file=`
+# anchor into an unmounted crate -- passes under `cargo test` (which runs in the
+# checkout) but fails under bazel. Such tests either resolve through the
+# `mast_lang_testutil` seam (`workspace_root`, `corpus_dir`, `mast_binary`,
+# `mast_server_binary`, `introspect_source`) -- which dual-resolves cargo vs the
+# bazel runfiles tree and skips gracefully when a file is not mounted -- or stay
+# cargo-only when the input set is the whole source tree (gated by
+# `cargo test --workspace` via lefthook pre-push). The runner branching lives in
+# that seam, never in a test body. See the `us_c_parity_test` note below.
+
+# ADR-009-A1 Phase 2: the thin `mast` client. Links only `mast-cli` (corpus
+# read/write surface) + `mast-executor` (the in-process GraphQL executor body
+# that quarantines `mast-schema` + async-graphql + the engine crates behind the
+# `mast_cli::InProcessExec` `dyn Fn` seam). The binary itself names neither
+# schema nor async-graphql nor the engine crates directly (build-topology R6).
+# It does NOT link `mast-serve`/`mast-lsp` — those live in //cmd/mast-server.
+rust_binary(
+    name = "mast",
+    srcs = glob(["src/**/*.rs"]),
+    edition = "2021",
+    # Strip symbols + debuginfo at compile time so even a bare
+    # `bazel build -c opt //cmd/mast:mast` (without the release workflow's
+    # post-build `strip`) emits a symbol-free binary. Belt-and-suspenders
+    # with release-artifacts.yml; scoped to this binary target so dev/test
+    # backtraces elsewhere stay intact.
+    rustc_flags = ["-Cstrip=symbols"],
+    # Belt-and-suspenders version stamp (the clap derive is compiled in
+    # //cli:mast-cli, which carries its own `version`); keeps this binary's
+    # CARGO_PKG_VERSION off the 0.0.0 default for any direct env! reads.
+    version = "0.19.0",  # x-release-please-version
+    visibility = ["//visibility:public"],
+    deps = [
+        "//cli:mast-cli",
+        "//executor:mast-executor",
+        "@crates//:clap",
+    ],
+)
+
+rust_test(
+    name = "u0_list_specs_parity_test",
+    srcs = ["tests/u0_list_specs_parity_test.rs"],
+    edition = "2021",
+    # The test spawns the `mast` binary as a subprocess and stages its own
+    # temp project (via `TempProject`), but corpus loading still needs the
+    # mspec schema mounted in runfiles.
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "u3_graph_parity_test",
+    srcs = ["tests/u3_graph_parity_test.rs"],
+    edition = "2021",
+    # Spawns the `mast` binary as a subprocess over a self-staged temp project;
+    # corpus loading still needs the mspec schema mounted in runfiles.
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+# `entrypoint_test` exercises the thin binary wrapper (`--version` / help /
+# exit-code wiring). It spawns the `mast` bin and resolves the corpus root
+# through the `mast_lang_testutil` seam (`workspace_root`).
+rust_test(
+    name = "entrypoint_test",
+    srcs = ["tests/entrypoint_test.rs"],
+    edition = "2021",
+    # The `r6_list_scope_*` cases run `list scope` over the workspace corpus
+    # (resolved via `repo_root()`), so mount it in runfiles alongside the bin.
+    # `//:Cargo.toml` is mounted so `version_flag_prints_workspace_version` can
+    # parse the source-of-truth `[workspace.package].version` at runtime instead
+    # of the (tautological under Bazel) test-crate `CARGO_PKG_VERSION`.
+    data = [
+        "//:Cargo.toml",
+        "//:mast.toml",
+        "//:mspec.schema",
+        "//specs:all",
+        ":mast",
+    ],
+    deps = [
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "u1_list_parity_test",
+    srcs = ["tests/u1_list_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "u2_describe_parity_test",
+    srcs = ["tests/u2_describe_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "us_a_parity_test",
+    srcs = ["tests/us_a_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "us_b_parity_test",
+    srcs = ["tests/us_b_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+# NOTE: `us_c_parity_test` is intentionally NOT a bazel target.
+#
+# It asserts byte-for-byte stderr parity between the unified and direct-Corpus
+# paths while running `describe domain|constitution` and `graph composes` over
+# the workspace's OWN corpus (root "."). That corpus's `@file=` Targets point at
+# source files across ~15 crates and docs/, which the hermetic bazel sandbox does
+# not mount -- the missing-anchor `load:` warnings then diverge between the two
+# paths and break the exact-stderr assertion. Mounting the entire source tree to
+# satisfy one test defeats hermeticity and is fragile (every new anchor needs a
+# filegroup). Per the bazel-hermeticity rule (see this file's header), real-corpus
+# tests stay cargo-only; they are gated by `cargo test --workspace` (lefthook
+# pre-push + dev). The hermetic transport-parity property is already covered in
+# `bazel test //...` by the `TempProject`-based u0..u3 / us_a / us_b / us_d / us_u
+# targets here.
+
+rust_test(
+    name = "us_d_scope_parity_test",
+    srcs = ["tests/us_d_scope_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//inspect:mast-inspect",
+        "//lang/testutil:mast-lang-testutil",
+        "//lint:mast-lint",
+    ],
+)
+
+# `us_u_patterns_parity_test` spawns the daemon from the `mast-server` binary
+# (the `mast` client stubs `serve`), so it additionally mounts the
+# `//cmd/mast-server:mast-server` bin in runfiles alongside `:mast`.
+rust_test(
+    name = "us_u_patterns_parity_test",
+    srcs = ["tests/us_u_patterns_parity_test.rs"],
+    edition = "2021",
+    data = [
+        "//:mspec.schema",
+        "//cmd/mast-server:mast-server",
+        ":mast",
+    ],
+    deps = [
+        "//cli:mast-cli",
+        "//lang/testutil:mast-lang-testutil",
+        "@crates//:serde_json",
+    ],
+)

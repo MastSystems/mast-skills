@@ -1,0 +1,34 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+filegroup(
+    name = "testdata",
+    srcs = glob(["testdata/**"]),
+    visibility = ["//visibility:public"],
+)
+
+rust_library(
+    name = "mast-lang-testutil",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lang_testutil",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    compile_data = glob(["testdata/**"]),
+    deps = [
+        "//lang/ast:mast-lang-ast",
+        "@crates//:proptest",
+    ],
+)
+
+rust_test(
+    name = "mast-lang-testutil_test",
+    crate = ":mast-lang-testutil",
+)
+
+rust_test(
+    name = "testutil_test",
+    srcs = ["tests/testutil_test.rs"],
+    edition = "2021",
+    deps = [":mast-lang-testutil"],
+)

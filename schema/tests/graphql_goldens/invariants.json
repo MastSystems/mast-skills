@@ -1,0 +1,1889 @@
+{
+  "invariants": [
+    {
+      "key": "invariant.0",
+      "specId": "agent-onboarding",
+      "value": "{block_mspec_hook} never exits 1 for a well-formed payload ; malformed or empty stdin is treated as exit 0 so tool calls proceed rather than failing closed"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "agents-import",
+      "value": "`mast context import` performs no network I/O , no subprocess execution beyond the in-process WritePipeline , no clock reads , and no RNG ; identical input trees produce\nbyte-identical output across runs and machines"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "blueprint-patterns",
+      "value": "detection is implemented as pure functions over mast_store::Corpus per the inspect crate's contract per {detection_in_inspect} ; no filesystem access , no mutation , no\nthird-party dependencies introduced to the inspect crate"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "build-topology",
+      "value": "no internal workspace crate imports mast-cli or the cmd/mast crate"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "ci-gates",
+      "value": "$pr_title_workflow declares a {pr_trigger} so the PR-title gate runs on every PR event"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cites",
+      "value": "the grammar line count in $grammar MUST NOT exceed 100 after introducing the {cite_clause} production and its supporting `cite_entry` production"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "claude-code",
+      "value": "$settings is the sole project-level Claude Code configuration file checked into the repository"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "claude-plugin",
+      "value": "no SKILL.md content is embedded in the `mast` binary ; the plugin is the sole distribution path for skill files ; `mast agent init` writes hooks only"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-api-contract",
+      "value": "every {user_facing_verb} appears in mast --help; {worker_subcommand} entries and {internal_namespace} do not"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-ci",
+      "value": "{combined_exit} equals the maximum of the {fmt_phase} , {check_phase} , and {context_phase} return codes and the R8 no-vacuous-pass guard ; a failure in any phase -- or a\ndiscovery of zero spec files without `--allow-empty` -- surfaces a non-zero exit"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-command-tree",
+      "value": "{single_source_of_truth} holds ; the clap-derived `LintCommand` enum is the only declaration of the lint subtree shape"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-debug",
+      "value": "the {subcommand} reads exactly one file per invocation and never expands directories"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-fmt",
+      "value": "{fmt_mode} and {write_mode} and {check_mode} are the only three modes the subcommand can enter for a given invocation"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cli-schema-client",
+      "value": "per {cli_is_graphql_client} no file under cli/src/ outside the schema_bridge_module contains a `<* as CatalogEntry>::read` call ; the existing direct-catalog call sites in\ncli/src/inspect.rs (Pending) , cli/src/query.rs (Traverse , the L6 connects walk) , and cli/src/spec.rs (Inbound) are MIGRATED to schema queries as part of THIS spec's\nimplementation ; an archtest enforces the constraint by greping the cli/src tree (excluding the schema_bridge_module) for `CatalogEntry::read` and failing the build on any\nmatch"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "cmd-mast-entrypoint",
+      "value": "the {entrypoint} contains no business logic beyond {thin_wiring}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "context-onboard",
+      "value": "$context_onboard performs no network I/O , no subprocess execution beyond the in-process $atomic_write rename, no clock reads , and no RNG ; identical input file bytes produce\nbyte-identical output bytes across runs, machines, and locales"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "context-render",
+      "value": "$context_render performs no network I/O , no subprocess execution beyond the in-process atomic rename , no clock reads , and no RNG ; identical corpus state plus identical\ninput file bytes produce byte-identical output bytes across runs , machines , and locales"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "context-render-layout",
+      "value": "the body layout dispatches purely on whether the AGENTS.md's relative directory equals `.` -- root yields {root_layout} , non-root yields {per_domain_layout} ; the two layouts\nshare only the {footer_template} suffix ; no other input (target_specs cardinality , status mix , file count) influences which layout is selected"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "core",
+      "value": "dependencies flow cmd to cli to inspect to lint to lang and to store and never in the reverse direction"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "corpus-encoding",
+      "value": "every byte read from a `.mspec` , `.march` , or `.mtypes` file as part of a {parse_entry} or {lex_entry} invocation lies in {ascii_byte_set} ; this invariant is enforced by\n{ascii_buffer_type}'s private inner field -- there is no other path to construct an `AsciiBuffer` value than through `AsciiBuffer::parse` which scans every byte"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "corpus-graph-unification",
+      "value": "the {graph_core_crate} introduces no third-party crate beyond the workspace-shared serde already permitted by data-plane invariant.zero_deps under the existing serialization\ncarve-out ; mast-store gains exactly two new in-workspace dependency edges -- one to mast-internal-graph-core for the typed-graph vocabulary and Pos , and one to mast-lang-ast\nper {store_lang_ast_ingestion_edge} for ingestion-time inputs and identity types -- and no third-party crate edge"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "custom-headers",
+      "value": "the grammar line count in $grammar MUST NOT exceed 100 after replacing the per-field header productions with the unified {header_field} production"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "data-plane",
+      "value": "every record in the {corpus} is derived from the output of lint.Load executed against the repository root and no record originates from a parallel parse , a parallel walk , or\na cached side file"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "debug",
+      "value": "a call to {Debug.dump} on a non-nil {Ast.SpecFile} MUST produce deterministic output"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "design-lifecycle",
+      "value": "the parser classifies every @file= target into exactly one of the six AnchorKind variants once at parse time; no downstream consumer inspects file path strings to determine\nanchor type"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "diagnostic-surface",
+      "value": "every diagnostic_client consumes the same result_waist value ; no diagnostic_client maintains a parallel finding shape ; an lsp_adapter or auto_fixer_surface that builds a\nseparate diagnostic record from the AST directly is a violation"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "doctor",
+      "value": "doctor accumulates findings instead of short-circuiting on the first failure : a blocker in one input -- a malformed mast.toml -- or an error raised by one {advisory_check}\nnever aborts the remaining checks . doctor partitions checks into filesystem-only , config-dependent , and corpus-dependent tiers and runs every check whose inputs are\navailable , so the advisory finding set stays complete even when an earlier tier is degraded ; phase classification MAY still short-circuit per R1"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "env",
+      "value": "the Rust edition used locally and in CI is determined solely by {edition_pin} in $cargo_toml and no `rust-toolchain.toml` or `.tool-versions` file overrides it"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "gov-cli",
+      "value": "{list_constitutions_subcommand} is a list-shaped subcommand per cli-api-contract R9 and R10 ; it accepts --count and returns a homogeneous Vec of {constitution_record}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "gov-compliance",
+      "value": "any rule in the enforced tier not listed in `certify-<C>:` , `pending-<C>:` , or `waive-<C>:` is {uncertified_rule} and treated as {pending_state} ; a bare `enforces:` with no\n{compliance_block} produces warnings for all violations and never errors"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "gov-constitution",
+      "value": "both grammar files MUST stay under the 200-line hard cap enforced by grammar/tests/line_cap.rs , and grammar/spec-v3.ebnf MUST additionally keep at least 10 lines of headroom\n(at most 190 lines) per the `grammar_v3_line_count_under_200` test ; any further preamble or tier grammar additions MUST land within those test-enforced budgets"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "gov-domain-enforcement",
+      "value": "every source file in the repository maps to at most one domain via {roots_prefix_match} ; the `roots/overlap` linker check in R14 enforces this by rejecting prefix-overlapping\nroots across `.march` files"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "gov-linker-verify",
+      "value": "governance verification fits within the existing verify phase of the three-phase linker ; no fourth linker phase is introduced"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "grammar-contract",
+      "value": "the line count of the {Grammar.EBNF} MUST be less than or equal to {grammar_line_cap}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "index-discovery",
+      "value": "every path returned by {discover_fn} has a basename suffix in {recognized_extensions}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "inspector",
+      "value": "the inspector never modifies source code files; only .mspec files are written"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "inspector-certification",
+      "value": "certification never modifies source code files; only .mspec files are written"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-ast",
+      "value": "a {spec_file_node} returned by the parser MUST never be a nil pointer"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-format",
+      "value": "the {Format.format} is deterministic: repeated calls with the same input AST return byte-identical output"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-lexer",
+      "value": "no call to {Lexer.next_token} MUST return a Token whose Type corresponds to a spec keyword such as Given or Then"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-march",
+      "value": "every existing `.mspec` file in the corpus MUST parse unchanged after this spec is implemented ; {layer_dispatch_crate} MUST select FileKind::Mspec from the `.mspec` extension\nand dispatch to {unified_parser_entry} with `kind = FileKind::Mspec` ; the mspec body production in the parser is unchanged from today"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-parser",
+      "value": "the parse function returns a non-nil root AST node regardless of how many entries the error slice contains"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-sci",
+      "value": "the lexer MUST absorb at most ONE interior dot per identifier ; a second period after the absorbed segment emits ILLEGAL for the remainder per {dotted_key}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-testutil",
+      "value": "every fixture path passed to the {Testutil.read_fixture} MUST be served by a compile-time {include_str_macro} arm inside the {fixture_match_table} , never by reading the\noperating system filesystem at test runtime"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lang-token",
+      "value": "every value produced by the lexer MUST have a {Token.Type} defined in this spec (or the additive ARROW variant introduced by lang-lexer R14) ; no other value is valid"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-check",
+      "value": "Check returns a slice value that may be empty but is never nil for callers to iterate"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-kind-dispatch",
+      "value": "the {kind_dispatch_fn} match expression MUST cover every variant of {spec_kind} without a wildcard arm so that a new variant without a match arm produces compiler error E0004"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-link",
+      "value": "the CLI selects between {per_file_row_format} , {linker_row_format} , and {graph_level_row_format} solely by inspecting which of File and SpecID is populated ; the CLI MUST NOT\npattern-match on the message text to decide the row form"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-linker-graph",
+      "value": "every edge in {dep_graph} has both endpoints present as keys in the edges map ; an importer or importee that appears in an edge but not as a top-level key is forbidden"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-linker-phases",
+      "value": "Link always returns a non-nil spec_graph even when Errors is non-empty"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-linker-verify",
+      "value": "verify_graph runs the eight sub-checks this spec owns in the fixed relative order missing_dep_check then spec_ref_resolution_check then spec_constraint_resolution_check then\nunresolved_ref_check then target_conflict_check then ref_target_overlap_check then shadowing_check then file_ref_path_check ; the LINK_VERIFIERS registry interleaves checks\nfrom other specs ( VerifyComponentBindings owned by march-typing and VerifyGovernance owned by gov-linker-verify run after shadowing_check and before file_ref_path_check ;\nVerifyHeaderPaths , the cite sub-checks , and VerifyEdgeProofs slot after file_ref_path_check ) ; this spec constrains only the relative order of its own eight checks and\ntreats file_ref_path_check as the terminal check in its own catalog"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-load",
+      "value": "each .mspec file under the root passed to {load_entry} is parsed exactly once per invocation , and every downstream artifact of {load_entry} , including the returned SpecGraph\n, the returned Result Vec , and any call to check that delegates to {load_entry} within the same invocation , is derived from that single parse"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-per-file",
+      "value": "{severity_level} is either Error with numeric value zero or Warning with numeric value one ; no other values exist"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-per-file-chips",
+      "value": "the set of valid {chip_value} words is exactly pending , active , amended , retired"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-per-file-extends",
+      "value": "a spec without an {extends_line} bypasses {extends_check} entirely and no finding is emitted by this layer for the absence"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lint-per-file-rule-ids",
+      "value": "a rule whose {rule_id_position} has line zero is skipped entirely by the rule id validator so that early mast/2 draft fixtures remain valid inputs"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "lsp-adapter",
+      "value": "the adapter consumes {result_waist} verbatim per diagnostic-surface invariant.single_diagnostic_waist ; the adapter MUST NOT build a finding shape from the AST directly , MUST\nNOT re-run validators , and MUST NOT wrap {result_waist} in a renamed type that drops fields"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "manager-layer",
+      "value": "every mutation that reaches persistence has passed through {apply_fn} which runs all three validation phases ({org_policy} checks , {evolution_constraints} , {business_rules})\nunconditionally ; there is no code path that writes to disk without passing through this envelope"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "manager-transact",
+      "value": "the {validate_callback} executes inside the Mutex critical section against a consistent snapshot at version N ; there is no gap between reading the corpus state and writing the\nmutation where another mutation could interleave"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "march-typing",
+      "value": "every existing .march file in the corpus MUST parse unchanged after this spec is implemented ; `component Foo` remains a valid declaration with `component_kind = \"component\"`"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "mast-bot-automation",
+      "value": "no file under `.github/workflows/` that runs an {unattended_workload} references the `CLAUDE_CODE_OAUTH_TOKEN` secret"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "mast-config",
+      "value": "the {config_file} format is TOML parsed by the `toml` workspace dependency ; no other config format is supported"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "mast-loop",
+      "value": "{events_jsonl} is the sole authority for loop state ; no consumer reads git history , filesystem timestamps , or runner stdout to reconstruct mode , cadence , or work-unit\nselection"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "next-projection",
+      "value": "mast next computes its entire output from mast_store::Corpus and the git working tree on each invocation ; it reads no event log , session file , or daemon-resident state , so\ntwo invocations against an identical corpus and worktree return byte-identical output"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "onboarding-testbed",
+      "value": "the testbed MUST NOT write outside its own temporary roots and MUST NOT read or mutate the mast-spec working-tree corpus during a run"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "op-core",
+      "value": "{op_core_crate} has zero internal workspace dependencies ; allowed external dependencies are std , thiserror , and tokio (rt feature only) ; enforced by archtest"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "persist-layer",
+      "value": "the {read_path} function never invokes the .mspec parse pipeline ; it loads pre-serialised aggregate blobs from the database and rebuilds Corpus via from_aggregates ; the parse\npipeline (Corpus load , file I/O , lexer , parser , lint) is called only from the sync side"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "presentation-layer",
+      "value": "every spec-mutating operation flows through exactly one {write_pipeline_tail} regardless of whether it originates from the CLI or a GraphQL mutation ; there is no second write\npath"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "projection-schema",
+      "value": "every field on every object type in {schema_crate} satisfies {schema_field_per_facet} via the v4 pivot {schema_field_per_catalog_entry} ; because every\n{data-plane.catalog_entry} body delegates to one or more named {data-plane.facet_method} calls per data-plane v3 data-plane invariant.facet_methods_back_catalog_entries ,\ncatalog-backed parity transitively guarantees facet-backed parity ; verified by invariant.parity_compile_enforced at compile time (catalog backing) and by {schema_lint_test} at\ntest time (argument shape)"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "prose-width",
+      "value": "this invariant governed the original formatter reflow path that was removed mid-migration; it is superseded by I2 now that width-aware reflow shipped via `format_with_width`"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "release-conventions",
+      "value": "every commit subject on `main` is a {conventional_commit}"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "serve-daemon",
+      "value": "the daemon has exactly two write kinds and only these two paths touch redb ; mutation writes go through manager apply , which preserves the transactional atomicity guarantees\nof manager-transact -- the daemon never calls lint , parse , format , or atomic_write directly for mutations ; cache-refresh writes re-parse the on-disk .mspec files via\nindex::discover and Corpus::load and reconcile the snapshot on POST /invalidate or poll drift"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "sig",
+      "value": "{is_spec_file} recognizes a candidate by basename extension alone ; it MUST NOT open the file or sniff a first-line `lang:` header"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "skill-suite",
+      "value": "every {fragment} in the v1 baseline at $inventory has at least one {disposition} recorded in the ledger at $ledger -- a fragment whose ledger row has a blank disposition or\ntarget cell is a coverage gap , and no fragment is dropped without an explicit `retired` row carrying a rationale"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "spec-access",
+      "value": "{spec_write} never persists content that fails parsing or validation ; the {lint_pipeline} runs entirely in memory"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "spec-access-enforcement",
+      "value": "the hooks enforce CLI-mediated spec access at the tooling layer ; an agent attempting direct Read , Write , Edit , or MultiEdit on a `.mspec` file is blocked before the tool\ncall completes"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "spec-graduate",
+      "value": "the patches that make up a single {graduate_op} invocation are applied as a single all-or-nothing batch ; partial graduation states are not observable on disk"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "subagent-contract",
+      "value": "each member of {packaged_agents} MUST carry a `tools` frontmatter allowlist of exactly Skill , Bash , Read with no Write , Edit , or MultiEdit tools granted ; mutating tools\nare intentionally absent so any spec mutation flows through the `/mast:spec` skill and through the PreToolUse hooks that already protect `.mspec` paths"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "type-reflexes",
+      "value": "every rule in this constitution MUST be a subtraction: it removes representable-but-illegal states , unlawful implementations , re-derived analytics , duplicate parsers ,\nduplicate renderers , stringly-typed round-trips , or stale documentation ; a rule that adds capability rather than removing a failure mode does not belong here"
+    },
+    {
+      "key": "invariant.0",
+      "specId": "web-frontend",
+      "value": "the TypeScript types consumed by the frontend are generated from the projection-schema SDL per {typescript_codegen} ; no hand-written TypeScript shape duplicates a GraphQL\nschema type ; the codegen output is the single source of truth for response shapes"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "agent-onboarding",
+      "value": "{init_claude_cmd} never silently overwrites `.claude/settings.json` when it cannot parse the existing file"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "agents-import",
+      "value": "every markdown list bullet in a source {agents_md_file} whose body begins with any token in $normative_prefixes appears as a constraint with the same prefix in the emitted\ndraft ; this scope deliberately matches R3 so a free-standing normative paragraph is neither imported nor required by the invariant ; this is the round-trip precondition that\nmakes a future `mast context render` tractable"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "blueprint-patterns",
+      "value": "visual notation uses shape and stipple only per {visual_notation_overlay} ; no additional color hue is added to the design tokens defined in docs/web-frontend-design.md beyond\nthe five semantic channels already declared for status edge-kind layer accent and accent-pinned"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "build-topology",
+      "value": "the import graph among internal workspace crates is {acyclic}"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "ci-gates",
+      "value": "$pr_title_workflow requests only `pull-requests: read` and never write permissions on the repository token"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cites",
+      "value": "the lexer MUST NOT be modified ; `Cites` tokenizes as `IDENT` via the existing soft-keyword strategy described in $lang_agents"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "claude-code",
+      "value": "$claude_md delegates agent guidance to $agents_md via directives without adding inline content"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "claude-plugin",
+      "value": "$plugin_hooks PreToolUse matchers and command-exit semantics are byte-equivalent (modulo path differences) to the PreToolUse matchers declared by agent-onboarding R5"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-api-contract",
+      "value": "no flag in the binary uses the empty string as an absent sentinel"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-ci",
+      "value": "{ci_mode} never invokes $run_fmt , $run_context_onboard , or $run_context_render in write mode , so no file under {root_argument} is mutated by the ci subcommand"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-command-tree",
+      "value": "every lint runner returns an `i32` ; {dispatch_lint_fn} and {run_fn} thread that value unchanged to cmd/mast , which is the sole site that calls std::process::exit"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-debug",
+      "value": "on a successful parse , {stderr_output} is empty and the process exit code is 0"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-fmt",
+      "value": "a successful invocation of $run_fmt in {fmt_mode} writes zero bytes to {stderr_output}"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cli-schema-client",
+      "value": "per {serde_at_boundary_only} no file under cli/src/ outside the schema_bridge_module imports any type from the `async_graphql` crate root or its submodules ; an archtest\nenforces the constraint by greping for `use async_graphql` , `async_graphql::` , and bare async-graphql derive macros in cli/src/ files other than schema_bridge.rs"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "cmd-mast-entrypoint",
+      "value": "the cmd/mast crate depends only on the Rust standard library, the clap crate, and the mast_cli crate of this workspace"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "context-onboard",
+      "value": "re-running $context_onboard over any {input_file} already in {onboarded_state} leaves the file byte-identical and is reported as `unchanged` ; the operation reaches a fixed\npoint after one successful run on each file"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "context-render",
+      "value": "for every {agents_md_file} the operation processes , every byte outside {mast_managed_zone} appears at the same byte offset in the output as in the input , unchanged ; the\nsentinel lines themselves are byte-identical to input ; only the bytes strictly between $sentinel_begin and $sentinel_end can change"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "context-render-layout",
+      "value": "no rendered table , at root or per-domain , contains a numeric-count column ; rule_count appears only as the {overflow_line} rank score ; agents who need counts call `mast\ndescribe stats <id>` or `mast list rules --spec <id>`"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "core",
+      "value": "store imports only the lang crates, the lint export and schema surfaces (mast-lint-export, mast-lint-schema -- never mast-lint itself), mast-config, the internal infrastructure\ncrates, and the workspace-shared serde, per the allowlist build-topology encodes and the bazel visibility archtest diffs; it never imports inspect, cli, cmd, or index"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "corpus-encoding",
+      "value": "the `mast_lang_lexer` and `mast_lang_parser` crates MUST NOT expose any public entry point that takes a raw `&str` of corpus content ; only `&AsciiBuffer` (and types that\ncontain one) are accepted ; this invariant is what makes the type-system proof \"the input was checked\" load-bearing"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "corpus-graph-unification",
+      "value": "data-plane invariant.typed_facet_only continues to hold after this refactor ; {walk_engine} is pub(crate) and there is no public generic predicate callback , query builder , or\nraw graph handle exported from store/ ; the public API surface of mast-store remains the named typed wrapper catalog"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "custom-headers",
+      "value": "the lexer MUST NOT be modified ; field keys tokenize as IDENT via the existing soft-keyword strategy described in $lang_agents"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "data-plane",
+      "value": "every index in the {corpus} is recomputable from the primary record slices alone , so the index catalog carries no state that is not a pure function of the Spec , Rule , Ref ,\nTarget , Dep , Def , and Inv record sets"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "debug",
+      "value": "absent optional blocks on a {Ast.SpecFile} MUST contribute no nodes to the {s_expression} output"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "design-lifecycle",
+      "value": "an AnchorKind::Code target must resolve to an existing file regardless of spec status; the new-spec skip in the linker is removed; a not-yet-built spec expresses its\ndesign-phase state through the spec-level {design_header} (or a Design or Plan anchor declared in Targets), never through a new rule status chip, which per lint-per-file-chips\ncarries no anchors"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "diagnostic-surface",
+      "value": "the widened result_waist preserves the existing severity_passthrough rule from lint-check ; adding hint_field , example_field , span_field , related_field , or fix_field MUST\nNOT permit any downstream stage to rewrite severity based on the new fields"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "env",
+      "value": "the Rust , bazel , node , and pnpm versions are pinned solely by {toolchain_pin} so local and CI toolchains resolve identically"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "gov-cli",
+      "value": "each of the three describe subcommands returns one stable structured shape per cli-api-contract R10 describe_invariant"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "gov-compliance",
+      "value": "the {ratchet_invariant} is enforced in a single direction ; certified rules can be added but never removed , moved to pending , or moved to waived"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "gov-constitution",
+      "value": "the `Tiers` keyword MUST remain a soft keyword parsed as IDENT and resolved by string comparison ; no new token types are added to the lexer"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "gov-domain-enforcement",
+      "value": "{governance_binding} is derived from {roots_prefix_match} and Targets path matching at lint time ; it is never declared explicitly on a spec and cannot be overridden by any\nheader field"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "gov-linker-verify",
+      "value": "the {governance_index} lives in the VerifyCtx for the duration of the verify phase and is not persisted to disk or stored in the Corpus"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "grammar-contract",
+      "value": "every production in the {Grammar.EBNF} MUST correspond to lexer output consisting of tokens defined by the token type enum , consistent with {soft_keyword_correspondence}"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "index-discovery",
+      "value": "the returned path slice obeys {alpha_sort} ordering"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "inspector",
+      "value": "a certification commit is never pushed to a fork PR branch"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "inspector-certification",
+      "value": "at most 1 certification commit is created per inspector run"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-ast",
+      "value": "every AST Pos value MUST have Line and Col greater than or equal to 1 whenever the position is known , and both values MUST equal zero when the position is unknown"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-format",
+      "value": "the formatter emits blocks only in the {block_order} sequence; a well-formed AST cannot be emitted in any other order"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-lexer",
+      "value": "every token returned by the lexer MUST carry 1-based Line and Col values"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-march",
+      "value": "the parser-fork decision MUST be driven by file extension via {layer_dispatch_crate} , NOT by a `lang:` header sniff ; the `lang:` header field continues to drive VERSION\ndispatch WITHIN a layer"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-parser",
+      "value": "the parse-file wrapper returns a nil root AST node when and only when the file read itself fails"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-sci",
+      "value": "a pipe-block multi-line value MUST be tokenized as a single PIPE_STRING token with the raw interior body preserved verbatim after the \"| \" framing is stripped from each line ;\nno escape processing applies inside the body per {pipe_block}"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-testutil",
+      "value": "every committed `.mspec` file under {goldens_category} MUST have a companion `.sexp` file under `lang/debug/testdata/goldens/` so the `corpus_goldens` byte-equality test in\n`lang/debug/tests/dump_test.rs` can verify it"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lang-token",
+      "value": "the {line_field} on every emitted Token MUST be greater than or equal to 1"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-check",
+      "value": "the linker receives every spec discovered under root even when the caller supplies a non-nil paths slice"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-kind-dispatch",
+      "value": "the absence of a kind header MUST NOT change the set of validators that ran before this feature was introduced ; {spec_kind_unset} mapped through {effective_method} yields\n{spec_kind_feature} and the feature validator slice starts empty"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-link",
+      "value": "the CLI renders the severity word produced by lint-check unchanged ; the CLI MUST NOT downgrade or upgrade severity based on message content"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-linker-graph",
+      "value": "the length of the order slice returned by {topo_sort_fn} on a non-cyclic graph equals the number of keys in the {dep_graph} edges map ; a shorter slice signals an unreported\ncycle and MUST NOT occur"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-linker-phases",
+      "value": "for every pair of spec IDs a and b where a depends on b or a extends b , b appears before a in spec_graph Order"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-linker-verify",
+      "value": "no downstream consumer rewrites the Severity recorded by a sub-check ; suppression is all-or-nothing and never a severity downgrade"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-load",
+      "value": "within a single {load_entry} invocation , the Result entries attributed to a given SpecId reference the same linked Spec instance that appears in the returned SpecGraph"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-per-file",
+      "value": "a {result_value} produced by this layer never sets the {linker_attribution} field , and the {per_file_attribution} field is populated by the caller , not by the validators\nthemselves"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lint-per-file-extends",
+      "value": "a spec without an Exports block bypasses {exports_check} entirely and no finding is emitted by this layer for the absence"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "lsp-adapter",
+      "value": "the adapter uses {lsp_server_crate} synchronous JSON-RPC ; tokio MUST NOT appear in the adapter's transitive dependency closure ; `async fn` and `spawn_blocking` MUST NOT\nappear in the adapter's source"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "manager-layer",
+      "value": "the persist method on {repository} is pub(crate) ; code outside the manager crate cannot call it , whether directly or via trait method dispatch"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "manager-transact",
+      "value": "because validation and persistence both execute under the same Mutex guard , evolution constraints (rule status ratchet , version monotonicity , status transitions) cannot be\nviolated by interleaving mutations ; the corpus snapshot passed to the {validate_callback} is guaranteed to be current"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "march-typing",
+      "value": "the `: TypeName` suffix on component declarations from lang-march R6 is REMOVED ; the type is now carried by the keyword position ; existing files using the suffix require\nmigration ; NO domain files under `specs/` use the suffix (verified by grep across 16 .march files) ; the test fixture at `lang/testutil/testdata/valid/full.march` uses the\nsuffix and MUST be migrated to the keyword-position syntax as part of this spec's implementation"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "mast-bot-automation",
+      "value": "no PR-opening step in any workflow uses {default_github_token} for the `token:` input"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "mast-config",
+      "value": "the {config_file} is mandatory for every `mast` subcommand that touches specs or the schema ; absence is reported as an error with a message instructing the user to create a\n`mast.toml`"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "mast-loop",
+      "value": "the commit-prefix strings enumerated by {chore_commit_prefixes} (per the legacy L3 skill at the retired legacy L3 skill (commit history references lines 320 to 333)) MUST NOT\nbe renamed ; the bash incumbent at the retired bash incumbent and any future automation parses these prefixes literally"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "next-projection",
+      "value": "the output is an ordered list of {candidate} values , each carrying its {standing} and {ranking_signal} rationale ; mast next MUST NOT emit a single mandated next action ,\nbecause selection is a value judgment per {surface_not_decide}"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "onboarding-testbed",
+      "value": "two runs with the same {scenario_seed} MUST produce byte-identical staged trees and identical probe transcripts up to the absolute temp-root prefix"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "op-core",
+      "value": "once {context} is established by {scope_fn} at the {boundary_layer} no downstream layer modifies it"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "persist-layer",
+      "value": "running {sync_path} twice with an identical corpus produces no new snapshot ; the content-hash diff in corpus_differs compares every aggregate root's ContentHash against the\nstored snapshot_hashes and skips the write when all match"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "presentation-layer",
+      "value": "the mast-schema crate carries no mutation resolvers and no dependency on the manager or lint crates ; mutation resolution happens in the serve crate which depends on manager"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "projection-schema",
+      "value": "every field argument across the schema satisfies {no_pagination_args} ; pagination-shaped arguments (first , last , limit , offset , after , before , page , pageSize , orderBy\n, sortBy) are rejected by {schema_lint_test} ; the carve-outs {filter_inputs_permitted} and {traversal_args} are the ONLY exceptions , and both are bounded closed-set input\ntypes"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "prose-width",
+      "value": "for any AST and any width, `format_with_width(parse(format_with_width(ast, w)), w)` is byte-identical to `format_with_width(ast, w)` ; reflow at a fixed width is a fixed point"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "release-conventions",
+      "value": "every release tag on `main` corresponds to a version recorded in $release_please_manifest"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "serve-daemon",
+      "value": "the daemon binds to 127.0.0.1 by default per {cors_localhost_only} ; binding to a non-loopback address requires an explicit --bind flag and emits a warning to stderr on startup\n; the warning text names {no_authentication_v1} so the operator is aware of the security trade"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "sig",
+      "value": "a file whose basename extension is in {recognized_extensions} MUST be recognized by {is_spec_file} ; a file with any other extension MUST NOT"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "skill-suite",
+      "value": "the migration MUST create the {reference_layer} under `plugins/mast/skill-reference/` , and any doctrine a v2 skill or subagent keeps inline MUST be byte-consistent with its\n`REF-` section there ; an absent reference layer is itself a violation , not an un-runnable check , so the parity oracle always has both diff operands"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "spec-access",
+      "value": "the CLI operations are the stable interface ; the file format and internal pipeline are implementation details that may change"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "subagent-contract",
+      "value": "$plugin_agent_spec_red_team and $plugin_agent_spec_refactor MUST NOT mutate specs ; both produce analysis-only output that the user evaluates and routes to {author_role} or\nrejects"
+    },
+    {
+      "key": "invariant.1",
+      "specId": "web-frontend",
+      "value": "per {viz_state_ownership} the rendering canvas owns the graph state in every view that renders a graph ; xyflow owns it in {feature_card_view} 's SpecHeroGraph ,\n{dependency_trail_view} , and the {feature_card_view} Architecture tab ; the XRaySvgCanvas component owns it in {xray_view} ; React and zustand state hold only selector inputs\nand read selection events from the canvas that owns the current view"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "cites",
+      "value": "the hash prefix `blake3-v1+fmt-v1:` couples the algorithm version and the canonicalization version ; a change to either MUST bump the corresponding segment , and lockfile rows\nunder an older segment surface as {needs_reack_finding} (warning) while rows under an unknown segment surface as {unknown_prefix_finding} (error)"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "core",
+      "value": "the {grammar_budget} is enforced by the grammar/tests/line_cap.rs compile-time test and every new production must earn its place within it"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "corpus-graph-unification",
+      "value": "every Edge in the primary edges Vec has both endpoints in the same {layer} ; cross-layer references are NOT stored as Edge entries , they live in {cross_layer_links} ; this\ndissolves the cross-layer-direction-filter problem in the {walk_engine}"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "data-plane",
+      "value": "every {facet_method} that returns a slice returns a freshly allocated copy so that callers cannot mutate the internal index state of the {corpus}"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "lang-march",
+      "value": "every Edge in the corpus MUST be intra-layer per corpus-graph-unification invariant.intra_layer_edges_only ; cross-layer references resolved from {uses_statement} entries are\nemitted as CrossLayerLink entries in the corpus , NOT as primary edges"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "mast-loop",
+      "value": "at most one `mast loop run` process writes to {events_jsonl} for a given {loop_state_dir} at any moment ; this is enforced by the advisory exclusive lock at {loop_lock_file} ;\nconcurrent attempts fail fast with the user-error exit code per cli-api-contract R7"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "projection-schema",
+      "value": "every `pub struct` in mast-store::catalog and mast-inspect::catalog appears in the `register_catalog_entries!` invocation at the mast-schema crate root ; enforced by an\ninternal/archtest test that walks the two module paths via the project's existing dep-graph scanner and the registry's generated `__CATALOG_ENTRIES` const slice and fails the\nbuild if any item is missing from the registry list ; rationale -- invariant.parity_compile_enforced catches the wrong-DIRECTION omission (a registry entry without a catalog\nimpl) at compile time , and this archtest catches the OTHER direction (a catalog impl without a registry entry) at build-time test execution ; together the two cover both\ndirections of the parity bijection"
+    },
+    {
+      "key": "invariant.10",
+      "specId": "web-frontend",
+      "value": "any widget in {spec_detail_dashboard} (or in any other surface this spec defines) whose underlying data field is not yet present in the projection-schema today MUST carry a\nvisible \"mock\" label AND a distinguishing visual treatment (a dashed amber border) so a reader can tell at a glance which signals are real and which are provisional pending\ncorpus grammar amendments ; removing the badge requires the underlying field to actually exist on the GraphQL Spec type with a non-mock resolver ; the invariant exists so that\nthe dashboard can ship structural-layout work ahead of the data fields it would otherwise block on"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "cites",
+      "value": "the linker MUST NOT emit any cite verify finding attributed to a citing rule whose chip status is `retired` ; archival fidelity of retired rules takes precedence over citation\nhygiene"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "core",
+      "value": "every grammar production has a corresponding lint rule; a production without validation is out of budget"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "corpus-graph-unification",
+      "value": "per {edge_kind_payload_bijection} , the variant sets of {edge_kind} and {edge_payload} declared in this spec are in one-to-one correspondence , the bijection MUST be preserved\nacross downstream additive variant pairs , and pattern-matching on a payload variant always yields a non-empty data struct"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "data-plane",
+      "value": "every {entity} kind has at least one {browse_method} that lists all records of that kind and at least one method that filters records by owning spec ID ; no entity kind is\nbuilt at load time without a corresponding query surface"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "mast-loop",
+      "value": "`mast loop run` operates on non-git working trees and on git working trees prior to the initial commit ; failure of `git rev-parse HEAD` is treated as progress-made for\n{stuck_streak} purposes and never as an internal error"
+    },
+    {
+      "key": "invariant.11",
+      "specId": "web-frontend",
+      "value": "per {xray_edges_resolver} the X-Ray client consumes exactly one GraphQL edge field , `Query.xrayEdges` ; the v2 per-kind walk (Spec.deps + Spec.extends + Spec.citedBy +\nSpec.outboundConnections + Spec.inboundConnections stitched client-side) is NOT used in {xray_view} ; the unified projection is the only mechanism by which the X-Ray learns\nwhich edges exist"
+    },
+    {
+      "key": "invariant.12",
+      "specId": "core",
+      "value": "header metadata is expressed as unified colon-delimited {header_field} lines (key: value) per custom-headers; the grammar MUST NOT reintroduce per-field header productions\n(lang_line, spec_line, status_line, version_line, extends_line) that the unified production replaced"
+    },
+    {
+      "key": "invariant.12",
+      "specId": "corpus-graph-unification",
+      "value": "per {node_kind_payload_bijection} , the variant sets of {node_kind} and {node_payload} declared in this spec are in one-to-one correspondence , the bijection MUST be preserved\nacross downstream additive variant pairs , and pattern-matching on a payload variant always yields a non-empty data struct"
+    },
+    {
+      "key": "invariant.12",
+      "specId": "data-plane",
+      "value": "every {facet_method} that accepts a spec ID returns an empty non-nil slice or a zero-value result when the spec ID is not present in the {corpus} ; no method panics or returns\nan error on an unknown spec ID"
+    },
+    {
+      "key": "invariant.12",
+      "specId": "mast-loop",
+      "value": "per {session_id_canonical} the `session_id` field is the primary key for loop sessions across {dashboard_snapshot} , {event_stream} , and the on-disk `sessions/<sid>.json`\nlayout ; `--spec` is a filter that resolves to a single `session_id`"
+    },
+    {
+      "key": "invariant.12",
+      "specId": "web-frontend",
+      "value": "per {xray_domain_anchors} every L7 spec node and every L6 component node on the X-Ray canvas has a resolved dominantDomain and is bound to that domain's L0 anchor via the\ncluster forces ; an unanchored node (no dominantDomain) is a layout bug and fails the X-Ray smoke test"
+    },
+    {
+      "key": "invariant.13",
+      "specId": "core",
+      "value": "weasel words in spec text are errors, not warnings"
+    },
+    {
+      "key": "invariant.13",
+      "specId": "data-plane",
+      "value": "the {catalog_entry} surface covers reads over the indexed {corpus} only ; writes (mast spec write / patch / create / delete , mast lint fmt --write , mast context import /\nonboard) , the mast loop event stream (events.jsonl) , and mast lint check findings (which are computed analyses , not corpus reads) are explicitly NOT {catalog_entry}\nimplementations ; each of those concerns is a separate plane with its own contract ; a new read-side facet lands as a {catalog_entry} impl and a new write-side or analysis-side\ncapability does NOT"
+    },
+    {
+      "key": "invariant.13",
+      "specId": "mast-loop",
+      "value": "each build-mode iteration of `mast loop run` produces exactly one git commit between its `IterStart` and `IterEnd` events ; multi-commit iterations are a discipline violation\nsurfaced in inspect-mode audits ; the {singular_skill} mode playbooks lifted from the retired legacy L3 skill preserve this invariant verbatim"
+    },
+    {
+      "key": "invariant.14",
+      "specId": "core",
+      "value": "no downstream layer rewrites the severity assigned by the emitting validator"
+    },
+    {
+      "key": "invariant.14",
+      "specId": "data-plane",
+      "value": "every {catalog_entry} implementation's `read` body delegates to one or more named {facet_method} calls on the `&Corpus` argument ; touching the underlying adjacency tables ,\nprebuilt indexes (see {file_index} , {symbol_index} , {lifecycle_index} , {extends_index} , {dependent_index} , {citation_index} , {target_file_index}) , or any raw collection\ninside `Corpus` directly from a `CatalogEntry::read` body is FORBIDDEN ; the facet layer stays the named API of the corpus and the catalog layer is its typed projection ;\nrationale -- preserves the invariant.typed_facet_only contract at the catalog boundary so introducing a typed read surface does not erode the named-method API"
+    },
+    {
+      "key": "invariant.15",
+      "specId": "core",
+      "value": "all cross-spec analytics, projections, and aggregate queries read from the {data_plane} via its facet methods and never traverse AST nodes, SpecGraph, or lint results directly;\nthe {data_plane} is the sole query surface for consumers above the lint layer"
+    },
+    {
+      "key": "invariant.15",
+      "specId": "data-plane",
+      "value": "every `pub struct` declared in mast-store::catalog and mast-inspect::catalog implements {catalog_entry} ; declaring a `pub struct` in either module without a matching `impl\nCatalogEntry for X` is FORBIDDEN ; the {catalog_module} discipline is enforced by the registry-totality archtest in projection-schema v4 -- the test enumerates `pub struct`\ndeclarations under both module paths and fails the build if any item lacks a `CatalogEntry` impl or fails to appear in the `register_catalog_entries!` invocation at the\nmast-schema crate root"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "agents-import",
+      "value": "every duplication-prone surface used by this operation -- file discovery via $discover_with_filter , drift detection via $compare_and_maybe_write , atomic write and spec-body\ncomposition via $from_ast , and the normative-prefix vocabulary via $normative_prefixes -- is consumed from a single owning crate ; the import operation MUST NOT add a fourth\ndrift-detection loop, a parallel walker, a hand-rolled spec-body emitter, or a local copy of the normative-prefix list"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "blueprint-patterns",
+      "value": "the fifth blueprint view is gated behind a v3 amendment to web-frontend invariant.four_views_v2 per {sequenced_rollout} ; v2.x ships only as chips on existing views and\nsurfaces no new top-level route"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "build-topology",
+      "value": "mast-internal-graph-core is imported only by crates listed in {allowed_graph_core_importers} ; mast-store reaches the ast Pos type through {pos_reexport_carveout} on\nmast-internal-graph-core , and reaches the ingestion-time AST types and identity newtypes through its own narrow direct edge admitted by {store_lang_ast_ingestion_edge}"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "ci-gates",
+      "value": "$test_step builds the workspace and runs every test through one `bazel test //...` invocation under {ci_config} so fmt , clippy , and tests share one action-cache fan-out"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "cites",
+      "value": "the parser MUST accept a {cite_clause} on every rule chip status , including `pending` , `active` , `amended` , and `retired` ; chip status MUST NOT gate the parse"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "claude-code",
+      "value": "Claude Code configuration evolves based on periodic review of usage insights , with proposed improvements entering this spec as new rules before implementation"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "claude-plugin",
+      "value": "the `version` field in $plugin_manifest equals the workspace.package.version key in $cargo_toml at every commit pushed to main"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "cli-api-contract",
+      "value": "every {list_shaped_subcommand} accepts --count"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "cli-ci",
+      "value": "{context_phase} is the single source of truth for AGENTS.md drift detection across the GitHub Actions workflow , lefthook pre-push , and direct local `mast lint ci` invocations\n; redundant top-level workflow steps that ran $run_context_onboard or $run_context_render outside this phase are removed when this rule lands so the gate definition stays\nunified"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "cli-debug",
+      "value": "$run_internal_debug honors {thin_forward} so the debug subcommand has a single implementation site reused via {subcommand}"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "cli-schema-client",
+      "value": "per {serde_at_boundary_only} the JSON-typed types `serde_json::Value` , `serde_json::Map` , and the `serde::Deserialize` derive are used in cli/src/ ONLY within the\nschema_bridge_module ; existing `serde_json::json!` macro use in CLI dispatch paths for constructing API request bodies (not parsing responses) is permitted because no `Value`\nis round-tripped back to the caller"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "context-onboard",
+      "value": "for every {input_file} the operation mutates , every byte of the pre-existing file content appears in the output at the same byte offset , unchanged ; only the appended region\n(everything at and after the original end-of-file) is new ; the operation MUST NOT modify , reorder , or insert into any pre-existing byte range"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "context-render",
+      "value": "re-running $context_render over a {generated_zone} whose existing content equals the bytes the current run would produce leaves the file byte-identical and is reported as\n`unchanged`"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "context-render-layout",
+      "value": "$title_max_len equals exactly 72 , $row_limit_per_group equals exactly 25 , $sparse_threshold equals exactly 4 , and $status_group_order equals exactly the six-element sequence\n`active`, `amended`, `new`, `queued`, `draft`, `retired` ; changing any of these values is a spec amendment"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "core",
+      "value": "inspect imports only store, the lang crates, the lint export surface, the internal infrastructure crates, and Rust std, and never cli or cmd; mast-lint proper appears only as a\ndev-dependency for tests"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "corpus-encoding",
+      "value": "`AsciiBuffer::parse` is the single construction path for `AsciiBuffer` values ; the type MUST NOT expose `pub fn new(s: String) -> Self` , `From<String>` , `From<&str>` , or\nany other infallible conversion ; an infallible path defeats the purpose of the refinement"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "corpus-graph-unification",
+      "value": "every public named method on Corpus listed under the existing data-plane spec and visible in store/src/lib.rs continues to exist with the same name and the same typed return\nshape after this refactor ; consumers of mast-store in cli/ , inspect/ , and tests compile and link without source-level changes"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "custom-headers",
+      "value": "the parser MUST NOT validate {header_field} values semantically ; type checking and constraint validation are deferred to the linter per $lint_agents"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "data-plane",
+      "value": "the store/ package and every file within it imports only Go standard library packages and other packages within the github.com/MastSystems/mast-skills module , with the sole\nexception described in {serialization_carveout} for ports that derive Serialize and Deserialize on record types ; go.mod gains no new direct or transitive third-party\ndependency from this spec beyond that carve-out ; the binary size increase attributable to store/ is bounded by the compiled size of the store/ package itself plus the small\nfixed cost of the permitted derive macro crates when the carve-out is exercised"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "design-lifecycle",
+      "value": "an AnchorKind::Design or AnchorKind::Plan target must resolve to an existing -design.md or -plan.md file regardless of spec status"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "diagnostic-surface",
+      "value": "fix_field is Option-typed ; every existing emit site is permitted to set fix_field to absent during the migration ; the absence of a fix MUST NOT be treated as a finding shape\nerror by any diagnostic_client"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "env",
+      "value": "every shared crate in the `[workspace.dependencies]` table of $cargo_toml is the single source of truth for that crate's version across all members"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "gov-compliance",
+      "value": "in mast/3 compliance entries are NOT top-level header fields ; the indented `Compliance <constitution>` block is parsed by a dedicated `compliance_block` production in\n`grammar/spec-v3.ebnf` carrying a small bounded grammar cost , rather than reusing the `header_field` production for `certify-<C>:` , `pending-<C>:` , `waive-<C>:` fields at\nzero grammar cost as mast/2 did"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "gov-constitution",
+      "value": "the parser validates {tier_value} syntax (three-form grammar) and produces a structured TierValue enum ; semantic validation including tier reference resolution , `R*`\nplacement , and monotonicity are deferred to the linter"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "gov-domain-enforcement",
+      "value": "the `attached_to:` header field on `.mspec` files has no governance effect ; it remains purely descriptive for `mast describe attached` and X-Ray graph edges ; adding an\nattachment MUST NOT subject a spec to a domain's constitution"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "gov-linker-verify",
+      "value": "governance stays as one LinkVerifier entry ({verify_governance}) that dispatches internally to sub-checks ; it is not split into multiple top-level verifiers"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "grammar-contract",
+      "value": "the {Grammar.EBNF} MUST use {header_field_production} exclusively for header metadata ; the removed per-field productions (lang_line , lang_token , spec_line , status_line ,\nstatus_value , version_line , extends_line) MUST NOT be reintroduced"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "inspector",
+      "value": "at most 1 certification commit is created per inspector run"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-ast",
+      "value": "a {spec_file_node} with no Exports block MUST have an empty Exports slice and an {exports_set_flag} equal to false"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-format",
+      "value": "an AST with a nil or empty slice for a given block produces no header line for that block"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-march",
+      "value": "the lexer constructor signature MUST be unchanged from lang-lexer ; the {file_kind} concern lives in {layer_dispatch_crate} above the lexer and is passed to\n{unified_parser_entry} as a function argument , NOT baked into either the lexer or its constructor"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-parser",
+      "value": "every error recorded by the parser carries the current token's line and column from the lexer"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-testutil",
+      "value": "every filename in the {invalid_category} MUST end with the .mspec extension and MUST match its {failure_mode_name} convention"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lang-token",
+      "value": "the {col_field} on every emitted Token MUST be greater than or equal to 1"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-check",
+      "value": "for every Result returned by Check at most one of Result.File or Result.SpecID is non-empty ; per-file findings set File and linker findings set SpecID"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-kind-dispatch",
+      "value": "files with lang march/1 or march-types/1 never enter {kind_dispatch_fn} because they are parsed into different AST types by the layer dispatch and do not carry the kind header\nfield"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-link",
+      "value": "when no error-severity finding is present the CLI emits any warning rows and exits 0 on the non-strict path with no \"clean\" banner or summary line ; the absence of error rows\nis the success signal"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-linker-graph",
+      "value": "{topo_sort_fn} applies {tie_break_order} so the Order slice for a given input is byte-stable across invocations ; the platform map iteration order MUST NOT leak into the result"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-linker-phases",
+      "value": "for every spec in spec_graph Specs the Resolved map either contains every placeholder collected from rules and invariants or the missing placeholders appear in Errors as\nunresolved references"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-linker-verify",
+      "value": "every link_error returned by a verify sub-check carries a non-empty SpecID naming a spec present in the graph"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lint-per-file",
+      "value": "the Lint function never reads the filesystem and never parses additional spec files"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "lsp-adapter",
+      "value": "the {lsp_adapter_crate} respects diagnostic-surface R4 size_budget (target 300 lines , hard cap 500 lines excluding tests) ; growth beyond the cap is a signal that logic\nbelonging in `lint` or `lang` has migrated upward and MUST be moved back"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "manager-layer",
+      "value": "there is no conversion from Repository of {read_only} to Repository of {read_write} ; the only direction is downgrade via {downgrade_method}"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "manager-transact",
+      "value": "if the post-write rebuild via {rebuild_callback} produces any error-severity finding , {transact_method} restores the prior file content (or removes the file for creates) and\nreturns Rejected without updating the projection or the database"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "march-typing",
+      "value": "the {component_types_vocabulary} is grammar-open and lint-validated ; {lang.Parser} accepts any identifier as a component-kind keyword and {lint.Linker} checks it against the\n.mtypes vocabulary ; `component` is always valid without declaration"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "mast-bot-automation",
+      "value": "a branch matching {bot_branch_pattern} never equals `main`"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "mast-config",
+      "value": "{config_package} MUST NOT import `lint/` , `lang/` , `store/` , or `index/` ; it is a leaf crate so any other crate may depend on it without creating an import cycle"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "mast-loop",
+      "value": "the {complete_sentinel} regex matches the literal string `<promise>COMPLETE</promise>` line-isolated per the per-line evaluation rule ; no alternate sentinel form is accepted"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "next-projection",
+      "value": "{standing} reuses the inspect scope , pending , status , and graduate projections rather than recomputing readiness or blocked-by ; mast next is the one home for the\n{ranking_signal} composition , so consumers call it rather than re-deriving the corpus standing"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "onboarding-testbed",
+      "value": "the {expectation_matrix} MUST define an {expectation_cell} for every (phase, probe) pair -- there is no implicit don't-care cell"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "op-core",
+      "value": "each transport stack has exactly one {boundary_layer} that calls {scope_fn} ; the {channel_dispatcher} consumer re-scopes captured context as a mechanical consequence of\nchannel crossing , not as a new identity-resolution point"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "persist-layer",
+      "value": "the store crate (mast-store) has zero third-party dependencies per data-plane ; persist depends on store , never the reverse ; this spec does not widen store's dependency surface"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "presentation-layer",
+      "value": "neither cli nor serve calls lint or parse directly for write operations ; all write validation is composed inside the manager crate and reaches the transaction via callbacks\nper manager-transact"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "projection-schema",
+      "value": "every field declared in the schema is populated by a non-trivial resolver per {resolver_completeness} ; returning empty defaults (the empty string , None , Vec::new() ,\nDefault::default()) for a populated-looking field is forbidden ; genuinely optional fields are declared Option<T> in code and T (without !) in SDL with documentation explaining\nwhen the absence is meaningful ; enforced by the test at schema/tests/it/r_resolver_completeness.rs which fails the CI if any field on any object type returns an empty default\nunder the corpus fixture ; at v4 the test targets the `read` body of the underlying {data-plane.catalog_entry} impl , not a hand-written wrapper"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "release-conventions",
+      "value": "no release PR is opened by $release_please_gate when the commits since the last tag contain no {release_cutting_type}"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "serve-daemon",
+      "value": "retired at v4 by ADR-009-A1 ; the single-binary dispatch model is superseded -- the daemon no longer ships from the mast binary but from a dedicated cmd/mast-server release\nartifact , so the prior no-new-release-artifact commitment no longer holds"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "sig",
+      "value": "{is_spec_file} lives in the index package so that both the lint and cli packages can reach it indirectly through index.Discover without introducing a circular import edge"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "skill-suite",
+      "value": "a {reference_layer} section holds only content that is a subset present in every one of its citers ; any clause specific to one skill or agent stays in that citer's body rather\nthan being merged into the shared section"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "spec-access",
+      "value": "{spec_create} , {spec_write} , and {spec_delete} never touch paths outside `specs/` under the configured root ; the {spec_id_format} constraint rejects inputs that would escape\nthe directory via path separators or parent-directory references"
+    },
+    {
+      "key": "invariant.2",
+      "specId": "web-frontend",
+      "value": "the frontend renders both layers per {l7_plus_l6_from_day_one} ; an L7-only build is NOT a supported configuration"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "agents-import",
+      "value": "the import operation MUST NOT open any source AGENTS.md for writing ; the AGENTS.md file system stays exactly as the user left it , including any anchor / sentinel markers\nplaced by context-onboard"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "blueprint-patterns",
+      "value": "patterns are detected from the live corpus not authored by a human editor per {detection_in_inspect} ; the corpus is the single source of truth and detected patterns cannot\ndrift from it the way authored C4 or Structurizr diagrams can"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "build-topology",
+      "value": "mast-lang-layer-dispatch is imported only by crates listed in {allowed_layer_dispatch_importers}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "cites",
+      "value": "the {cite_lockfile} array-of-tables rows MUST be sorted by the pair `(from, to)` lexicographically ; writers emit rows in this order and readers MUST tolerate any order on input"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "claude-plugin",
+      "value": "the canonical copy of every {packaged_skills} entry lives only at the $plugin_skill_* paths ; the checked-in `.claude/skills/<name>` entries are symlinks that resolve into\n`plugins/mast/skills/` , never a second copy , so a contributor and an external user see identical bytes"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "cli-ci",
+      "value": "the {gates} set declared by $gates_slice is the single source of truth for what counts as \"ci passing\" across GitHub Actions , lefthook pre-push , and local dev ; no call site\nre-enumerates the gate list independently"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "cli-schema-client",
+      "value": "per {catalog_neutrality} every catalog Args struct in mast-store::catalog and mast-inspect::catalog has a corresponding GraphQL InputObject in mast-schema with field-by-field\nparity (modulo case style and the schema-side OutputType wrappers) ; an Args field that is NOT exposed as a GraphQL argument MUST be either added to the schema OR removed from\nthe Args struct ; the parity is verified by reading the mast-schema crate's `register_catalog_entries!` invocations and the hand-written FacetFilter and is enforced by the\nexisting projection-schema invariant.parity_compile_enforced chain at compile time"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "context-onboard",
+      "value": "this spec is the explicit narrow exception to agents-import invariant.agents_md_read_only ; onboard is the one operation in the `mast context` family that opens an\n{agents_md_file} (or {named_file_arg}) for writing , and its writes are confined to appending {initial_zone_body} to a file in {unonboarded_state}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "context-render",
+      "value": "an {mast_managed_zone} in {placeholder_zone} is treated as equivalent to empty for the first-populate decision per context-onboard invariant.placeholder_structural ; render\nreplaces the placeholder content with the generated content and reports the outcome as `wrote`"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "context-render-layout",
+      "value": "{per_domain_layout} emits at most one body section -- {target_section} -- before {footer_template} ; no cite tables , no inbound ref tables , no spec roster , and no other\nauto-generated body sub-block is rendered ; the ablation is intentional , trading pre-cached data dumps for one-line CLI discovery pointers in the footer"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "core",
+      "value": "the lexer emits all words as IDENT tokens and no keyword-specific token types exist, preserving the {soft_keyword} strategy"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "corpus-encoding",
+      "value": "`AsciiBuffer::parse` returns either a fully-verified buffer or the {non_ascii_byte_error} ; partial buffers (e.g. truncate-on-first-bad-byte) MUST NOT be constructible because\ndownstream consumers assume every byte is in {ascii_byte_set}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "corpus-graph-unification",
+      "value": "every typed wrapper that returns more than one record returns records in the same deterministic order as before this refactor , defined by the existing natural-key sort\ndiscipline at load time ; the new {by_kind_index} slices are sorted at construction time by the same keys per {deterministic_iteration}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "custom-headers",
+      "value": "the {core_schema} is immutable and built into the linter ; it cannot be overridden , extended , or shadowed by the {extension_schema}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "data-plane",
+      "value": "the v1 {corpus} exposes no mutation API ; no {facet_method} writes , updates , or deletes a record , and graduation , rename , and spec authoring continue to flow through the\nexisting AST round-trip path"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "design-lifecycle",
+      "value": "a rule with active status must not carry a graduation-blocking anchor; AnchorKind::Design or AnchorKind::Plan on an active rule is an error caught by the linter;\nAnchorKind::Code , Context , Skill , and Doc are all permitted on active rules"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "diagnostic-surface",
+      "value": "this spec ratifies no_mutation_root_invariant ; the diagnostic surface is the scalable interface ; the GraphQL schema MUST NOT grow a Mutation root as a substitute for granular\nCLI writes"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "gov-compliance",
+      "value": "the complete severity mapping is certified plus violation equals error (regardless of constitution status or rule chip) , pending plus violation equals warning , waived equals\ninfo , constitution status draft caps non-certified at info , rule new chip caps non-certified at warning"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "gov-constitution",
+      "value": "the {tiers_block} partitions rules only ; a constitution's Invariants block applies to every enforcing domain regardless of tier"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "gov-domain-enforcement",
+      "value": "`roots:` and `enforces:` are parsed by the existing `header_field` production in the grammar ; no new grammar lines are consumed"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "gov-linker-verify",
+      "value": "{verify_governance} iterates over enforcement relationships (domain-constitution-tier triples) rather than iterating individual specs"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lang-ast",
+      "value": "the {parse_order} slice MUST contain every {block_kind} variant in exactly the order References , Targets , Depends on , Exports , Define , Boundary , Invariants ; no consumer\nmay reorder this slice"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lang-march",
+      "value": "there MUST be exactly ONE lexer , ONE parser entry point , ONE unified grammar file , and ONE layer-dispatch shim ; the previous draft's sibling-crate architecture\n(lang-march-parser , lang-march-types-parser , lang-march-lexer , lang-march-ast) is forbidden"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lint-check",
+      "value": "Check copies the Severity produced by Lint and by the linker into the returned Result unchanged and does not inspect the Message to downgrade or upgrade severity"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lint-linker-phases",
+      "value": "no verify sub-check runs when the resolve phase aborts due to a cycle"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lint-linker-verify",
+      "value": "dependency_aware_suppression inspects only direct Depends on edges and never transitively walks the dependency graph"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lint-per-file",
+      "value": "a Define Value begins with the {at_file_prefix} only when the author has written an at-sign-file-equals literal ; no other value shape triggers the {define_file_ref_finding}"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "lsp-adapter",
+      "value": "a `textDocument/didChange` notification MUST NOT cause the adapter to write any file ; the document state lives only in {open_documents} until the editor saves and the explicit\nfix subcommand (diagnostic-surface R8) is invoked"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "manager-layer",
+      "value": "{apply_fn} is a free function , not a trait method ; there is no vtable through which a consumer can substitute a different validation pipeline"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "manager-transact",
+      "value": "the in-memory projection is updated only on full success ; on any failure path (validation , IO , linker , DB) the projection remains at version N and subsequent reads see the\npre-mutation state"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "march-typing",
+      "value": "the {composes_attribute} uses foreign-key semantics ; the same component MAY appear in multiple parents' composes lists ; {lint.Linker} resolves each name against the local\ndomain's components or the {uses_name_table} for cross-domain references per lang-march R11"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "mast-config",
+      "value": "all paths declared in the {config_file} are relative to the {config_file} location ; {config_package} resolves them to absolute paths before returning the `Config` struct"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "mast-loop",
+      "value": "the {cache_prefix_order} of prompt then RALPH_LOOP.md then {xml_context_block} is fixed ; reordering invalidates the prompt cache and is rejected at code review"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "next-projection",
+      "value": "the guide skill consuming mast next is subagent-driven on every invocation -- it dispatches a sub-agent to call mast next and assemble the ranked {standing} , returning a terse\ndigest to the main thread , so corpus dumps never accumulate in the main context ; this follows the mine and dag-plan orchestration pattern governed by subagent-contract"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "op-core",
+      "value": "{context} is the only type propagated via task-local storage in the mast workspace ; no other cross-cutting concern uses this pattern ; additional ambient state requires an\nexplicit amendment"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "persist-layer",
+      "value": "every write_snapshot call executes within a single redb write transaction ; partial failures roll back the entire transaction so the database never contains a half-written\nsnapshot"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "presentation-layer",
+      "value": "retired at v3 by ADR-009-A1 ; the daemon-parity obligation is moot because the mast client no longer has a daemon-dispatch read path -- every read executes in-process , so\nthere is no second transport to keep byte-identical"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "projection-schema",
+      "value": "every constructed Schema configures concrete max_depth and max_complexity defaults per {cost_and_depth_limits} ; the limits apply to the HTTP-served execution path per\nserve-daemon ; verified by the test at schema/tests/it/r_cost_and_depth_limits.rs"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "serve-daemon",
+      "value": "the daemon exposes no diagnostic , health , metrics , or debug endpoints ; the GraphQL endpoint at /graphql and the embedded SPA assets served via {embedded_assets} are the\nonly public surfaces ; internal Corpus state , adjacency tables , and walk-engine queues are NOT exposed"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "spec-access",
+      "value": "every spec-mutating operation under {spec_crud} flows through the same parse, per-file lint, canonical format, and atomic rename pipeline ; no operation persists on-disk\ncontent by any other path"
+    },
+    {
+      "key": "invariant.3",
+      "specId": "web-frontend",
+      "value": "the frontend ships exactly the four views named in {xray_view} , {feature_card_view} , {dependency_trail_view} , and {status_board_view} ; a fifth view is a v4 amendment ;\ncutting a view below four is a v4 amendment ; this invariant pins the catalog as a deliverable contract"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "agents-import",
+      "value": "$context_render produces a $spec_file_ast value ; it MUST NOT call $format_fn , $atomic_write , parse , lint , or any other pipeline stage directly ; the pipeline boundary is\n$from_ast , which owns lint -> format -> write atomically ; this makes R4 (AST construction) and R5 (pipeline routing) non-overlapping rather than redundantly mandating the\nformat step"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "build-topology",
+      "value": "mast-lint-export is imported only by crates listed in {allowed_lint_types_importers} ; mast-store MUST NOT depend on mast-lint"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "cites",
+      "value": "the {cite_hash} algorithm-and-canonicalization prefix is `blake3-v1+fmt-v1:` ; the digest is the BLAKE3-256 of the UTF-8 bytes of the {canonical_body} rendered as 64 lowercase\nhex characters"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "claude-plugin",
+      "value": "$plugin_hooks SessionStart entry never exits 2 ; the PreToolUse plugin hooks never exit 2 when the `mast` binary is absent or unreachable ; absence surfaces as a stderr hint ,\nnever as a blocked tool call"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "cli-ci",
+      "value": "exactly one gate (`specs`) is dispatched via {in_process_dispatch} ; all other gates are dispatched via {subprocess_dispatch}"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "cli-schema-client",
+      "value": "per {one_schema_per_process} the CLI dispatcher constructs the schema at most once per process and threads it through subcommand bodies ; an archtest counts `build_schema` call\nsites under cli/src/ and asserts that exactly one is reachable from cli/src/lib.rs::dispatch (the one inside the schema_bridge_module's constructor)"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "context-onboard",
+      "value": "$context_onboard MUST re-stat the target before rename and compare the captured (inode , size , mtime) triple ; on any mismatch the per-file write is aborted with the finding\nexit code and the file is reported as `raced` with the source path named in the diagnostic ; this is a best-effort metadata-based check and not a content hash -- concurrent\nedits that preserve inode, size, and mtime (an attacker rewriting the file with identical-length bytes inside the timestamp granularity window, or a filesystem with\nsecond-resolution mtimes seeing two writes inside the same second) are NOT guaranteed to be detected ; the guarantee is that ordinary editor saves and most filesystem mutations\nare caught"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "context-render",
+      "value": "an {mast_managed_zone} in {foreign_zone} is NEVER overwritten ; render refuses to mutate the file , exits with the user-error code from cli-api-contract R7 user_error_path ,\nand the diagnostic instructs the operator to inspect the zone and either delete its content manually or replace the foreign content with $placeholder_marker before re-running"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "core",
+      "value": "the parser always returns a non-nil AST, even on invalid input, enabling {validation_deferral}"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "corpus-graph-unification",
+      "value": "every typed wrapper that returns a Vec returns a freshly allocated Vec per data-plane invariant.fresh_slices and the data-plane fresh_slice MUST clause ; callers cannot mutate\ninternal graph state through any returned slice"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "custom-headers",
+      "value": "the {extension_schema} is optional ; when absent the linter accepts any {extension_field} without type validation and emits a single informational warning"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "data-plane",
+      "value": "each .mspec file under the root passed to {load} is parsed exactly once per invocation across the full load stack ; the parse occurs inside lint.Load and {load} performs no\nadditional parse , walk , or discovery"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "design-lifecycle",
+      "value": "every @file= path is classified into exactly one of the six AnchorKind variants by a total parse-time function; no .md or .txt path is a parse error and there is no\nunclassified category"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "diagnostic-surface",
+      "value": "patch_surface_frozen_set has exactly two members , rule and boundary ; growing the set requires both an amendment to this spec satisfying quality_gate and an amendment to\nspec-access R10 ; no march or mtypes patch kind is permitted in v1"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "gov-linker-verify",
+      "value": "the severity assigned by {compliance_severity_fn} is final ; no downstream consumer rewrites it per lint-linker-verify invariant.severity_preservation"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "lang-march",
+      "value": "the closed top-level CLI verb set declared by cli-api-contract R1 MUST NOT grow ; every L6 CLI surface lands as a subcommand under an existing verb per {cli_additions}"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "lint-check",
+      "value": "each spec file under root is parsed exactly once per Check invocation and the resulting AST is shared between per-file Lint and the linker collect phase"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "lint-linker-phases",
+      "value": "when collect produces any error the linker returns immediately without running resolve or verify"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "lint-linker-verify",
+      "value": "the per-outcome severities of file_ref_path_check are missing path is error , unreadable file is error , and Method symbol absent from file bytes is warning"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "lsp-adapter",
+      "value": "the adapter's {server_capabilities} value MUST NOT advertise any capability that would let the editor mutate the workspace without an explicit user action ; specifically\n`executeCommandProvider` for a non-fix command and `willSaveWaitUntil` are excluded from v1"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "manager-layer",
+      "value": "org policies are hardcoded in the {apply_fn} body outside any trait method ; a concrete Manager cannot suppress or skip them"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "manager-transact",
+      "value": "the persistence crate has no dependency edge to the lint crate ; validation and rebuild logic reaches the transaction only through the {validate_callback} and\n{rebuild_callback} closures provided by the manager ; this is enforced by build-topology and internal archtest"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "march-typing",
+      "value": "{store.Corpus} MUST remain zero-third-party-dependency per data-plane ; the {component_type_data} struct lives in {internal.GraphCore} and is consumed by {store.Corpus} via the\nexisting re-export pattern per lang-march R13"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "mast-config",
+      "value": "the `Config` struct returned by `load` exposes the absolute path to the config file itself so callers can derive additional relative paths if needed"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "mast-loop",
+      "value": "the {reopen_cap} value is 2 ; raising or lowering this value requires amending this spec"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "op-core",
+      "value": "{op_finding} carries diagnostic information as strings and a severity enum , not as re-exported lint Finding or ManagerError types ; the translation happens at the manager\nboundary"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "persist-layer",
+      "value": "the serve daemon is the sole owner of the redb store and its only writer ; it writes redb in exactly two cases -- (a) a mutation applied through manager apply , which writes\nthe .mspec files and the snapshot under the transact lock , and (b) a cache-refresh re-derive that reconciles the snapshot from the on-disk .mspec files on POST /invalidate or\npoll-detected drift ; the CLI never opens redb -- it writes only .mspec files ; both daemon write paths go through the same transact lock so no two-writer race occurs inside\nthe daemon"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "presentation-layer",
+      "value": "the on-disk .mspec , .march , and .mtypes text is the canonical source of truth and the SpecFile AST is its only round-trippable representation per {canonical_round_trip} ;\nevery spec-mutating operation , whether it originates from a CLI subcommand or a GraphQL mutation , persists ONLY by producing a SpecFile AST through one of the three\n{entry_adapter} shapes and running the {write_pipeline_tail} ; a surface MAY preview a mutation by editing the AST in place and running the full pipeline with the manager\nDryRun seam (manager-layer R26) to accept or reject before any bytes land ; no surface persists by mutating the Corpus or the persist snapshot and no surface emits canonical\nbytes by serializing the cross-spec projection ; derived projections are rebuilt from the canonical text after the write per data-plane invariant.no_writeback and\ninvariant.one_pipeline"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "projection-schema",
+      "value": "per {cross_layer_fields} the Spec type exposes attachedComponents and the Component type exposes attachedFromSpecs as first-class fields ; the relationship is queryable from\nboth directions without requiring a separate query"
+    },
+    {
+      "key": "invariant.4",
+      "specId": "web-frontend",
+      "value": "the frontend uses TypedDocumentNode-style typed queries per {typescript_codegen} ; runtime schema drift between the SDL dump and the embedded queries is caught at build time by\ngraphql-codegen and fails the production build"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "build-topology",
+      "value": "the mast-catalog-core crate declares no third-party dependencies in its Cargo.toml ; the {allowed_catalog_core_imports} set is exactly {stdlib} and no intra-workspace crate ;\nthis mirrors data-plane invariant.zero_deps for mast-store and is verified by internal/archtest/tests/dep_graph.rs at the catalog_core_imports_required_edges test"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "cites",
+      "value": "the verify-phase sub-check ordering places the cite sub-checks immediately after `file_ref_path_check` , in the order {unknown_target_finding} , {missing_lock_finding} ,\n{unknown_prefix_finding} , {stale_pin_finding} , {needs_reack_finding} , {dangling_pin_finding} ; the {unknown_prefix_finding} is grouped with the lockfile-validation\nsub-checks immediately before {stale_pin_finding} so that prefix sanity is established before any hash comparison runs"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "claude-plugin",
+      "value": "$marketplace_manifest does not set `metadata.pluginRoot` and the per-plugin entry does not carry its own `version` field ; both prohibitions exist to avoid silent precedence\nwith $plugin_manifest"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "context-onboard",
+      "value": "the contract between onboard and render is structural via $placeholder_marker , not textual via the human-readable prompt line ; render MUST treat any zone containing\n$placeholder_marker as equivalent to an empty zone ; the human-readable prompt line MAY change in a future version without breaking render's drift detection , as long as\n$placeholder_marker remains a literal substring of the zone"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "context-render",
+      "value": "the $sentinel_begin and $sentinel_end lines themselves are NEVER written by render ; the operation reads them to locate the zone boundaries and treats their byte positions as\nimmutable"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "core",
+      "value": "semantic validation belongs exclusively in the linter, never in the parser"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "corpus-graph-unification",
+      "value": "there is exactly one breadth-first traversal implementation in mast-store , the {walk_engine} ; no kind-specific BFS loop survives the refactor in the public or private surface\nof store/src/lib.rs except inline within the {walk_engine} body itself"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "custom-headers",
+      "value": "{extension_field} keys MUST be lowercase identifiers that do not collide with any {core_field} name"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "data-plane",
+      "value": "the public API of the {corpus} exposes named {facet_method} calls only ; no generic scan , no predicate callback , no query builder , no raw map handle , and no internal data\nstructure is exported from store/"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "design-lifecycle",
+      "value": "rule status chips never carry anchors while a rule is new and must carry only non-blocking anchors once active; the chip anchor rules are owned by lint-per-file-chips, and this\nspec governs only how @file= targets in Targets and References and the design:/plan: headers are classified and validated"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "diagnostic-surface",
+      "value": "Pos is a point and Range is an extent ; the two are distinct types ; no third positional shape may live in the workspace ; in particular the v1 lint::Span newtype with the flat\n`line + col + len` shape is retired by this v2 in favor of the single Range type defined at lang-ast"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "lang-march",
+      "value": "the {uses_statement} mechanism MUST be the single resolution machinery for both {cross_layer_ref} and {cross_domain_ref} ; introducing a second per-case mechanism is forbidden"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "lint-linker-phases",
+      "value": "the {exports_default_per_layer} contract holds across every file kind ; the linker never special-cases a specific file extension inside its own code -- it consumes the\nlayer-uniform declared-names projection produced by the AST and parser"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "lint-linker-verify",
+      "value": "missing_dep_check is error , spec_ref_resolution_check is error , spec_constraint_resolution_check is error , unresolved_ref_check is error , target_conflict_check is warning ,\nref_target_overlap_check is warning , shadowing_check is warning , and file_ref_path_check is error for missing paths and read errors and warning for symbol not found"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "lsp-adapter",
+      "value": "per {ascii_only_content} the adapter enforces a byte-set restriction at the buffer boundary via {ascii_filter} ; a buffer containing any byte outside the byte range 0x09 (tab)\n, 0x0A (LF) , 0x0D (CR) , and 0x20 through 0x7E (printable ASCII) MUST be rejected with a single Severity::Error diagnostic and MUST NOT be passed to {lint_entry} ; this\ninvariant is what makes the {position_encoding} projection one-to-one across UTF-8 bytes , code points , and UTF-16 code units"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "manager-layer",
+      "value": "{evolution_constraints} are hardcoded in the {apply_fn} body outside any trait method ; a concrete Manager cannot suppress or skip them"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "manager-transact",
+      "value": "every sequential mutation that acquires the Mutex observes the projection left by the previous successful mutation at version N+1 ; no stale-read window exists between release\nof the lock and the next acquisition"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "mast-loop",
+      "value": "a `ScheduleEntry` with `Mode::EscalateBuild` MUST carry `Model::Opus` regardless of {loop_config}.model_default ; the {four_arm_model_dispatch} match expression encodes this\nwithout a config-driven override"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "op-core",
+      "value": "only aggregate root types implement Entity ; sub-entities are plain structs with no Entity impl , no independent persistence , and no content hash of their own ; their identity\nis always composite per {sub_entity_identity}"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "persist-layer",
+      "value": "the serve crate imports CorpusHandle from mast-persist and the RedbStore type only at the daemon boundary where {db_first_fallback} threads it into {corpus_handle} ; it never\nreferences SharedCache , snapshot names , poll intervals , or RwLock directly ; all concurrency and storage internals are encapsulated in {corpus_handle} ; this invariant is\nenforced by the archtest serve_no_forbidden_edges constraint"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "projection-schema",
+      "value": "the GraphQL schema MAY carry a Mutation root composed solely of the merge-mask write surface ({write_side_mask_types}) ; as of v6 the schema declares a MutationRoot with\npatchSpec , patchBatch , patchMarch , and patchMtypes per presentation-layer R4 mutation_handler ; read-side query resolvers remain side-effect-free and data-plane\ninvariant.catalog_scope_reads_only is unaffected -- Mutation resolvers route through the Manager write pipeline , not the catalog read path ; the {write_side_mask_types} are a\ndeliberate carve-out from the read-side catalog-parity invariants I9 , I10 , and I11 per R15 parity_carve_out"
+    },
+    {
+      "key": "invariant.5",
+      "specId": "web-frontend",
+      "value": "per {closed_dependency_set} the top-level npm dependency set in web/package.json is closed at this spec's scope ; CI checks the package.json dependency list against the\n{tech_stack_pin} allowlist plus the Radix primitive packages that shadcn-ui scaffolds"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "build-topology",
+      "value": "mast-catalog-core is imported only by crates listed in {allowed_catalog_core_importers} and mast-catalog-macros is imported only by crates listed in\n{allowed_catalog_macros_importers} ; the closed allow-lists are enforced by internal/archtest/tests/dep_graph.rs at the two named tests catalog_core_imports_required_edges and\ncatalog_macros_imports_required_edges"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "cites",
+      "value": "the {stale_pin_finding} severity MUST NOT be suppressed by `Depends on` edges ; staleness MUST always surface to the citing author regardless of dependency relationships\nbetween the citing and cited specs"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "core",
+      "value": "{formatter_idempotency} holds for every input accepted by the parser"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "corpus-graph-unification",
+      "value": "the implementation contains no boxed trait object , no reference-to-dyn-trait , and no dyn-dispatched generic ; pattern-matching on {node_id} , {node_payload} , and\n{edge_payload} is the dispatch primitive throughout"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "custom-headers",
+      "value": "every spec file MUST declare all required {core_field} entries: `lang` , `spec` , `title` , `status` , and `version`"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "data-plane",
+      "value": "every {facet_method} that returns more than one record returns an already-materialized slice of plain Go structs and never returns a lazy iterator , channel , or cursor whose\nliveness depends on mutable internal state"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "lang-march",
+      "value": "the unified grammar file at `grammar/spec.ebnf` MUST be the SOLE grammar file for `.mspec` , `.march` , and `.mtypes` ; creating `grammar/march.ebnf` or `grammar/mtypes.ebnf`\nis forbidden"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "lint-linker-verify",
+      "value": "every verify sub-check populates the {link_error_line} field with the source line of the offending construct when available ; sub-checks MUST NOT emit a zero Line for a finding\nwhose source position is known"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "manager-layer",
+      "value": "the {repository} wraps the Corpus but never exposes a mutation API on it ; the Corpus stays read-only and zero-deps per data-plane invariant.no_writeback"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "mast-loop",
+      "value": "the canonical {singular_skill} file at plugins/mast/skills/mast-loop/SKILL.md does not exceed 320 lines including its activation block and tripwires"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "op-core",
+      "value": "entities do not carry runtime parent pointers ; upward navigation is provided by denormalized parent IDs on sub-entity records and by Corpus facet indices ; this avoids\nfighting the borrow checker and keeps entities plain value types"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "projection-schema",
+      "value": "the SDL string produced by the schema dump at {ts_codegen_target} is the only published shape contract for corpus-projected JSON ; consumers in any language that read corpus\ndata through the schema-governed surfaces depend on this SDL exclusively and on no per-subcommand JSON shape"
+    },
+    {
+      "key": "invariant.6",
+      "specId": "web-frontend",
+      "value": "per {cross_view_navigation} every cross-view transition carries only a typed identifier plus an optional URL-encoded filter from the closed key set ; no ad-hoc query crosses a\nview boundary ; verified by a routing-test that enumerates every cross-view link in the frontend and asserts each one resolves to a typed root query against the\nprojection-schema"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "build-topology",
+      "value": "every export sub-crate introduced under the {export_crate_convention} contains only data shapes and their inherent methods ; it MUST NOT contain validation functions, linker\npasses, filesystem walkers, IO entry points, or any behavior that belongs to the owning domain crate ; the owning crate re-exports the export crate wholesale so consumers of\nthe owning crate see no change ; the export crate's dependency closure MUST NOT include the owning crate"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "cites",
+      "value": "the severity catalog for cite findings is fixed: {unknown_target_finding} is error , {missing_lock_finding} is error , {unknown_prefix_finding} is error , {stale_pin_finding}\nis warning , {needs_reack_finding} is warning , {dangling_pin_finding} is warning , {empty_cite_finding} is error , {self_cite_finding} is error , {duplicate_cite_finding} is\nerror , {unnamed_cite_finding} is error , and {spec_file_not_allowed_finding} is error ; cites are content-pinning and MUST NOT impose any `Depends on` requirement on the\nciting spec"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "core",
+      "value": "all mspec files obey {flat_storage} with no subdirectories under specs"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "corpus-graph-unification",
+      "value": "the JSON serialization of every typed wrapper return value is byte-identical to its pre-refactor output for every fixture in the existing store/ and cli/ test suites ; SpecData\n, RuleData , and the other payload structs reproduce SpecRecord , RuleRecord and the other record structs field-for-field including all serde-skip and serde-skip-if-empty\nannotations ; preserved by construction via {record_type_aliases}"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "custom-headers",
+      "value": "commas are structurally significant only for `multiple` cardinality fields ; `single` cardinality fields treat commas as ordinary value characters"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "data-plane",
+      "value": "every {facet_method} that returns more than one record returns records in a deterministic order defined by the natural key of the record kind sorted at load time ; two\nsuccessive calls to the same {facet_method} on the same {corpus} return records in identical order"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "lang-march",
+      "value": "the store crate MUST remain zero-third-party-dependency per data-plane ; the {corpus_node_mapping} reuses the ADT skeleton from corpus-graph-unification without introducing any\nnew external dependency ; `Pos` is consumed via {pos_reexport_via_graph_core}"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "lint-linker-verify",
+      "value": "the {finding_barrier} of each verify sub-check this spec owns is missing_dep_check Link , spec_ref_resolution_check Link , spec_constraint_resolution_check Link ,\nunresolved_ref_check Link , file_ref_path_check Link for missing paths and read errors , target_conflict_check Report , ref_target_overlap_check Report , shadowing_check Report\n, and file_ref_path_check Report for a Method symbol absent from file bytes ; no verify sub-check holds the Write barrier , because a cross-spec finding gates the corpus and\nnever the write ( text is the source of truth , so a transiently unlinked corpus is visible and recoverable ) ; this companion to severity_catalog is a per-check catalog , not\na function of severity"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "mast-loop",
+      "value": "{mast_loop_namespace} adds no PreToolUse hook ; the CLI surface is the only enforcement seam"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "op-core",
+      "value": "validation is pipeline-oriented not entity-oriented ; validators receive full aggregate context plus Corpus for cross-spec checks ; individual sub-entities do not validate\nthemselves because validators need sibling and corpus context"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "projection-schema",
+      "value": "schema evolution is additive in the GraphQL sense per {additive_schema_evolution} ; adding object types , interfaces , unions , enums , and fields is permitted without bumping\nthis spec's version ; removing or renaming fields , narrowing field return types , or adding required arguments to existing fields are breaking changes and trigger a version\nbump on this spec"
+    },
+    {
+      "key": "invariant.7",
+      "specId": "web-frontend",
+      "value": "per {fixture_single_source} fixture-shaped data in the test tree lives only in web/src/fixtures/corpus.ts ; msw handlers in web/src/test/handlers.ts , Playwright tests under\nweb/tests/ , and the tier-4 seed script all import from the fixture module rather than hardcoding ; hardcoded fixture data outside the fixture module fails CI"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "build-topology",
+      "value": "mast-manager is imported only by crates listed in {allowed_manager_importers} ; no crate under lang/ , lint/ , store/ , inspect/ , index/ , internal/ , or persist/ MAY depend\non mast-manager ; enforced by internal/archtest/tests/it/dep_graph.rs at the manager_not_imported_by_lang_or_data_plane_tree test added by manager-layer"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "cites",
+      "value": "citation MUST NOT auto-resolve through `extends` inheritance ; a {cite_entry} names the actual rule that holds the cited wording , and the linker MUST NOT walk an extends chain\nto find a parent rule with the same numeric ID"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "core",
+      "value": "{discovery_path} is the sole mechanism for locating mspec files and no crate reimplements the walk"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "corpus-graph-unification",
+      "value": "every {node} and every {edge} carries a {layer} tag ; nodes and edges produced by mast-store today are tagged Layer L7Spec at construction time so the future L6 store can\nco-exist in a shared Corpus without ambiguity"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "data-plane",
+      "value": "every {reach_walk} invocation terminates in O(V + E) time where V is the number of specs and E is the number of extends or dependency edges , because the iterative BFS\nmaintains a visited set that prevents revisiting any spec"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "lang-march",
+      "value": "every {edge_declaration} in a {march_file} MUST carry an explicit edge ID , and the brackets MUST contain exactly one edge-type name OR be empty (in which case\n{default_edge_type} must be declared in the project's {mtypes_file}) ; anonymous edges and chained multi-name brackets are not parseable in v1"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "lint-linker-verify",
+      "value": "the {finding_barrier} of a finding is fixed by its FindingCode and is never rewritten by a downstream consumer ; exactly as severity_preservation holds for severity , the\nbarrier is read , not mutated , and the write gate consults it without recomputation"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "mast-loop",
+      "value": "the {iter_runner_trait} type is `pub` and re-exported from loop/src/lib.rs so post-MVP non-Claude harnesses can implement it without forking the loop crate"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "op-core",
+      "value": "Corpus is a read-only projection rebuilt from individual aggregate root blobs ; it is never persisted as a unit ; the persist layer stores per-aggregate blobs and a snapshot\nmanifest"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "projection-schema",
+      "value": "every field on every object type in {schema_crate} comes from a {data-plane.catalog_entry} impl via {register_catalog_entries_macro} ; a new schema field without a\ncorresponding `CatalogEntry` impl in mast-store::catalog or mast-inspect::catalog (or in a future layer's catalog module) fails the build at compile time via the missing-trait\nerror from the SchemaField derive , and a new catalog entry that is omitted from the `register_catalog_entries!` registry list fails the build at compile time via the\nmissing-trait error in the macro expansion ; the enforcement is at `cargo build` time , NOT at CI test time , and the chain is documented in {parity_compile_enforced}"
+    },
+    {
+      "key": "invariant.8",
+      "specId": "web-frontend",
+      "value": "per {transport_abstraction} the GraphQL resolver code in serve-web.GraphQLResolver runs unchanged through HTTP (production via serve-web.ServeDaemon) and async-graphql Schema\nexecute (tier 1 tests) ; the boundary is the serve-web.ProjectionSchema build_schema port , which is the single entry point into the executable schema"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "cites",
+      "value": "lockfile parsing and BLAKE3 hashing MUST live in the lint crate ; the store crate is zero-deps and MUST NOT add toml or blake3 dependencies"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "core",
+      "value": "every mspec artifact is edited via {ast_round_trip} and agents never write mspec text directly"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "corpus-graph-unification",
+      "value": "file paths remain String attributes on {edge_payload} and inside {retained_indices} ; no {node_kind} variant for files is introduced by this spec ; promotion of files-as-nodes\nis deferred to a future spec"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "data-plane",
+      "value": "every exported type in store/ is a plain Go struct , slice , map , or primitive ; no interface , no generic type parameter , no reflection , and no code generation ; the entire\npackage is auditable by reading the source directly"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "lang-march",
+      "value": "the vertex sets of {layer_l5} , {layer_l6} , and {layer_l7} MUST remain disjoint ; a single corpus entity belongs to exactly one layer"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "mast-loop",
+      "value": "`mast loop run` invokes {iter_runner_trait} synchronously via `std::process::Command` ; no async runtime , thread pool , or coroutine scheduler is introduced , preserving the\nsynchronous mast invariant of cli-api-contract R7"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "projection-schema",
+      "value": "the mast-schema crate carries no hand-written `async_graphql Object` impl blocks in steady state ; every resolver block is emitted by {register_catalog_entries_macro} from the\nregistry list of {data-plane.catalog_entry} impls ; the crate's source consists of the registry-list invocation , the QueryRoot and parent-type marker types , async-graphql\nnewtype wrappers for any type that needs a different name on the GraphQL side than the Rust side , and the cost-and-depth limit configuration on the Schema constructor --\nnothing else ; a hand-written Object-attribute impl block in mast-schema is a violation that is caught by a per-file lint test under `schema/tests/` (a fixture test that greps\nfor the Object attribute and rejects matches) ; the carve-out for a one-line newtype wrapper that derives the async-graphql SimpleObject derive is permitted because that derive\nis the GraphQL-side projection of a catalog entry's `GqlOutput` and is not a resolver ; a SECOND carve-out is permitted for THIN PASS-THROUGH resolver blocks whose body\ndelegates exactly to `<E as CatalogEntry>::read(corpus , parent , &args)` and applies only the projection helpers the macro itself would emit\n(`.into_iter().map(Into::into).collect()` for Vec outputs , `.map(Into::into)` for Option outputs , identity for scalar outputs) -- this carve-out covers the seed-plus-args\nfield_shape variant under R9 (Query.traverse carries two arguments , one more than the macro's with_args form emits at v5) and any future field shape the macro cannot yet\nmechanize ; each pass-through resolver MUST be documented inline with a one-paragraph note naming the specific macro limitation it bridges so the carve-out remains visible and\nauditable ; the carve-out is bounded -- adding non-trivial logic (filtering , post-processing , additional facet calls) inside the pass-through resolver re-introduces the\nviolation"
+    },
+    {
+      "key": "invariant.9",
+      "specId": "web-frontend",
+      "value": "per {test_stack_pin} the top-level test devDependency entries in web/package.json belong to the closed set ; adding a new top-level test dependency requires an amendment to\nthis spec ; CI checks the test dep list against the {test_stack_pin} allowlist"
+    }
+  ]
+}

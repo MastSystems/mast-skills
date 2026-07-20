@@ -1,0 +1,103 @@
+# cargo-deny configuration for mast-spec.
+#
+# Run locally: `cargo deny check`. Wired in CI under
+# `.github/workflows/rust-ci.yml` job `deny`. The intent is to catch
+# build/binary-size regressions at the dependency layer:
+#
+#   * `[sources]`    every dep must come from crates.io. Blocks
+#                    accidental git/path deps that bypass the
+#                    workspace pin.
+#   * `[licenses]`   explicit allow-list of OSI-approved licenses we
+#                    accept. A PR that pulls a copyleft transitive
+#                    surfaces a build-breaking diff instead of being
+#                    silently shipped.
+#   * `[bans]`       `wildcards = "deny"` blocks `version = "*"` (the
+#                    most common path to surprise dep churn).
+#                    `multiple-versions = "warn"` surfaces when two
+#                    sub-trees pull conflicting majors of the same
+#                    crate (the leading cause of binary-size bloat).
+#                    Graduate to "deny" once the existing duplicate
+#                    set has been remediated.
+#   * `[advisories]` deny known-vulnerable and yanked crates.
+#
+# Adding a new direct dep usually just works. Adding a transitive dep
+# with an unfamiliar license triggers a license error here — the fix
+# is either an allow-list extension (with a one-line justification in
+# the commit body) or replacing the upstream dep.
+
+[graph]
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+[advisories]
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "deny"
+# Per-advisory exceptions go here. Format:
+#   { id = "RUSTSEC-XXXX-YYYY", reason = "..." }
+ignore = []
+
+[licenses]
+# OSI-approved licenses we accept across the dependency tree. Sorted.
+# Adding to this list requires a commit-body sentence naming the dep
+# and the license, plus a check that the license is compatible with
+# the rest of the tree.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.8
+# Per-crate exceptions (e.g., dual-licensed where one option is
+# acceptable). Empty today.
+exceptions = []
+# Workspace crates (`mast`, `mast-lint`, ...) are unpublished and
+# inherit no license header; skip them here so cargo-deny only
+# enforces licenses on third-party deps. If the project ever
+# publishes one of these to crates.io, set its [package.license]
+# field and remove it from `registries` below.
+private = { ignore = true }
+
+[bans]
+# Warn on duplicate-version drift today; graduate to "deny" once the
+# existing duplicate set has been remediated (see `cargo tree -d`).
+multiple-versions = "warn"
+# Hard-fail on `version = "*"` to keep the lockfile deterministic.
+wildcards = "deny"
+# Workspace-internal `path = "../foo"` deps register as wildcards in
+# cargo-deny's model; exempt them so the rule only fires on external
+# `version = "*"` entries.
+allow-wildcard-paths = true
+# When duplicate-version warnings fire, highlight the longest path so
+# the offending sub-tree is obvious in CI output.
+highlight = "all"
+# Explicit deny list. Populate with crates that are known-bad
+# (security, maintenance, license, footprint) for this project.
+# Format: { name = "foo", version = "*", reason = "..." }
+deny = []
+# Skip duplicate-version checks for these crates. Use sparingly —
+# every entry here is a build-time/binary-size leak the team has
+# accepted. Format: { name = "foo" }
+skip = []
+# Skip an entire sub-tree's duplicates (transitive deps of the
+# listed crate). Same caveats as `skip`.
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

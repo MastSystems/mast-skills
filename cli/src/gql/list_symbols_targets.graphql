@@ -1,0 +1,7 @@
+query ListSymbolsTargets($search: String) {
+  listTargets(filter: { search: $search }) {
+    specId
+    symbol
+    filePath
+  }
+}

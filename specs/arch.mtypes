@@ -1,0 +1,45 @@
+spec: arch
+title: Project component-type and edge-type vocabulary for the mast-spec L6 architecture layer
+status: pending
+version: 1
+default-edge-type: Connects
+
+EdgeTypes
+  edge-type Connects
+    semantics: generic build-time or run-time dependency edge ; the default used when an `.march` Edges block writes empty brackets `-[]->`
+  edge-type Imports
+    semantics: source-level symbol or type import ; a component pulls type definitions , traits , or constants from another
+  edge-type Implements
+    semantics: a component implements a contract or interface declared by another component
+  edge-type Triggers
+    semantics: an event or signal flow ; one component triggers execution of another (workflow trigger , CLI hook , process spawn)
+  edge-type Reads
+    semantics: a data-flow read ; a component reads bytes or structured data produced by another component
+  edge-type Writes
+    semantics: a data-flow write ; a component writes bytes or structured data consumed by another component
+
+ComponentTypes
+  component-type library
+    description: reusable Rust library crate exposing types and functions to other crates
+  component-type repository
+    description: data store or in-memory collection that owns and indexes domain entities
+  component-type service
+    description: long-running daemon that accepts requests and serves responses
+  component-type dispatcher
+    description: command router that parses input and delegates to sub-handlers
+  component-type validator
+    description: rule engine that inspects input and emits diagnostics or findings
+  component-type adapter
+    description: translation layer that bridges two protocols or interfaces
+  component-type scanner
+    description: filesystem or data walker that discovers and enumerates resources
+  component-type worker
+    description: autonomous background agent that executes tasks or iterations
+  component-type harness
+    description: test or benchmark infrastructure that drives execution under controlled conditions
+  component-type gateway
+    description: entry point that mediates external access to internal subsystems
+  component-type coordinator
+    description: orchestrator that sequences multi-step workflows across components
+  component-type facade
+    description: unified API surface that composes multiple subsystems behind a single interface

@@ -1,0 +1,8 @@
+# Exclude Claude Code worktrees from spec discovery.
+# Without this, active worktrees under .claude/worktrees/** would appear as
+# duplicate corpus entries when discover() is called from the repo root.
+.claude/
+
+# Worked mining examples are self-contained mast projects with their own
+# mast.toml + specs/. Excluded so their corpora never mix with mast's own.
+examples/

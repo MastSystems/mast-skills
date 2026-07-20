@@ -1,10 +1,10 @@
 {
   "name": "mast",
-  "version": "0.18.5",
+  "version": "0.19.0",
   "description": "Skills, hooks, and subagents for CLI-mediated .mspec access via the mast binary",
   "author": {
     "name": "mastsystems"
   },
   "repository": "https://github.com/MastSystems/mast-skills",
-  "license": "MIT"
+  "license": "Apache-2.0"
 }

@@ -1,0 +1,36 @@
+[package]
+name = "mast-lint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+aho-corasick = { workspace = true }
+blake3 = "1"
+mast-config = { path = "../cfg" }
+toml = { workspace = true }
+mast-index = { path = "../index" }
+mast-lint-export = { path = "../lint/export" }
+mast-internal-utils = { path = "../internal/utils" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-lint-schema = { path = "schema" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+mast-lang-parser = { path = "../lang/parser" }
+mast-lang-testutil = { path = "../lang/testutil" }
+mast-lint-schema = { path = "schema" }
+serde_json = { workspace = true }
+
+# `mast-internal-utils` is consumed directly by `lint/src/cite.rs`
+# (`fs::atomic_write` for lockfile writes); the dep-graph edge required by
+# `internal/archtest/tests/dep_graph.rs::lint_imports_required_edges` is
+# satisfied by that import.

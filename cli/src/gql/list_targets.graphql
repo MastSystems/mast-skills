@@ -1,0 +1,7 @@
+query ListTargets($spec: String, $search: String) {
+  listTargets(filter: { spec: $spec, search: $search }) {
+    specId
+    symbol
+    filePath
+  }
+}

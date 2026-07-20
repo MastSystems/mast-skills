@@ -1,0 +1,32 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-internal-graph-core",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_internal_graph_core",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//lang/ast:mast-lang-ast",
+        "@crates//:serde",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "mast-internal-graph-core_test",
+    crate = ":mast-internal-graph-core",
+)
+
+rust_test(
+    name = "types_test",
+    srcs = ["tests/types_test.rs"],
+    edition = "2021",
+    deps = [
+        ":mast-internal-graph-core",
+        "//lang/ast:mast-lang-ast",
+        "@crates//:serde_json",
+    ],
+)

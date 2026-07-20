@@ -1,0 +1,41 @@
+{
+  "title": "missing-required-field: apply fix",
+  "kind": "quickfix",
+  "diagnostics": [
+    {
+      "range": {
+        "start": {
+          "line": 0,
+          "character": 0
+        },
+        "end": {
+          "line": 0,
+          "character": 3
+        }
+      },
+      "severity": 2,
+      "code": "missing-required-field",
+      "source": "mast",
+      "message": "missing required field: lang\n\nhint: add the lang header at the top of the file\n\nexample:\nlang: mast/2"
+    }
+  ],
+  "edit": {
+    "changes": {
+      "file:///abs/path/foo.mspec": [
+        {
+          "range": {
+            "start": {
+              "line": 0,
+              "character": 0
+            },
+            "end": {
+              "line": 0,
+              "character": 0
+            }
+          },
+          "newText": "lang: mast/2\n"
+        }
+      ]
+    }
+  }
+}

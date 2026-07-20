@@ -1,0 +1,26 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-bench",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_bench",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:serde",
+    ],
+)
+
+rust_test(
+    name = "mast-bench_test",
+    crate = ":mast-bench",
+)
+
+rust_test(
+    name = "perf_test",
+    srcs = ["tests/perf_test.rs"],
+    edition = "2021",
+    deps = [":mast-bench"],
+)

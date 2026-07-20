@@ -1,0 +1,166 @@
+[workspace]
+resolver = "2"
+members = [
+    "lang/token",
+    "lang/ast",
+    "lang/lexer",
+    "lang/debug",
+    "lang/format",
+    "lang/parser",
+    "lang/layer-dispatch",
+    "lang/testutil",
+    "index",
+    "cfg",
+    "grammar",
+    "internal/utils",
+    "internal/catalog-core",
+    "internal/catalog-macros",
+    "internal/convert",
+    "internal/entity-core",
+    "internal/graph-core",
+    "internal/op-core",
+    "internal/onboarding-core",
+    "lint/export",
+    "persist",
+    "lint/schema",
+    "lint",
+    "store/export",
+    "store",
+    "inspect/export",
+    "inspect",
+    "schema",
+    "schema/export",
+    "schema/read",
+    "schema/write",
+    "serve",
+    "lsp",
+    "manager",
+    "manager/core",
+    "executor",
+    "cli",
+    "cmd/mast",
+    "cmd/mast-server",
+    "bench",
+    "testbed",
+    "parity/cargo-bazel",
+    "tools/gen-mise",
+    "tools/verify-mirror",
+]
+
+[workspace.package]
+version = "0.19.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+aho-corasick = "1"
+async-graphql = { version = "7", default-features = false }
+# `axum` defaults pull `tokio-tungstenite` + `tungstenite` (WebSocket
+# support) which `mast-serve` does not use — the daemon rejects
+# Mutations and Subscriptions per `serve-daemon` R3 `queries_only`, so
+# the WS transport has no consumer. `default-features = false` + the
+# explicit feature list below restricts the workspace's axum surface
+# to what `serve/src/` actually exercises (JSON extractors, Router
+# matching, query strings, tracing spans, the tokio executor).
+axum = { version = "0.7", default-features = false, features = ["http1", "tokio", "json", "matched-path", "query", "tracing"] }
+clap = { version = "4", features = ["derive", "env"] }
+# `lsp-server` is rust-analyzer's synchronous JSON-RPC transport, paired
+# with `lsp-types` for wire shapes. Pinned per `diagnostic-surface` R4
+# `lsp_server_shape` after a library audit of `tower-lsp` 0.20.0 /
+# `async-lsp` 0.2.4: the sync transport matches mast-lint's blocking
+# `check` API without forcing `tokio` into the `lsp/` dep closure, which
+# `lsp-adapter` `invariant.synchronous_transport` requires. Workspace-
+# shared so the `mast-lsp` crate stays the sole consumer.
+lsp-server = "0.7"
+lsp-types = "0.97"
+toml = "0.8"
+proc-macro2 = "1"
+proptest = "1"
+quote = "1"
+# `rstest` powers table-driven dev-tests via `#[case(...)]` attributes.
+# Pinned at the workspace level so future adopters can opt in with a
+# bare `rstest = { workspace = true }` under `[dev-dependencies]`.
+rstest = "0.18"
+# redb drives the embedded persistence layer in `mast-persist`. Pure-Rust
+# ACID single-file store -- replaces the prior sqlx+SQLite stack which
+# spent its build time compiling ~280k LOC of vendored C via libsqlite3-sys.
+# A Postgres or other backend would land as a separate CorpusStore impl.
+redb = "4"
+# rust-embed compiles `web/dist/` into the `mast` binary at build time per
+# `serve-daemon` R4 `rust_embed`. Embedded assets land in Wave 4; the
+# workspace-shared pin is declared here so the eventual Wave 4 PR doesn't
+# also need to touch `Cargo.toml`.
+rust-embed = { version = "8" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+syn = { version = "2", features = ["full"] }
+thiserror = "2"
+tempfile = "3"
+# tokio drives the axum runtime in `mast-serve`. The minimal feature set
+# below is what `serve/src/lib.rs` actually uses: multi-thread runtime
+# (`runtime::Builder::new_multi_thread`, `spawn`), `net::TcpListener`,
+# `time::sleep`, `signal::unix` + `signal::ctrl_c`, and the `select!` /
+# `#[tokio::test]` macros. `tokio = ["full"]` previously pulled in
+# `process`, `fs`, `io-util`, `sync`, etc. which are unused.
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "signal", "macros"] }
+# tower-http 0.5.x targets the same hyper/http stack as axum 0.7.x; the
+# CorsLayer extension lands in Wave 4 R5. The `trace` feature is not
+# referenced anywhere in `serve/src/` and is dropped to keep the
+# `tracing-subscriber` transitive surface off the dev/test build.
+tower-http = { version = "0.5", features = ["cors"] }
+
+# Profile tuning. The workspace previously had no `[profile.*]` overrides,
+# inheriting cargo defaults (`debug = 2`, no split-debuginfo). On a
+# workspace of ~26 crates with async-graphql / axum / tokio in scope,
+# `debug = "line-tables-only"` cuts link time by 25–40% on dev/test
+# builds while preserving panic-line fidelity. `split-debuginfo =
+# "unpacked"` moves debuginfo into `.o` files (Linux/macOS); cargo
+# silently ignores it where unsupported.
+[profile.dev]
+debug = "line-tables-only"
+split-debuginfo = "unpacked"
+incremental = true
+codegen-units = 256
+
+[profile.test]
+inherits = "dev"
+debug = "line-tables-only"
+
+# Release profile — applies to `cargo build --release`: the `bin/mast`
+# cargo fallback for hosts without a prebuilt binary, plus local release
+# builds. The PRIMARY shipped artifact is built by Bazel
+# (`--compilation_mode=opt`) and stripped explicitly in
+# release-artifacts.yml — NOT by this profile — so these settings harden
+# the cargo-compiled distribution path to match it.
+#
+# Hardening intent (raise the cost of reverse-engineering a distributed
+# binary):
+#   strip         = "symbols" -> drop symbol table + debuginfo, so no
+#                                demangled module/function names survive.
+#   lto           = "fat"     -> whole-program inlining across crates,
+#                                erasing crate + function boundaries.
+#   codegen-units = 1         -> no parallel-codegen seams (better opt,
+#                                fewer recognizable translation units).
+# NOT set here:
+#   * panic = "abort" — `lsp/` and `cmd/mast-server/` rely on
+#     `catch_unwind` for per-request crash isolation (lsp-adapter R6);
+#     abort would turn one panicking request into a daemon-wide crash.
+#   * trim-paths = "all" — still unstable on the pinned stable cargo
+#     (manifest parse fails). Scrubbing source paths from the *shipped*
+#     (Bazel) binary via `--remap-path-prefix` is the real follow-up; the
+#     cargo fallback below only runs for users who already hold the
+#     source, so its path leakage reveals nothing new.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# CI-only release profile. Inherits the hardened [profile.release] above;
+# drops opt-level 3 -> 2 to skip expensive LLVM passes. CI builds via
+# Bazel now, so this is unused by automation; the shipped artifact is the
+# Bazel `-c opt` build stripped in release-artifacts.yml.
+[profile.ci-release]
+inherits = "release"
+opt-level = 2
+strip = true

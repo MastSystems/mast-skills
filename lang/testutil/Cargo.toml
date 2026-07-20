@@ -1,0 +1,10 @@
+[package]
+name = "mast-lang-testutil"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-lang-ast = { path = "../ast" }
+proptest = { workspace = true }

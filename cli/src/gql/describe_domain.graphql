@@ -1,0 +1,16 @@
+query DescribeDomain($id: DomainId!) {
+  domain(args: { id: $id }) {
+    id
+    title
+    status
+    version
+    filePath
+    componentCount
+    edgeCount
+    components {
+      name
+    }
+    imports
+    importers
+  }
+}

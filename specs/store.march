@@ -1,0 +1,55 @@
+spec: store
+title: Data plane: zero-dependency in-memory Corpus with named facet methods and typed catalog projections over the corpus graph
+status: pending
+version: 1
+roots: store/
+
+uses { component:Ast, component:Format } from lang
+uses { component:Export, component:Schema } from lint
+uses { component:EntityCore, component:GraphCore, component:Utils, component:CatalogCore, component:CatalogMacros } from internal
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+repository Corpus
+  port: load
+  port: from_specs
+  port: specs
+  port: rules
+  port: refs
+  port: targets
+  port: deps
+  port: defines
+  port: invariants
+  port: extends
+  port: cites
+  port: symbols
+  port: lifecycle
+  port: custom_fields
+  port: traversal
+  port: search
+  port: stats
+  port: l6
+  expose: Corpus.load
+  expose: Corpus.from_specs
+  expose: Corpus.stats
+
+library Catalog
+  port: projection
+  port: catalog_entry
+  port: catalog_module
+  expose: Catalog.projection
+
+Edges
+  edge e1: Catalog -[Reads]-> Corpus @file=store/src/catalog.rs#Corpus
+  edge e2: Corpus -[Imports]-> Ast @file=store/src/lib.rs#mast_lang_ast
+  edge e3: Corpus -[Imports]-> Format @file=store/src/lib.rs#mast_lang_format
+  edge e4: Corpus -[Imports]-> GraphCore @file=store/src/lib.rs#mast_internal_graph_core
+  edge e5: Corpus -[Imports]-> EntityCore @file=store/src/aggregate.rs#mast_internal_entity_core
+  edge e6: Corpus -[Imports]-> Utils @file=store/src/lib.rs#mast_internal_utils
+  edge e8: Corpus -[Imports]-> Export @file=store/src/lib.rs#mast_lint_export
+  edge e9: Corpus -[Imports]-> Schema @file=store/Cargo.toml#mast-lint-schema
+  edge e11: Catalog -[Imports]-> CatalogCore @file=store/src/catalog.rs#mast_internal_catalog_core
+  edge e12: Catalog -[Imports]-> CatalogMacros @file=store/src/catalog.rs#mast_internal_catalog_macros
+  edge e13: Catalog -[Imports]-> GraphCore @file=store/src/catalog.rs#mast_internal_graph_core

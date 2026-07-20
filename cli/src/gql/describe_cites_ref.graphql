@@ -1,0 +1,12 @@
+query DescribeCitesRef($spec: SpecIdGql!, $ruleId: Int!) {
+  rule(args: { spec: $spec, ruleId: $ruleId }) {
+    cites {
+      citingSpec
+      citingRule
+      targetSpec
+      targetRule
+      targetKind
+      targetName
+    }
+  }
+}

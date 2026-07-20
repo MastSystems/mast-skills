@@ -1,0 +1,18 @@
+[package]
+name = "mast-schema-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[dependencies]
+async-graphql = { workspace = true }
+mast-internal-convert = { path = "../../internal/convert" }
+mast-internal-graph-core = { path = "../../internal/graph-core" }
+mast-store = { path = "../../store" }
+serde = { workspace = true }

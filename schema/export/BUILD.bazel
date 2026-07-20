@@ -1,0 +1,31 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-schema-export",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_schema_export",
+    edition = "2021",
+    # Scoped to schema sub-packages only (read, write, facade).
+    # Per RT-2a tightest-correct scope: only schema/read, schema/write,
+    # and the mast-schema facade consume export types directly.
+    visibility = ["//schema:__subpackages__"],
+    deps = [
+        "//internal/convert:mast-internal-convert",
+        "//internal/graph-core:mast-internal-graph-core",
+        "//store:mast-store",
+        "@crates//:async-graphql",
+        "@crates//:serde",
+    ],
+)
+
+rust_test(
+    name = "it",
+    size = "small",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        ":mast-schema-export",
+    ],
+)

@@ -1,0 +1,45 @@
+spec: manager
+title: L6 architecture for the manager crate: access-controlled Repository, Manager trait, and the apply validation pipeline
+status: pending
+version: 1
+roots: manager/
+
+uses { component:Corpus } from store
+uses { component:Check, component:PerFileLint } from lint
+uses { component:Ast } from lang
+uses { component:CorpusHandle } from persist
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library ManagerCore
+  port: Repository
+  port: ReadOnly
+  port: ReadWrite
+  port: Mutation
+  port: MutationOutcome
+  port: ManagerError
+  port: OrgPolicy
+  port: apply
+  expose: Repository
+  expose: ReadOnly
+  expose: ReadWrite
+  expose: Mutation
+  expose: MutationOutcome
+  expose: ManagerError
+  expose: OrgPolicy
+  expose: apply
+
+library ManagerApply
+  port: Manager
+  port: apply
+  expose: Manager
+  expose: apply
+
+Edges
+  edge e1: ManagerCore -[Imports]-> Corpus @file=manager/src/lib.rs#Corpus
+  edge e2: ManagerCore -[Imports]-> Ast @file=manager/src/lib.rs#mast_lang_ast::SpecId
+  edge e3: ManagerApply -[Imports]-> Check @file=manager/src/apply.rs#mast_lint_export::Result
+  edge e4: ManagerApply -[Imports]-> Corpus @file=manager/src/apply.rs#mast_store::Corpus
+  edge e5: ManagerApply -[Imports]-> CorpusHandle @file=manager/src/apply.rs#CorpusRepo

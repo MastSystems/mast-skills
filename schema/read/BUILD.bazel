@@ -1,0 +1,47 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# Source-file filegroup consumed by `//schema:it`'s
+# `catalog_registry_totality` and `no_hand_written_object_outside_carveouts`
+# tests, which `read_dir`/`syn::parse_file` over `schema/read/src/*.rs` at
+# runtime (the read-side `#[Object]` blocks live here after the facade split).
+filegroup(
+    name = "src_files",
+    srcs = glob(["src/**/*.rs"]),
+    visibility = ["//schema:__pkg__"],
+)
+
+rust_library(
+    name = "mast-schema-read",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_schema_read",
+    edition = "2021",
+    # Read crate is visible to schema facade and server consumers.
+    # MUST NOT depend on mast-manager* — this boundary is what RT-2a checks.
+    visibility = ["//:server_consumers"],
+    proc_macro_deps = [
+        "//internal/catalog-macros:mast-internal-catalog-macros",
+    ],
+    deps = [
+        "//inspect:mast-inspect",
+        "//internal/catalog-core:mast-internal-catalog-core",
+        "//internal/convert:mast-internal-convert",
+        "//internal/graph-core:mast-internal-graph-core",
+        "//lint:mast-lint",
+        "//schema/export:mast-schema-export",
+        "//store:mast-store",
+        "@crates//:async-graphql",
+        "@crates//:serde",
+    ],
+)
+
+rust_test(
+    name = "it",
+    size = "small",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        ":mast-schema-read",
+    ],
+)

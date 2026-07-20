@@ -1,0 +1,31 @@
+[package]
+name = "mast-parity-cargo-bazel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "check"
+path = "src/main.rs"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+[[test]]
+name = "lockfile"
+path = "tests/lockfile.rs"
+
+# Deliberately free of first-party (path) dependencies: the parity checker
+# must have no workspace-internal edges of its own to drift. Third-party deps
+# only.
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = { workspace = true }

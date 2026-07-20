@@ -1,0 +1,9 @@
+query ListComponents {
+  components {
+    domain
+    name
+    componentKind
+    ports
+    filePath
+  }
+}

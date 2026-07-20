@@ -1,0 +1,6 @@
+query ListExtends($spec: String) {
+  listExtends(filter: { spec: $spec }) {
+    child
+    parent
+  }
+}

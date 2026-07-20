@@ -1,0 +1,19 @@
+[package]
+name = "mast-lang-layer-dispatch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# Per `lang-march` R3 (`crate_path`, `layer_dispatch_crate`,
+# `single_lexer_single_parser`): layer-dispatch is a thin shim over the unified
+# parser entry. It depends on the three lang/ leaf crates per the spec's
+# `{layer_dispatch_crate}` Define ("depends only on lang/lexer, lang/parser,
+# and lang/ast").
+[dependencies]
+mast-lang-ast = { path = "../ast" }
+mast-lang-lexer = { path = "../lexer" }
+mast-lang-parser = { path = "../parser" }
+
+[dev-dependencies]
+tempfile = { workspace = true }

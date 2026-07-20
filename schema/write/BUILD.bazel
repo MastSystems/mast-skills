@@ -1,0 +1,53 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-schema-write",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_schema_write",
+    edition = "2021",
+    # The ONLY schema sub-crate allowed a manager-core edge (CQRS: write-side only).
+    # `//internal/catalog-macros` is added for its integration test, which builds
+    # a `mast-schema-write` mask fixture to witness the macro expansion (test-only
+    # edge; the macro crate's library does NOT depend on schema/write).
+    visibility = [
+        "//:server_consumers",
+        "//internal/catalog-macros:__pkg__",
+    ],
+    proc_macro_deps = [
+        "//internal/catalog-macros:mast-internal-catalog-macros",
+    ],
+    deps = [
+        "//manager/core:mast-manager-core",
+        "//schema/export:mast-schema-export",
+        "@crates//:async-graphql",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "it",
+    size = "small",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # snapshots for the golden tests, plus mask_registry_totality.rs which reads
+    # lang/ast/src/lib.rs and schema/write/src/mask/registry.rs via
+    # workspace_root() at test runtime; mask_sdl_parity.rs reads the committed
+    # schema.graphql SDL at the workspace root.
+    data = glob(["tests/snapshots/**"]) + [
+        "//:schema.graphql",
+        "//lang/ast:src_files",
+    ] + glob(["src/**/*.rs"]),
+    deps = [
+        ":mast-schema-write",
+        "//lang/testutil:mast-lang-testutil",
+        "@crates//:proc-macro2",
+        "@crates//:quote",
+        "@crates//:syn",
+        "//manager/core:mast-manager-core",
+        "//schema/export:mast-schema-export",
+        "@crates//:async-graphql",
+        "@crates//:thiserror",
+    ],
+)

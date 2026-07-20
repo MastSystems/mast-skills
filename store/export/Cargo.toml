@@ -1,0 +1,14 @@
+[package]
+name = "mast-store-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-internal-catalog-core = { path = "../../internal/catalog-core" }
+mast-internal-graph-core = { path = "../../internal/graph-core" }
+mast-internal-utils = { path = "../../internal/utils", features = ["serde"] }
+mast-lang-ast = { path = "../../lang/ast" }
+mast-lint-export = { path = "../../lint/export" }
+serde = { workspace = true }

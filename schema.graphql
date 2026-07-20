@@ -1,0 +1,2193 @@
+"""
+One rule anchor mapping for graduation: the `[pending]` rule `ruleId` and the
+`symbols` (References/Targets entries) that anchor it. Mirrors the CLI
+`--anchor R<n>=symbol[,symbol]` flag.
+"""
+input AnchorInput {
+	ruleId: Int!
+	symbols: [String!]!
+}
+
+"""
+Mismatch detail returned when a CAS `base_fingerprint` does not match the
+spec's current content hash.
+"""
+type BaselineMismatch {
+	"""
+	The fingerprint the caller expected (from their last `spec read`).
+	"""
+	expected: String!
+	"""
+	The fingerprint the server found (the current content).
+	"""
+	found: String!
+}
+
+"""
+One operation in a `patchBatch` call: a selector identifying the target spec
+and a mask to apply.
+
+Multiple `BatchPersistOp`s are applied inside a single transact (all-or-
+nothing).  The end-state barrier is evaluated after ALL ops; individual
+intermediate states are not gated (presentation-layer R5, ADR-015 D7).
+"""
+input BatchPersistOp {
+	"""
+	Identifies the target spec (and optional CAS fingerprint).
+	"""
+	selector: SpecSelectorInput!
+	"""
+	The merge-mask to apply to the target spec.
+	"""
+	mask: PatchInput!
+}
+
+"""
+One structured boundary entry for a multiline-preserving direction-replace
+(`boundaryIn` / `boundaryOut`).
+
+Unlike a bare `[String!]` replace (which loses `BoundaryEntry.multiline`),
+this carries the `multiline` flag explicitly so pipe-block (`| body`) bodies
+round-trip byte-identically.  The direction is supplied by the field
+(`boundaryIn` ⇒ `In`, `boundaryOut` ⇒ `Out`), not by the entry.
+"""
+input BoundaryEntryInput {
+	"""
+	The boundary entry text (the body after the `in:` / `out:` marker, or the
+	pipe-block body when `multiline` is true).
+	"""
+	text: String!
+	"""
+	`true` when this entry was authored as a `| block` pipe body.  The
+	formatter consults this flag to re-emit the pipe markers verbatim so the
+	entry round-trips.  Defaults to `false` (single-line `in:`/`out:` form).
+	"""
+	multiline: Boolean! = false
+}
+
+"""
+The action to apply to a compliance block: certify a set of rules, or
+mark rules as pending.  Waive is intentionally NOT surfaced in the mask
+resolver (it requires a justification string — a future extension, P2+).
+
+Exposed as a GraphQL `Enum` so the wire encodes the action as a string.
+"""
+enum CertActionKind {
+	"""
+	Upgrade listed rule IDs to `certified` in the block.
+	"""
+	CERTIFY_RULES
+	"""
+	Move listed rule IDs to `pending` in the block.
+	
+	This is REJECTED if any of the listed IDs is already `certified` in the
+	existing block (forward-only ratchet).
+	"""
+	PENDING_RULES
+	"""
+	Replace the entire block with `MspecCert::All` (certified: yes shorthand).
+	"""
+	CERTIFY_ALL
+}
+
+type Cite {
+	citingSpec: SpecIdGql!
+	citingRule: Int!
+	targetSpec: SpecIdGql!
+	targetRule: Int!
+	"""
+	The cite target's kind: `"rule"` for a `spec.R<n>` rule citation,
+	`"invariant"` for a `spec.I<n>.name` rules-section invariant citation.
+	Read directly off the wrapped [`CiteData::target_kind`] sum (I10:
+	scalar accessor over a field already on the wrapped data record — no
+	new catalog entry). Drives the `describe inbound` / `describe cites`
+	`to`-label split the CLI oracle (`CitePairRecord::from_cite`) performs.
+	"""
+	targetKind: String!
+	"""
+	The dotted `.name` handle for an invariant cite (`spec.I<n>.name`).
+	Genuinely optional: `None` for a rule cite (no name component), and the
+	CLI renders `R<n>` vs `I<n>.name` off this absence per I3
+	`resolver_completeness`.
+	"""
+	targetName: String
+	pos: SourcePos!
+}
+
+input CitedByDefineInput {
+	name: String!
+}
+
+"""
+Wire input for one compliance block mutation.
+
+`constitution` names the constitution spec ID; `kind` is the action to
+perform; `rule_ids` is the list of rule IDs the action targets (ignored for
+`CertifyAll`).  The resolver upserts into `sf.compliance` (creates if absent).
+"""
+input ComplianceWire {
+	"""
+	Constitution spec ID (e.g. `"gov-constitution"`).
+	"""
+	constitution: String!
+	"""
+	The kind of compliance action.
+	"""
+	kind: CertActionKind!
+	"""
+	Rule IDs targeted by the action (ignored when `kind` is `CertifyAll`).
+	"""
+	ruleIds: [Int!]! = []
+}
+
+type Component {
+	id: ComponentId!
+	domain: DomainId!
+	name: String!
+	ports: [String!]!
+	filePath: String!
+	"""
+	Component kind keyword from the component header (e.g., `component`,
+	`service`, `database`). Defaults to `"component"` when no specific
+	kind keyword is used (march-typing R6 component_kind_field).
+	"""
+	componentKind: String!
+	"""
+	Optional `extends:` clause on the component header. `None` when
+	the component does not extend another.
+	"""
+	extends: String
+	"""
+	Sorted list of `expose:` values declared on the component.
+	"""
+	exposes: [String!]!
+	outboundConnections: [Component!]!
+	inboundConnections: [Component!]!
+	edgeTypes: [EdgeType!]!
+	attachedFromSpecs: [Spec!]!
+	connected(args: TraversalArgs!): [ComponentId!]!
+}
+
+"""
+One wire entry targeting the `components` keyed-leaf collection on a `.march` file.
+
+The `(componentText, delete)` quadrant table mirrors `RuleEntryInput`.
+The key is `id` (the component name string, e.g. `"Auth"`).
+"""
+input ComponentEntryInput {
+	"""
+	The component name (the key, e.g. `"Auth"`).
+	"""
+	id: String!
+	"""
+	Full component declaration text to parse and upsert.  Must contain
+	exactly one component declaration in a `Components` block.
+	"""
+	componentText: String
+	"""
+	When `true`, remove the component from the spec (tombstone).  Mutually
+	exclusive with `component_text` — supplying both is a gate error.
+	"""
+	delete: Boolean! = false
+}
+
+scalar ComponentId
+
+input ComponentInput {
+	domain: DomainId!
+	name: String!
+}
+
+type ComponentType {
+	name: String!
+	filePath: String!
+	description: String
+}
+
+"""
+One wire entry targeting the `component_types` keyed-leaf collection on a `.mtypes` file.
+
+The `(componentTypeText, delete)` quadrant table mirrors `RuleEntryInput`.
+The key is `name` (the component-type name string).
+"""
+input ComponentTypeEntryInput {
+	"""
+	The component-type name (the key, e.g. `"service"`).
+	"""
+	name: String!
+	"""
+	Full component-type declaration text to parse and upsert.  Must contain
+	exactly one component-type declaration in a `ComponentTypes` block.
+	"""
+	componentTypeText: String
+	"""
+	Tombstone flag.
+	"""
+	delete: Boolean! = false
+}
+
+type Connection {
+	id: String!
+	domain: DomainId!
+	fromComponent: ComponentId!
+	toComponent: ComponentId!
+	edgeType: String
+	filePath: String!
+	"""
+	Zero-or-more `!<kind>[(status)]` edge-debt annotations on this
+	connection, projected from [`ConnectionData::debt`] (mast/3 PR4d).
+	Empty for edges carrying no debt marker — the non-null list shape
+	(`[EdgeDebt!]!`) keeps clean edges as `[]` rather than `null`.
+	"""
+	debt: [EdgeDebt!]!
+	"""
+	Whether this connection carried a `reason:` continuation line.
+	Projected from [`ConnectionData::has_reason`].
+	"""
+	hasReason: Boolean!
+}
+
+"""
+A spec with `kind: constitution` in the corpus. Projected from
+`Corpus::constitutions`. The `tiers` list is populated via
+`Corpus::tier_names_for` + `Corpus::tier_rule_set` so callers do not need
+a separate tiers query.
+"""
+type Constitution {
+	"""
+	The spec ID of this constitution (e.g. `"gov-constitution"`).
+	"""
+	id: String!
+	"""
+	Title of the constitution spec.
+	"""
+	title: String!
+	"""
+	Version of the constitution spec.
+	"""
+	version: Int!
+	"""
+	Lifecycle status string (e.g. `"active"`, `"pending"`). Matches the
+	`Lifecycle::as_str()` value used elsewhere in the schema.
+	"""
+	status: String!
+	"""
+	Tier entries in document order, as declared in the `Tiers` block.
+	Empty when the constitution has no `Tiers` block.
+	"""
+	tiers: [ConstitutionTier!]!
+	"""
+	Number of governed specs certified for this constitution.
+	"""
+	certifiedCount: Int!
+	"""
+	Number of governed specs pending for this constitution.
+	"""
+	pendingCount: Int!
+	"""
+	Number of governed specs unclaimed (no compliance declaration).
+	"""
+	unclaimedCount: Int!
+	"""
+	Total number of governed specs for this constitution.
+	"""
+	governedCount: Int!
+	"""
+	Per-domain compliance table over the domains enforcing this
+	constitution, in lex domain-id order. Projected from the
+	`ConstitutionEnforcingDomains` catalog entry. Backs the
+	`mast describe constitution` compliance table (ADR-009 Lane U / US-C).
+	"""
+	enforcingDomains: [DomainComplianceEntry!]!
+	"""
+	Count of domains in the corpus that do NOT enforce this constitution
+	(`total_domains - enforcing_domains.len()`). Backs the
+	`Unenforced domains:` line of `describe constitution`.
+	"""
+	unenforcedDomains: Int!
+}
+
+"""
+A single named tier in a constitution's `Tiers` block, with the count of
+rules the tier resolves to. Projected from `Corpus::tier_names_for` and
+`Corpus::tier_rule_set`.
+"""
+type ConstitutionTier {
+	"""
+	Tier name as declared in the `Tiers` block (e.g. `"baseline"`,
+	`"extended"`).
+	"""
+	name: String!
+	"""
+	Number of rule IDs resolved for this tier. Additive syntax
+	(`baseline + R13`) and wildcards (`R*`) are resolved at corpus ingest
+	time, so this count reflects the fully expanded set. Equal to
+	`rules.len()`.
+	"""
+	ruleCount: Int!
+	"""
+	Zero-based position of this tier within the constitution's `Tiers`
+	block, in document order. Backs the `describe constitution` tier total
+	order (gov-constitution). Non-null: every tier has a definite position.
+	"""
+	position: Int!
+	"""
+	The fully-resolved, sorted rule-id set for this tier (the same set
+	`Corpus::tier_rule_set` returns, of which `rule_count` is the
+	cardinality). Non-null list; empty for a tier that resolves to no
+	rules.
+	"""
+	rules: [Int!]!
+}
+
+"""
+Input for `createSpec` — scaffold a new spec from header arguments.
+"""
+input CreateSpecInput {
+	"""
+	The spec ID for the new spec.
+	"""
+	specId: String!
+	"""
+	The spec title.
+	"""
+	title: String!
+	"""
+	Optional lifecycle status (defaults to "pending").
+	"""
+	status: String
+	"""
+	Optional spec kind (defaults to "mspec"). One of: mspec, march, mtypes.
+	"""
+	kind: String
+}
+
+type Define {
+	specId: SpecIdGql!
+	key: String!
+	value: String!
+	"""
+	Source position of the Define entry. `None` only when the underlying
+	`Pos` is the default zero-valued position — this happens when the
+	entry was synthesized by the loader rather than read from a file,
+	matching the documented absence semantics under
+	`invariant.resolver_completeness`.
+	"""
+	pos: SourcePos
+}
+
+"""
+One wire entry targeting the `defines` keyed-leaf collection.
+
+Same `(text, delete)` quadrant semantics as `RuleEntryInput`, keyed by name.
+"""
+input DefineEntryInput {
+	"""
+	The define key name (e.g. `"my_term"`).
+	"""
+	name: String!
+	"""
+	The define value text.  When present, upserts the define.
+	"""
+	value: String
+	"""
+	Tombstone flag.
+	"""
+	delete: Boolean! = false
+}
+
+"""
+Input for `deleteSpec` — remove a spec by ID.
+"""
+input DeleteSpecInput {
+	"""
+	The spec ID to delete.
+	"""
+	specId: String!
+}
+
+type Dep {
+	importer: SpecIdGql!
+	imported: SpecIdGql!
+	minVersion: Int!
+}
+
+"""
+GraphQL projection of [`mast_store::catalog::TraversalDirection`] per
+`projection-schema` v4 R9 `traversal_args_input`. `Out` is the default
+walk direction (outbound from the seed); `In` walks inbound. The two
+variants line up 1:1 with `mast-internal-graph-core::Direction` but
+are projected through a separate `mast-store` enum so the `mast-store`
+public surface stays free of `async-graphql`'s `Enum` derive.
+"""
+enum Direction {
+	IN
+	OUT
+}
+
+type Domain {
+	id: DomainId!
+	title: String!
+	status: Lifecycle!
+	version: Int!
+	filePath: String!
+	"""
+	Count of components declared in the domain's `.march` file.
+	Sourced from [`DomainData::component_count`].
+	"""
+	componentCount: Int!
+	"""
+	Count of `edge <id>: ...` connections declared in the domain's
+	`.march` file. Sourced from [`DomainData::edge_count`].
+	"""
+	edgeCount: Int!
+	"""
+	Canonical formatted source text for the `.march` file backing this
+	domain. Sourced from [`DomainData::formatted`], pre-rendered at
+	corpus ingest time via `mast_lang_format::format(&Ast::March(...))`.
+	Symmetric with `Spec.formatted` — same data-layer-only contract.
+	"""
+	formatted: String!
+	components: [Component!]!
+	imports: [DomainId!]!
+	importers: [DomainId!]!
+}
+
+"""
+One row of a constitution's enforcing-domains compliance table, projected
+from the [`mast_store::catalog::ConstitutionEnforcingDomains`] catalog entry.
+Backs `Constitution.enforcingDomains` and the `mast describe constitution`
+compliance table (ADR-009 Lane U / US-C).
+"""
+type DomainComplianceEntry {
+	"""
+	The enforcing domain's spec ID.
+	"""
+	domain: String!
+	"""
+	The tier name this domain enforces against.
+	"""
+	tier: String!
+	"""
+	`{certified}/{total}` cell — the count of tier rules this domain has
+	certified over the tier's total rule count.
+	"""
+	certified: String!
+	"""
+	Count of tier rules neither certified nor waived.
+	"""
+	pending: Int!
+	"""
+	Count of tier rules waived.
+	"""
+	waived: Int!
+	"""
+	Precomputed compliance status label (`CERTIFIED` /
+	`CERTIFIED WITH WAIVERS` / `CERTIFYING (n%)`).
+	"""
+	status: String!
+}
+
+"""
+Compliance summary for all specs governed by a constitution. Projected from
+`Corpus::governed_specs_for`. Each count reflects the number of governed
+specs whose highest-priority compliance declaration matches that variant:
+
+* `certified_count` — specs that certify via a mast/3 `Compliance <id>`
+block OR a legacy `certify-<id>:` header.
+* `pending_count` — specs with `pending-<id>:` but no certification.
+* `waived_count` — specs with `waive-<id>:` but no certify or pending.
+* `unclaimed_count` — governed specs with none of the above declarations.
+"""
+type DomainGovernance {
+	"""
+	The constitution spec ID this summary is scoped to.
+	"""
+	constitutionId: String!
+	"""
+	Number of governed specs that have declared full certification (a
+	mast/3 `Compliance <id>` block or a legacy `certify-<id>:` header).
+	"""
+	certifiedCount: Int!
+	"""
+	Number of governed specs that have a `pending-<id>:` declaration.
+	"""
+	pendingCount: Int!
+	"""
+	Number of governed specs that have a `waive-<id>:` declaration.
+	"""
+	waivedCount: Int!
+	"""
+	Number of governed specs with no compliance declaration for this
+	constitution.
+	"""
+	unclaimedCount: Int!
+}
+
+type DomainGovernanceDetail {
+	domainId: String!
+	marchFile: String!
+	roots: [String!]!
+	enforcements: [EnforcementEntry!]!
+	unenforcedActiveConstitutions: [String!]!
+	governedSpecCount: Int!
+}
+
+scalar DomainId
+
+input DomainInput {
+	id: DomainId!
+}
+
+"""
+One `!<kind>[(status)]` edge-debt annotation carried by a [`Connection`].
+Mirrors [`mast_internal_graph_core::ConnectionDebt`] one-for-one — `kind`
+and `status` are the canonical lowercase strings from the store record
+(mast/3 PR4d), surfaced here so the GraphQL waist reaches debt parity with
+`mast list connections --with-debt`.
+"""
+type EdgeDebt {
+	kind: String!
+	status: String!
+}
+
+"""
+One wire entry targeting the `edges` keyed-leaf collection on a `.march` file.
+
+The `(edgeText, delete)` quadrant table mirrors `RuleEntryInput`.
+The key is `id` (the edge identifier string).
+"""
+input EdgeEntryInput {
+	"""
+	The edge identifier (the key, e.g. `"auth-to-db"`).
+	"""
+	id: String!
+	"""
+	Full edge declaration text to parse and upsert.  Must contain exactly
+	one edge declaration in an `Edges` block.
+	"""
+	edgeText: String
+	"""
+	Tombstone flag.
+	"""
+	delete: Boolean! = false
+}
+
+"""
+GraphQL projection of [`mast_store::catalog::TraversalEdge`] per
+`projection-schema` v4 R9 `traversal_args_input`. The four variants
+(`DependsOn`, `Extends`, `Cites`, `Connects`) match the edge sets the
+`Corpus` traversal facets expose; `Connects` is admitted only on
+`Component.connected(args:)` per R9 `field_shape`.
+"""
+enum EdgeKind {
+	DEPENDS_ON
+	EXTENDS
+	CITES
+	CONNECTS
+	COMPOSES
+}
+
+type EdgeType {
+	name: String!
+	filePath: String!
+	"""
+	Flat key/value attribute list as declared in `arch.mtypes`. Surfaced
+	as a list of [`EdgeTypeAttr`] objects so async-graphql can derive a
+	stable wire shape without a JSON-scalar fallback.
+	"""
+	attrs: [EdgeTypeAttr!]!
+}
+
+"""
+One `(key, value)` pair of an [`EdgeType`]'s attribute list.
+"""
+type EdgeTypeAttr {
+	key: String!
+	value: String!
+}
+
+"""
+One wire entry targeting the `edge_types` keyed-leaf collection on a `.mtypes` file.
+
+The `(edgeTypeText, delete)` quadrant table mirrors `RuleEntryInput`.
+The key is `name` (the edge-type name string).
+"""
+input EdgeTypeEntryInput {
+	"""
+	The edge-type name (the key, e.g. `"HTTP"`).
+	"""
+	name: String!
+	"""
+	Full edge-type declaration text to parse and upsert.  Must contain
+	exactly one edge-type declaration in an `EdgeTypes` block.
+	"""
+	edgeTypeText: String
+	"""
+	Tombstone flag.
+	"""
+	delete: Boolean! = false
+}
+
+type EnforcementEntry {
+	constitutionId: String!
+	tierName: String!
+	certified: Int!
+	pending: Int!
+	waived: Int!
+	status: String!
+	"""
+	Sorted in-tier rule IDs certified for this enforcement. Backs the
+	`mast describe governance` text renderer's `Certified: R… (n/total)`
+	line so the daemon path reproduces the in-process bytes exactly.
+	"""
+	certifiedRules: [Int!]!
+	"""
+	Sorted in-tier rule IDs pending (neither certified nor waived).
+	"""
+	pendingRules: [Int!]!
+	"""
+	Sorted in-tier rule IDs waived.
+	"""
+	waivedRules: [Int!]!
+	"""
+	Total distinct rules in the enforced tier (the denominator on the
+	`Certified:` line).
+	"""
+	tierTotal: Int!
+}
+
+type Extends {
+	child: SpecIdGql!
+	parent: SpecIdGql!
+}
+
+"""
+Shared filter input for the `listSpecs` / `listRules` / `listDefines`
+resolvers per `projection-schema` v4 R4 `permitted_filter_input` and
+R13 `facet_filter_entry`. Field set is exactly `status`, `file`,
+`filePrefix`, `name`, `namePrefix`, `kind` (all optional, all
+nullable on the wire); unsupported variants are silently ignored by
+the underlying catalog entry per the `unknown_id_safe` convention.
+
+Hand-written rather than macro-emitted because three resolvers share
+the same input type — the `register_catalog_entries!` macro emits a
+fresh InputObject per `with_args(...)` invocation, which would
+collide on the second registration. Declaring the InputObject here
+once and referencing it from all three hand-written resolvers
+preserves the "one input type" invariant in R4 commentary.
+"""
+input FacetFilter {
+	status: Lifecycle
+	file: String
+	filePrefix: String
+	name: String
+	namePrefix: String
+	kind: String
+	"""
+	Per-spec restriction for entity kinds indexed by `spec_id`
+	(`listRules` / `listRefs` / `listTargets` / `listDeps` /
+	`listInvariants` / `listExtends` / `listCites`). Silently ignored
+	by `listSpecs`.
+	"""
+	spec: String
+	"""
+	Case-insensitive substring search across the entity's canonical
+	text fields. Silently ignored where no `search_*` corpus index
+	exists for the entity kind (today: `deps`, `extends`, `cites`).
+	"""
+	search: String
+}
+
+"""
+Wire encoding for a multiline-preserving boundary direction-replace
+(`boundaryIn` / `boundaryOut`).
+
+Unlike [`FieldUpdateStringList`] (which carries bare `[String!]` and loses
+`BoundaryEntry.multiline` on a list-replace), this wire carries a list of
+structured [`BoundaryEntryInput`] elements so pipe-block (`| body`) entries
+round-trip byte-identically on a whole-list replace.
+
+GraphQL shape:
+`input FieldUpdateBoundaryList { clear: Boolean! = false, set: [BoundaryEntryInput!] }`.
+"""
+input FieldUpdateBoundaryList {
+	"""
+	If `true`, the direction's entries should be cleared.
+	"""
+	clear: Boolean! = false
+	"""
+	The new structured entry list to set. Mutually exclusive with `clear: true`.
+	"""
+	set: [BoundaryEntryInput!]
+}
+
+"""
+Wire encoding for an optional/required `String` field.
+
+GraphQL shape: `input FieldUpdateString { clear: Boolean! = false, set: String }`.
+"""
+input FieldUpdateString {
+	"""
+	If `true`, the field should be cleared (set to absent/default).
+	"""
+	clear: Boolean! = false
+	"""
+	The new value to set. Mutually exclusive with `clear: true`.
+	"""
+	set: String
+}
+
+"""
+Wire encoding for an optional/required `u32` field (e.g. `version`).
+
+GraphQL shape: `input FieldUpdateU32 { clear: Boolean! = false, set: Int }`.
+"""
+input FieldUpdateU32 {
+	"""
+	If `true`, the field should be cleared.
+	"""
+	clear: Boolean! = false
+	"""
+	The new value to set. Mutually exclusive with `clear: true`.
+	"""
+	set: Int
+}
+
+"""
+Which of the three spec layers a `formatText` payload is (Card 1.1b),
+schema-local ADT.
+
+Mirrors the inspect-owned `mast_inspect::FormatKind` 1:1 but is declared
+here so the published wire contract owns the GraphQL enum and the schema
+never names a `mast-lang-ast` type (`build-topology`: schema-read reaches
+the lang layer only through inspect). Mapped to `mast_inspect::FormatKind`
+at the resolver boundary in [`QueryRootLintFormat::format_text`].
+"""
+enum FileKindGql {
+	"""
+	`.mspec` — L7 specifications.
+	"""
+	MSPEC
+	"""
+	`.march` — L6 architecture.
+	"""
+	MARCH
+	"""
+	`.mtypes` — project-global edge-type vocabulary.
+	"""
+	MTYPES
+}
+
+"""
+A single validation or write-barrier finding projected at the
+`MutationRoot` boundary.
+
+`GateError` from the mask layer projects into `Finding` here; linker
+findings from the post-write pipeline also flow through this type when
+available.  S6 seam (swarm-execution-guide §S6).
+"""
+type Finding {
+	"""
+	Machine-readable finding code (e.g. `"mask/empty-mask"`,
+	`"mask/clear-required"`, `"gate/baseline-mismatch"`).
+	"""
+	code: String!
+	"""
+	Finding severity.
+	"""
+	severity: Severity!
+	"""
+	Source line (1-based; 0 when not applicable).
+	"""
+	line: Int!
+	"""
+	Source column (1-based; 0 when not applicable).
+	"""
+	col: Int!
+	"""
+	Human-readable message.
+	"""
+	message: String!
+	"""
+	Optional entry-level context (e.g. the collection name for a
+	keyed-leaf gate error, or the field name for a scalar gate error).
+	"""
+	entry: String
+}
+
+type GovernanceForEnforcement {
+	constitutionId: String!
+	tierName: String!
+	ruleRange: String!
+}
+
+type GovernanceForResult {
+	file: String!
+	domain: String
+	marchFile: String
+	root: String
+	enforcedConstitutions: [GovernanceForEnforcement!]!
+}
+
+"""
+Preview of a spec after graduating its `[pending]` rule chips to
+`[active $anchor ...]`: the canonical re-formatted `.mspec` text and the
+list of rule IDs that were graduated.
+"""
+type GraduatePreview {
+	canonicalText: String!
+	graduatedIds: [Int!]!
+}
+
+"""
+One wire entry targeting the generic `headers` keyed-leaf collection on any
+file kind (`.mspec`, `.march`, `.mtypes`).
+
+The key is the extension-header `key` (must match `[a-z][a-z0-9-]*` and must
+not be a core header key — the same R27 rules `validate_header_set` enforces).
+
+The `(value, delete)` quadrant table:
+- `value: Some, delete: false` → upsert the header (set/replace its value).
+- `value: None, delete: true`  → remove the header (idempotent if absent).
+- `value: Some, delete: true`  → `GateError::Entry::DeleteWithBody`.
+- `value: None, delete: false` → `GateError::Entry::KeyOnly`.
+
+Empty / whitespace-only values are rejected (`HeaderValueEmpty`), matching the
+manager's BUGFIX-MSPEC write-gate guard.
+"""
+input HeaderFieldEntryInput {
+	"""
+	The extension-header key (e.g. `"owner"`, `"design"`).
+	"""
+	key: String!
+	"""
+	The header value to set.  When present (and `delete` is false), upserts
+	the header.  Rejected if empty or whitespace-only.
+	"""
+	value: String
+	"""
+	Tombstone flag — remove the header with `key`.
+	"""
+	delete: Boolean! = false
+}
+
+type Inbound {
+	"""
+	Spec IDs that import this spec one hop out.
+	"""
+	dependedOnBy: [SpecIdGql!]!
+	"""
+	Spec IDs whose `extends` header points at this spec one hop out.
+	"""
+	extendedBy: [SpecIdGql!]!
+	"""
+	Other specs that ALSO target the same anchor files as this spec,
+	keyed by file path.
+	"""
+	sharedTargets: [InboundFileGroup!]!
+	"""
+	Other specs that reference (but do not target) the same anchor files
+	as this spec, keyed by file path. Disjoint from `sharedTargets`.
+	"""
+	referencedBy: [InboundFileGroup!]!
+	"""
+	Citation edges whose `targetSpec` matches this spec.
+	"""
+	citedBy: [Cite!]!
+}
+
+"""
+One `(file_path, spec_ids)` pair from the `sharedTargets` or
+`referencedBy` groupings on [`Inbound`]. Surfaced as a list of objects
+rather than a JSON scalar map so async-graphql can derive a stable wire
+shape.
+"""
+type InboundFileGroup {
+	filePath: String!
+	specIds: [SpecIdGql!]!
+}
+
+type Invariant {
+	specId: SpecIdGql!
+	key: String!
+	value: String!
+	"""
+	mast/3 invariant number (the `1` in `Invariant I1.name`). `0` for a
+	legacy preamble `Invariants` block entry. Exposed so consumers can
+	address a specific invariant by `(invId, name)` per the
+	`describe cited-by <spec> I<n>.name` form (ADR-009 Lane U / US-C).
+	"""
+	invId: Int!
+	"""
+	mast/3 optional `.name` suffix (the `single-source` in `I1.single-source`).
+	`None` for the bare `I<n>` form and for legacy preamble entries.
+	"""
+	name: String
+	"""
+	mast/3 status chip (`[pending]`, `[active]`, ...). `Lifecycle::Unset` for
+	legacy preamble `Invariants` block entries (which carry no chip). Exposed
+	so the status/graduation projections (`describe status`, `list pending`)
+	can surface a `[pending]` invariant the same way they surface a
+	`[pending]` rule.
+	"""
+	status: Lifecycle!
+	"""
+	Source position of the Invariant entry. `None` only when the entry
+	was synthesized by the loader (e.g. a parser-recovery placeholder)
+	and so has no on-disk pos, per `invariant.resolver_completeness`.
+	"""
+	pos: SourcePos
+	"""
+	Every inbound citation edge whose target is this invariant
+	(`spec.I<n>.name`). Routes through the
+	[`mast_store::catalog::InvariantCitedBy`] catalog entry. Backs
+	`mast describe cited-by <spec> I<n>.name` (ADR-009 Lane U / US-C).
+	"""
+	citedBy: [Cite!]!
+}
+
+"""
+One wire entry targeting the `invariants` keyed-leaf collection.
+
+Same `(text, delete)` quadrant semantics as `RuleEntryInput`.
+"""
+input InvariantEntryInput {
+	"""
+	The invariant numeric part (`n` in `Invariant I<n>`).
+	"""
+	id: Int!
+	"""
+	The invariant body text to parse and upsert.  Must contain exactly one
+	`Invariants` block entry and nothing else.
+	"""
+	invariantText: String
+	"""
+	Tombstone flag.
+	"""
+	delete: Boolean! = false
+}
+
+"""
+GraphQL projection of `mast_lang_ast::Lifecycle`. Variant names are the
+PascalCase form of the spec/rule status header values.
+"""
+enum Lifecycle {
+	UNSET
+	DRAFT
+	PENDING
+	QUEUED
+	ACTIVE
+	AMENDED
+	RETIRED
+}
+
+"""
+Result of a `lintCheck` query: the full finding list plus pre-counted
+error/warning totals so callers (the CLI summary line, CI gates) need not
+re-scan the list to compute exit status.
+"""
+type LintCheckResult {
+	"""
+	Every per-file and linker finding, in `mast_lint::check` emit order.
+	"""
+	findings: [LintFinding!]!
+	"""
+	Count of `Error`-severity findings.
+	"""
+	errorCount: Int!
+	"""
+	Count of `Warning`-severity findings.
+	"""
+	warningCount: Int!
+}
+
+"""
+A single per-file or linker finding projected from [`mast_lint::Result`].
+
+`file` is set for per-file findings; `spec` for linker findings — the two
+are mutually exclusive on the source `Result` (`lint-per-file` `result_type`).
+`line` / `col` are 1-based source coordinates (0 when not applicable).
+
+**Card 1.1b — output-lossless projection.** `hint`, `example`, and `range`
+carry the remaining `mast_lint::Result` fields the CLI `lint check` renderer
+emits (`diagnostic-surface` R1): the `  hint:` line, the multi-line
+`  example:` block, and the precise source extent. With these present a
+caller can reconstruct the exact CLI rendering (code + message + hint +
+example + location) with no loss.
+"""
+type LintFinding {
+	"""
+	Machine-readable finding code (the `FindingCode` wire string).
+	"""
+	code: String!
+	"""
+	Finding severity.
+	"""
+	severity: LintSeverity!
+	"""
+	Human-readable message.
+	"""
+	message: String!
+	"""
+	Absolute path of the source `.mspec` file (per-file findings; empty for
+	linker findings).
+	"""
+	file: String!
+	"""
+	Spec ID of the erroring spec (linker findings; empty for per-file findings).
+	"""
+	spec: String!
+	"""
+	1-based source line (0 when not applicable).
+	"""
+	line: Int!
+	"""
+	1-based source column (0 when not applicable).
+	"""
+	col: Int!
+	"""
+	Short corrective text (`diagnostic-surface` R1 `hint_present`); `null`
+	when the source finding carries no hint. The CLI renders this as the
+	`  hint: <text>` line.
+	"""
+	hint: String
+	"""
+	A minimal correct (and optionally incorrect) form of the flagged
+	construct (`diagnostic-surface` R1 `example_present`); `null` when
+	absent. Interior newlines are preserved verbatim — the CLI renders each
+	line as a separate `  example: <line>` row.
+	"""
+	example: String
+	"""
+	Precise source extent (`diagnostic-surface` R1 `range`); `null` when the
+	source finding carries no span.
+	"""
+	range: LintRange
+}
+
+"""
+Source extent of a finding, projected from `mast_lint::Result::span`
+(Card 1.1b). `startLine` / `startCol` mirror the finding's `pos`; `endLine`
+/ `endCol` carry the closing position of the span when the validator
+supplied a real token extent. A point finding (zero-extent `Range::point`)
+reports `end == start`. All four coordinates are 1-based (0 when the source
+`pos` is not applicable).
+
+Kept as a sub-object (rather than four flat fields on [`LintFinding`]) so a
+projection can distinguish "no span recorded" (the field is `null`) from "a
+zero-extent point span" (`start == end`), matching the `Option<Range>`
+shape of the source `Result`.
+"""
+type LintRange {
+	"""
+	1-based start line.
+	"""
+	startLine: Int!
+	"""
+	1-based start column.
+	"""
+	startCol: Int!
+	"""
+	1-based end line.
+	"""
+	endLine: Int!
+	"""
+	1-based end column.
+	"""
+	endCol: Int!
+}
+
+"""
+Severity of a single lint finding, schema-local ADT.
+
+Intentionally NOT imported from `mast_lint_schema::Severity` — the schema
+is the published wire contract and must not invert the dep edge (lint
+consumes schema, not vice-versa). Mapped from `mast_lint::Severity` at the
+projection boundary in [`LintFinding::from_result`].
+"""
+enum LintSeverity {
+	"""
+	A blocking finding.
+	"""
+	ERROR
+	"""
+	An advisory finding.
+	"""
+	WARNING
+	"""
+	An informational finding.
+	"""
+	INFO
+}
+
+"""
+Merge mask for a `patchMarch` mutation on a `.march` file.
+
+Fields `components` and `edges` are keyed-leaf collections;
+every field carries `#[graphql(default)]` so omitting it is `Unchanged`.
+
+No §4.3 auto-flip: `.march` files have no `Pending`/`Active` lifecycle
+managed by the mask layer (the seam contract from P5-T3).
+"""
+input MarchPatchInput {
+	"""
+	Batch of component upserts / tombstones.
+	"""
+	components: [ComponentEntryInput!]! = []
+	"""
+	Batch of edge upserts / tombstones.
+	"""
+	edges: [EdgeEntryInput!]! = []
+	"""
+	Generic extension headers (arbitrary non-core keys) — set/remove per key.
+	"""
+	headers: [HeaderFieldEntryInput!]! = []
+}
+
+"""
+Merge mask for a `patchMtypes` mutation on a `.mtypes` file.
+
+Fields `edgeTypes` (SDL: `edgeTypes`) and `componentTypes` (SDL: `componentTypes`)
+are keyed-leaf collections.
+No §4.3 auto-flip.
+"""
+input MtypesPatchInput {
+	"""
+	Batch of edge-type upserts / tombstones.
+	"""
+	edgeTypes: [EdgeTypeEntryInput!]! = []
+	"""
+	Batch of component-type upserts / tombstones.
+	"""
+	componentTypes: [ComponentTypeEntryInput!]! = []
+	"""
+	Generic extension headers (arbitrary non-core keys) — set/remove per key.
+	"""
+	headers: [HeaderFieldEntryInput!]! = []
+}
+
+"""
+Output for all mutation operations.
+
+Per `presentation-layer` R4 `mutation_handler` + S6 seam
+(swarm-execution-guide §S6): the stable wire shape now carries
+typed `findings` (not a flat `[String]`), a `base_fingerprint` on
+every committed write for CAS chaining, a `formatted_preview` for
+dry-run mode, and a `baseline_mismatch` detail when a CAS check fails.
+
+The legacy `warnings: [String!]!` field is retained during the
+transition period so existing callers (serve resolvers for
+`write_spec`/`create_spec`/`delete_spec`) continue to work until P2-T14
+or a follow-up migration cleans them up.
+"""
+type MutationResult {
+	"""
+	Whether the mutation succeeded.
+	"""
+	success: Boolean!
+	"""
+	Human-readable message (error description on failure, confirmation on success).
+	"""
+	message: String
+	"""
+	Typed findings from the validation and write-barrier pipeline.
+	On success this may contain warnings; on failure it contains the
+	blocking error(s).
+	"""
+	findings: [Finding!]!
+	"""
+	Canonical formatted preview of the post-mutation spec text.
+	Populated on dry-run; `None` on committed writes.
+	"""
+	formattedPreview: String
+	"""
+	Content fingerprint of the spec AFTER the mutation (committed writes)
+	or of the current spec (dry-run / pre-mutation).
+	
+	Returned on EVERY committed write so the caller can chain CAS operations
+	without a second `spec read` round-trip (ADR-015 agent affordance).
+	"""
+	baseFingerprint: String
+	"""
+	Present when a CAS `base_fingerprint` check fails: carries the caller's
+	expected fingerprint and the server's current fingerprint so the caller
+	can decide whether to re-read and retry.
+	"""
+	baselineMismatch: BaselineMismatch
+	"""
+	Non-error findings as plain strings (legacy surface, kept during
+	transition).  New callers should prefer `findings`.
+	"""
+	warnings: [String!]!
+}
+
+type MutationRoot {
+	"""
+	Apply a typed merge-mask to a spec.
+	
+	The mask is a partial update: every field defaults to `Unchanged` when
+	omitted.  Fields with `{clear: true}` are cleared (optional fields) or
+	produce a gate error (required fields).  Fields with `{set: "..."}` are
+	replaced.
+	
+	An entirely-empty mask (all fields omitted) is rejected with a gate error.
+	
+	Per `presentation-layer` R4 `mutation_handler` + ADR-015 `merge_mask`.
+	"""
+	patchSpec(selector: SpecSelectorInput!, mask: PatchInput!, dryRun: Boolean! = false): MutationResult!
+	"""
+	Apply a batch of `(selector, mask)` patches inside ONE transact (all-or-nothing).
+	
+	Intermediate per-op states are NOT individually gated — the barrier check
+	runs ONCE on the end-state after all masks are applied.  This is the
+	intended mechanism for changes that are corpus-valid only as a group
+	(e.g. adding a ref to a term while simultaneously defining that term in
+	another spec).
+	
+	Per `presentation-layer` R5 and ADR-015 D7 `merge_mask`.
+	"""
+	patchBatch(ops: [BatchPersistOp!]!, dryRun: Boolean! = false, allowBreaking: Boolean! = false): MutationResult!
+	"""
+	Apply a typed merge-mask to a `.march` spec.
+	
+	The mask carries `components` and `edges` keyed-leaf collections.
+	An entirely-empty mask (all fields omitted) is rejected with a gate error.
+	
+	Per `presentation-layer` R4 `mutation_handler` + ADR-015 `merge_mask` (P5-T3).
+	"""
+	patchMarch(selector: SpecSelectorInput!, mask: MarchPatchInput!, dryRun: Boolean! = false): MutationResult!
+	"""
+	Apply a typed merge-mask to a `.mtypes` spec.
+	
+	The mask carries `edgeTypes` and `componentTypes` keyed-leaf collections.
+	An entirely-empty mask (all fields omitted) is rejected with a gate error.
+	
+	Per `presentation-layer` R4 `mutation_handler` + ADR-015 `merge_mask` (P5-T3).
+	"""
+	patchMtypes(selector: SpecSelectorInput!, mask: MtypesPatchInput!, dryRun: Boolean! = false): MutationResult!
+	"""
+	Write a spec by replacing its full content.
+	
+	The content is parsed, validated via per-file lint, formatted
+	canonically, and persisted via the write pipeline.
+	
+	Per `presentation-layer` R4 `mutation_handler`, R4
+	`mutations_through_manager`, and R4 `corpus_swap_immediate`.
+	
+	HARD-1: migrated from serve's local `MutationRoot` so both
+	transports share this one resolver (ADR-016 "one schema surface").
+	"""
+	writeSpec(input: WriteSpecInput!): MutationResult!
+	"""
+	Create a new spec scaffolded from header arguments.
+	
+	The scaffolded content is assembled by the write pipeline.
+	
+	Per `presentation-layer` R4 `mutation_handler` and
+	`corpus_swap_immediate`.
+	
+	HARD-1: migrated from serve's local `MutationRoot` so both
+	transports share this one resolver (ADR-016 "one schema surface").
+	"""
+	createSpec(input: CreateSpecInput!): MutationResult!
+	"""
+	Delete a spec by ID.
+	
+	The spec file is removed from disk and the corpus is rebuilt.
+	
+	Per `presentation-layer` R4 `mutation_handler` and
+	`corpus_swap_immediate`.
+	
+	HARD-1: migrated from serve's local `MutationRoot` so both
+	transports share this one resolver (ADR-016 "one schema surface").
+	"""
+	deleteSpec(input: DeleteSpecInput!): MutationResult!
+}
+
+"""
+The full merge mask for a `patchSpec` mutation.
+
+Every field carries `#[graphql(default)]` so omitting it is `Unchanged` (no
+effect on that field).  The S4 merge order — scalars → collections →
+boundaries → compliance — is fixed in `MaskApply::apply_all`.
+
+An all-default (entirely-omitted) `PatchInput` is rejected with
+`GateError::EmptyMask`.
+"""
+input PatchInput {
+	"""
+	Spec title (required field — `Clear` is a gate error).
+	"""
+	title: FieldUpdateString! = {clear: false, set: null}
+	"""
+	Spec lifecycle status (required field — `Clear` is a gate error).
+	
+	When omitted (`Unchanged`), the §4.3 auto-flip may promote the spec from
+	`Pending` to `Active` if no pending rules remain after the merge.
+	"""
+	status: FieldUpdateString! = {clear: false, set: null}
+	"""
+	Spec version (required u32 — `Clear` is a gate error).
+	"""
+	version: FieldUpdateU32! = {clear: false, set: null}
+	"""
+	`design:` extension header (optional — `Clear` removes it).
+	"""
+	design: FieldUpdateString! = {clear: false, set: null}
+	"""
+	`plan:` extension header (optional — `Clear` removes it).
+	"""
+	plan: FieldUpdateString! = {clear: false, set: null}
+	"""
+	Generic extension headers (arbitrary non-core keys) — set/remove per key.
+	"""
+	headers: [HeaderFieldEntryInput!]! = []
+	"""
+	Batch of rule upserts / tombstones.
+	"""
+	rules: [RuleEntryInput!]! = []
+	"""
+	Batch of invariant upserts / tombstones.
+	"""
+	invariants: [InvariantEntryInput!]! = []
+	"""
+	Batch of define upserts / tombstones.
+	"""
+	defines: [DefineEntryInput!]! = []
+	"""
+	Replace all `in:` boundary entries (direction-scoped replace-list).
+	"""
+	boundaryIn: FieldUpdateBoundaryList! = {clear: false, set: null}
+	"""
+	Replace all `out:` boundary entries (direction-scoped replace-list).
+	"""
+	boundaryOut: FieldUpdateBoundaryList! = {clear: false, set: null}
+	"""
+	Compliance block mutations (forward-only ratchet enforced by resolver).
+	"""
+	compliance: [ComplianceWire!]! = []
+}
+
+"""
+Enumeration of recognized code patterns in the corpus.
+
+Each variant corresponds to a structural or heuristic pattern detected
+in the spec dependency graph, cross-layer references, or naming conventions.
+"""
+enum PatternKindGql {
+	"""
+	Three-phase pipeline: Prepare → Process → Output specs in sequence.
+	"""
+	THREE_PHASE_PIPELINE
+	"""
+	Parent catalog: One parent spec with multiple child specs extending it.
+	"""
+	PARENT_CATALOG
+	"""
+	Extension chain: Linear sequence of specs extending each other.
+	"""
+	EXTENSION_CHAIN
+	"""
+	Fan-out hub: One spec with many dependent specs.
+	"""
+	FAN_OUT_HUB
+	"""
+	Spec trio: Three specs forming a densely connected subgraph.
+	"""
+	SPEC_TRIO
+	"""
+	Shared target conflict: Multiple specs targeting the same file.
+	"""
+	SHARED_TARGET_CONFLICT
+	"""
+	Co-citation cluster: Multiple specs citing the same rules.
+	"""
+	CO_CITATION_CLUSTER
+	"""
+	L6 reciprocal pair: Two components with edges in both directions.
+	"""
+	L6_RECIPROCAL_PAIR
+	"""
+	Skill and hook footprint: Specs defining plugin/hook surface.
+	"""
+	SKILL_AND_HOOK_FOOTPRINT
+	"""
+	Circular dependency: Specs with cyclic dependencies.
+	"""
+	CIRCULAR_DEPENDENCY
+	"""
+	Boundary breach: Cross-layer reference violating layer boundaries.
+	"""
+	BOUNDARY_BREACH
+	"""
+	Articulation point: Spec whose removal disconnects the dependency graph.
+	"""
+	ARTICULATION_POINT
+	"""
+	Target coverage gap: Specs with no file targets or references.
+	"""
+	TARGET_COVERAGE_GAP
+	"""
+	Component type gravity: Domain dominated by a single component type.
+	"""
+	COMPONENT_TYPE_GRAVITY
+	"""
+	Cross-domain fan-in: Component imported by 3+ other domains.
+	"""
+	CROSS_DOMAIN_FAN_IN
+	"""
+	Edge type monotony: Domain using only one edge type for all connections.
+	"""
+	EDGE_TYPE_MONOTONY
+	"""
+	L6 sink cluster: Domain with multiple leaf consumer components.
+	"""
+	L6_SINK_CLUSTER
+}
+
+"""
+A detected pattern in the corpus.
+
+Represents a structural or heuristic finding: the `kind` identifies the
+pattern type, `participants` lists the involved spec/component IDs,
+`summary` is a human-readable description, and `confidence` is a [0,1]
+score. The anti-pattern classification is an internal `inspect`-crate
+concern (`PatternKind::is_anti_pattern`) and is intentionally not projected
+here -- callers derive severity from the canonical tables, not this surface.
+"""
+type PatternMatch {
+	"""
+	The type of pattern detected.
+	"""
+	kind: PatternKindGql!
+	"""
+	Flat list of participating spec and component IDs.
+	"""
+	participants: [String!]!
+	"""
+	Human-readable summary of the pattern.
+	"""
+	summary: String!
+	"""
+	Confidence score in [0, 1] (1.0 = structural certainty, <1.0 = heuristic).
+	"""
+	confidence: Float!
+}
+
+type QueryRoot {
+	specs(args: SpecsInput): [Spec!]!
+	spec(args: SpecInput!): Spec
+	rule(args: RuleInput!): Rule
+	domain(args: DomainInput!): Domain
+	component(args: ComponentInput!): Component
+	citedByDefine(args: CitedByDefineInput!): [SpecIdGql!]!
+	rules: [Rule!]!
+	refs: [RefEntry!]!
+	targets: [TargetEntry!]!
+	deps: [Dep!]!
+	defines: [Define!]!
+	invariants: [Invariant!]!
+	extendsEdges: [Extends!]!
+	cites: [Cite!]!
+	domains: [Domain!]!
+	components: [Component!]!
+	connections: [Connection!]!
+	edgeTypes: [EdgeType!]!
+	componentTypes: [ComponentType!]!
+	xrayEdges: [XrayEdge!]!
+	"""
+	Depth-bounded graph walk seeded by a single spec. Per
+	`projection-schema` v5 R9 `field_shape`, the field accepts a
+	`spec: SpecIdGql!` seed argument plus a `TraversalArgs!` input
+	carrying the `edge`, `depth`, and `direction` knobs.
+	
+	Returns a `[String!]!` of opaque identifiers whose shape depends
+	on the `edge` argument:
+	* `DependsOn` / `Extends` → bare spec IDs (e.g. `"core"`).
+	* `Cites` → rule references in dotted `<spec>.R<n>` form.
+	* `Connects` → empty (L6 walks are bound to
+	[`crate::l6::Component`]`.connected`).
+	
+	Consumers parse each element by edge kind. This honest-string
+	shape is preferable to wrapping each value in `SpecIdGql(...)`,
+	which would mis-type the Cites edge.
+	"""
+	traverse(spec: SpecIdGql!, args: TraversalArgs!): [String!]!
+	"""
+	L7 spec list filtered by a [`FacetFilter`] selector. Routes
+	through the [`mast_store::catalog::ListSpecs`] catalog entry per
+	`projection-schema` v4 R13 `facet_filter_entry`. Field-level
+	filter semantics: `status` > `file` > `file_prefix` > unfiltered.
+	`name` / `name_prefix` / `kind` are silently ignored — they are
+	not meaningful for specs.
+	"""
+	listSpecs(filter: FacetFilter!): [Spec!]!
+	"""
+	Rule list filtered by a [`FacetFilter`] selector. Honors `status`
+	only; other fields are silently ignored. Routes through
+	[`mast_store::catalog::ListRules`] per R13 `facet_filter_entry`.
+	"""
+	listRules(filter: FacetFilter!): [Rule!]!
+	"""
+	Define list filtered by a [`FacetFilter`] selector. Honors `name`
+	only; other fields are silently ignored. Routes through
+	[`mast_store::catalog::ListDefines`] per R13 `facet_filter_entry`.
+	"""
+	listDefines(filter: FacetFilter!): [Define!]!
+	"""
+	Ref list filtered by a [`FacetFilter`] selector. Honors `spec`
+	and `search`; other fields are silently ignored. Routes through
+	[`mast_store::catalog::ListRefs`].
+	"""
+	listRefs(filter: FacetFilter!): [RefEntry!]!
+	"""
+	Target list filtered by a [`FacetFilter`] selector. Honors `spec`
+	and `search`. Routes through [`mast_store::catalog::ListTargets`].
+	"""
+	listTargets(filter: FacetFilter!): [TargetEntry!]!
+	"""
+	Dep list filtered by a [`FacetFilter`] selector. Honors `spec`
+	only. Routes through [`mast_store::catalog::ListDeps`].
+	"""
+	listDeps(filter: FacetFilter!): [Dep!]!
+	"""
+	Invariant list filtered by a [`FacetFilter`] selector. Honors
+	`spec` and `search`. Routes through
+	[`mast_store::catalog::ListInvariants`].
+	"""
+	listInvariants(filter: FacetFilter!): [Invariant!]!
+	"""
+	Extends-edge list filtered by a [`FacetFilter`] selector. Honors
+	`spec` only. Routes through [`mast_store::catalog::ListExtends`].
+	"""
+	listExtends(filter: FacetFilter!): [Extends!]!
+	"""
+	Cite list filtered by a [`FacetFilter`] selector. Honors `spec`
+	(matches `citing_spec`). Routes through
+	[`mast_store::catalog::ListCites`].
+	"""
+	listCites(filter: FacetFilter!): [Cite!]!
+	"""
+	Rules with pending status, sorted by `(spec_id, rule_id)`.
+	
+	Routes through `mast_inspect::catalog::PendingHydrated` per
+	`data-plane` v3 R22 `graphql_consumes_catalog_entry`. The hydrated
+	catalog entry returns `Vec<RuleRecord>` (the full per-rule record
+	re-hydrated from each `(spec_id, rule_id)` pending pair); this
+	resolver projects each `RuleRecord` into the GraphQL `Rule` wrapper
+	via `Rule::from`. All re-hydration logic now lives inside the
+	`PendingHydrated::read` body per `projection-schema` v4
+	`invariant.schema_is_derived_shell`; this resolver is a thin
+	`.into_iter().map(Into::into).collect()` pass-through that is the
+	same shape the `register_catalog_entries!` macro emits for any
+	`Vec<T>`-output entry.
+	"""
+	pendingRules: [Rule!]!
+	stats: Stats!
+	"""
+	Detected patterns in the corpus.
+	
+	Returns all patterns detected by the blueprint-patterns engine
+	per `blueprint-patterns` R1 `pattern_detection_entry`. Each pattern
+	is a structural or heuristic finding: extension chains, fan-out hubs,
+	circular dependencies, cross-layer breaches, etc.
+	
+	Routes through `mast_inspect::patterns::detect_all(corpus)` which
+	runs every detector and aggregates the results. Detectors are pure
+	functions — no side effects, no I/O.
+	"""
+	patterns: [PatternMatch!]!
+	"""
+	All constitution specs in the corpus, sorted by spec ID.
+	
+	A spec is a constitution when its `kind:` extension header carries
+	the value `"constitution"`. Each entry carries the spec ID, its
+	lifecycle status, and the tiers declared in its `Tiers` block (if any).
+	
+	Routes through `Corpus::constitutions` (via the
+	`mast_store::catalog::Constitutions` catalog entry) plus
+	`Corpus::tier_names_for` + `Corpus::tier_rule_set` per the governance
+	facet contract.
+	"""
+	constitutions: [Constitution!]!
+	"""
+	Compliance summary for all specs governed by the given constitution.
+	
+	A spec is "governed" by constitution `C` when it carries any of the
+	extension headers `certify-C:`, `pending-C:`, or `waive-C:`. The
+	returned [`DomainGovernance`] counts how many governed specs fall into
+	each compliance state.
+	
+	Returns `None` when no specs are governed by the given constitution ID
+	(either the constitution does not exist, or no spec references it).
+	
+	Routes through `Corpus::governed_specs_for` per the governance facet
+	contract.
+	"""
+	constitutionCompliance(constitutionId: String!): DomainGovernance
+	domainGovernanceDetail(domainId: String!): DomainGovernanceDetail
+	governanceFor(path: String!): GovernanceForResult!
+	"""
+	Deterministic inspector scope for a diff: every spec brought into
+	scope by the `files` changed under project `root`, sorted by spec ID.
+	
+	A spec is spec-touched when its own `.mspec` file is in the diff, and
+	target-touched when a changed file is one of its `Targets` anchors.
+	Spec-touched wins when both apply. Empty `files` yields an empty list.
+	
+	Routes through the [`mast_inspect::catalog::Scope`] catalog entry per
+	`data-plane` v3 R22 `canonical_lives_in_inspect`, so the in-process CLI
+	(`mast list scope`) and this resolver project byte-identical rows.
+	"""
+	scope(root: String!, files: [String!]!): [ScopeEntry!]!
+	"""
+	Preview graduating a spec's `[pending]` rule chips to `[active $anchor ...]`.
+	
+	`specId` selects the `.mspec` spec; `anchors` maps each `[pending]` rule's
+	`ruleId` to the symbol(s) (References/Targets entries) that anchor it.
+	Returns the canonical re-formatted spec text plus the graduated rule
+	IDs, or a field error (unknown/non-mspec spec, or an anchor-validation
+	failure) whose message mirrors the CLI's exact stderr.
+	
+	Requires the [`crate::GraduateContext`] (linked-spec AST map) in the
+	request context — injected only by the in-process executor. This is the
+	documented thin pass-through carve-out: graduation re-formats a mutated
+	`SpecFile` AST, which the pure-`Corpus` projection layer cannot reach.
+	"""
+	graduate(specId: SpecIdGql!, anchors: [AnchorInput!]!): GraduatePreview!
+	"""
+	Run the unified lint check (per-file validators + cross-spec linker)
+	over the project and return every finding.
+	
+	`root` selects the project root; when omitted it defaults to the
+	already-built corpus's root (`Corpus::root`) so the resolver never
+	re-derives the root or rebuilds the corpus. `scope`, when present,
+	restricts the per-file lint pass to those paths — the linker always
+	runs on the full root regardless (`lint-check` `check_entry`).
+	
+	Routes through [`mast_lint::check`]; the returned findings preserve the
+	validator/verifier emit order.
+	"""
+	lintCheck(root: String, scope: [String!]): LintCheckResult!
+	"""
+	Canonical formatted text of the spec identified by `specId`.
+	
+	Routes through `mast_inspect::format_spec_by_id`, which reads the live
+	`Spec<Linked>` AST from the already-injected [`crate::GraduateContext`]
+	(no disk reload) and re-formats it via `mast_lang_format`. Returns a
+	field error when the context is unavailable on this transport, or when
+	the spec id is unknown / not an `.mspec`.
+	"""
+	format(specId: String!): String!
+	"""
+	Canonical formatted text of a single `Rule R<ruleId>` block of the spec
+	identified by `specId`.
+	
+	Routes through `mast_inspect::format_rule_by_id` against the live AST in
+	[`crate::GraduateContext`] (no disk reload). Returns a field error when
+	the context is unavailable, the spec is unknown / not an `.mspec`, or no
+	rule with the given id exists.
+	"""
+	formatRule(specId: String!, ruleId: Int!): String!
+	"""
+	Canonical formatted text of arbitrary raw `text` of the given `kind`,
+	reflowed to `width` columns (Card 1.1b — stateless narrow-waist
+	`formatText`).
+	
+	Unlike [`Self::format`] / [`Self::format_rule`] (which serve `.mspec`
+	corpus members out of the live AST), this resolver is **stateless**: it
+	parses the supplied `text` from scratch, so it covers the CLI's `fmt` /
+	`lint fmt` / `lint ci` paths that must format arbitrary on-disk paths,
+	not-yet-persisted DRAFT ASTs, and all three file kinds (`.mspec`,
+	`.march`, `.mtypes`) at a configurable width. No corpus lookup and no
+	`GraduateContext` is required, and no filesystem read happens — the text
+	rides in as an argument.
+	
+	`width` is the line-width budget (the `mast.toml` `line_width` the CLI
+	applies). When omitted (or `0`) the formatter preserves existing line
+	breaks (no reflow), mirroring the bare `mast_lang_format::format` entry.
+	A negative width is a field error.
+	
+	Routes through `mast_inspect::format_text`, which mirrors the CLI's
+	`AsciiBuffer::parse` -> `parse_str` -> `format_with_width` pipeline, so
+	the output is byte-identical to what the CLI writes for the same input.
+	Returns a field error when the text is non-ASCII or does not parse
+	cleanly (the CLI refuses to format a file with parse errors).
+	"""
+	formatText(text: String!, kind: FileKindGql!, width: Int): String!
+	"""
+	Canonical formatted text of a single `Rule R<ruleId>` block parsed from
+	arbitrary raw `text` (Card F2 — stateless narrow-waist `formatRuleText`).
+	
+	Sibling of [`Self::format_rule`], which serves a corpus member out of the
+	live `Spec<Linked>` AST in [`crate::GraduateContext`]. This resolver is
+	**stateless**: it parses the supplied `text` from scratch, so it covers
+	the CLI's `spec read <id> R<n>` path, which formats a single rule from
+	already-formatted text rather than a corpus member. No corpus lookup and
+	no `GraduateContext` is required, and no filesystem read happens — the
+	text rides in as an argument.
+	
+	`kind` is accepted for symmetry with `formatText`; a single rule only
+	exists in an `.mspec`, so `.march` / `.mtypes` text yields a field error
+	(no such rule).
+	
+	Routes through `mast_inspect::format_rule_text`, which mirrors the CLI's
+	`AsciiBuffer::parse` -> `parse_str` -> `format_rule` pipeline, so the
+	output is byte-identical to what `mast_lang_format::format_rule` produces
+	for the same parsed input. Returns a field error when the text is
+	non-ASCII, does not parse cleanly, or carries no rule with the given id.
+	"""
+	formatRuleText(text: String!, ruleId: Int!, kind: FileKindGql!, width: Int): String!
+	"""
+	Canonical formatted `.mspec` text of a JSON-serialized
+	`mast_lang_ast::SpecFile` (Card F6 — stateless narrow-waist AST
+	formatting).
+	
+	Unlike [`Self::format_text`] (which parses raw source text) this resolver
+	deserializes a `SpecFile` AST that has NO source text — a synthesized
+	DRAFT AST (the CLI's `context import` markdown-import draft). The caller
+	serializes the `SpecFile` with `serde_json::to_string` and passes it as
+	`spec`; the resolver deserializes it and re-formats. The returned bytes
+	are byte-identical to the pre-routing direct
+	`mast_lang_format::format_spec(&sf)` call (F6-pre proved the
+	`Serialize`/`Deserialize` round-trip is format-stable).
+	
+	`format_spec` takes no width, so this resolver omits a `width` argument
+	and always formats at the formatter's intrinsic layout.
+	
+	Routes through `mast_inspect::format_spec_ast`, so the schema never names
+	a `mast-lang-format` / `mast-lang-ast` type (`build-topology`). Returns a
+	field error mirroring the `formatText` error style when the JSON does not
+	deserialize into a `SpecFile`.
+	"""
+	formatSpecAst(spec: String!): String!
+	"""
+	Canonical formatted text of a single `Rule R<ruleId>` block of a
+	JSON-serialized `mast_lang_ast::SpecFile` (Card F6 — sibling of
+	[`Self::format_spec_ast`]).
+	
+	The caller serializes a one-rule `SpecFile` (`SpecFile { rules: vec![rule],
+	.. }`) with `serde_json::to_string` and passes it as `spec`; the resolver
+	deserializes it and routes through
+	`mast_lang_format::format_rule(&Ast::Mspec(sf), RuleId::new(ruleId))`. The
+	returned bytes are byte-identical to the pre-routing direct
+	`mast_lang_format::format_rule` call (the bytes the CLI's `rule_to_text`
+	produced).
+	
+	Routes through `mast_inspect::format_rule_ast`, so the schema never names
+	a `mast-lang-format` / `mast-lang-ast` type (`build-topology`). Returns a
+	field error when the JSON does not deserialize or when no rule with the
+	given id exists.
+	"""
+	formatRuleAst(spec: String!, ruleId: Int!): String!
+}
+
+type RefEntry {
+	specId: SpecIdGql!
+	symbol: String!
+	filePath: String!
+	method: String
+	anchorKind: String!
+}
+
+type Rule {
+	specId: SpecIdGql!
+	ruleId: Int!
+	status: Lifecycle!
+	"""
+	Normative prefix shared by every constraint on this rule (`MUST`,
+	`MUST NOT`, `SHOULD`, `SHOULD NOT`, or `MAY`), sourced from
+	[`RuleData::normative_prefix`]. `None` when the rule has no
+	constraints carrying a normative prefix or when constraints disagree
+	on a prefix — `None` is meaningful (mixed-prefix rules exist in the
+	corpus) and is preserved across the wire per
+	`invariant.resolver_completeness`.
+	"""
+	normativePrefix: String
+	"""
+	Distinct normative prefixes used across this rule's constraints,
+	sourced from [`RuleData::normative_prefixes`] in canonical
+	longest-first order (`MUST NOT`, `MUST`, `SHOULD NOT`, `SHOULD`,
+	`MAY`). Empty list when no constraint carries a normative prefix.
+	
+	Renamed from `chips` in the Wave 2 chips-semantics carryforward:
+	`Rule.chips` is now reserved for lifecycle markers per
+	`lint-per-file-chips`. The pre-rename field name is preserved on
+	the wire as `normativePrefixes`.
+	"""
+	normativePrefixes: [String!]!
+	"""
+	Lifecycle chip(s) for this rule per `lint-per-file-chips` —
+	the bracket-form status marker(s) emitted on rule headers in
+	`.mspec` source. Each rule has a single status (one of `[pending]`,
+	`[active <anchor>]`, `[amended <anchor>]`, `[retired]`) so this
+	resolver always returns a one-element `Vec`.
+	
+	Current implementation emits just `[<status>]` because anchors
+	are not tracked on [`RuleData`] today — TODO: extend `RuleData`
+	with an `anchor: Option<String>` field (sourced from the
+	`[active <anchor>]` / `[amended <anchor>]` rule headers) and
+	thread it through to the projection here. The data plane
+	widening is deferred per the Wave 2 chips-carryforward; the
+	`[<status>]` form is the documented absence semantics until
+	the anchor surfaces in `mast-internal-graph-core::RuleData`.
+	"""
+	chips: [String!]!
+	"""
+	Count of constraints under this rule, sourced from
+	[`RuleData::constraint_count`]. Catalog-backed scalar surfaced on
+	`Rule` so CLI list paths can render `constraints=N` without a
+	second round-trip.
+	"""
+	constraintCount: Int!
+	cites: [Cite!]!
+	citedBy: [Cite!]!
+}
+
+"""
+One wire entry targeting the `rules` keyed-leaf collection.
+
+The `(rule_text, status, delete)` resolution order (highest precedence first):
+- `delete: true`        → tombstone (remove rule with `id`); mutually exclusive
+with `rule_text` (`GateError::Entry::DeleteWithBody`).
+- `rule_text: Some`     → parse + upsert rule.  If `status` is also `Some`, the
+status + anchors are applied on top of the upserted rule.
+- `status: Some`        → status-set on the EXISTING rule with `id` (mirrors
+`apply_rule_set_status`): sets `rule_status` + replaces `anchors`.  The
+active-requires-anchor invariant is enforced downstream by the lint write gate.
+- none of the above     → `GateError::Entry::KeyOnly`.
+
+The optional `mode` discriminator (Card B, Option 4) selects an
+existence-checked dispatch instead of the unconditional keyed resolution
+above.  Card C consumes it; until then the field is inert.
+
+| `mode`            | behavior                                                      |
+|-------------------|--------------------------------------------------------------|
+| `None` / `Upsert` | unconditional keyed upsert/tombstone (CURRENT behavior)       |
+| `Add`             | existence-checked insert — fail if rule `id` already exists   |
+| `Update`          | existence-checked replace — fail if rule `id` does not exist  |
+| `Remove`          | existence-checked tombstone — fail if rule `id` does not exist|
+
+`mode: None` is the default, so every existing caller (the agent-facing mask
+`rules` upsert and the `set-status` path) keeps its current semantics and is
+fully backward-compatible.
+"""
+input RuleEntryInput {
+	"""
+	The rule numeric id (the `9` in `Rule R9`).
+	"""
+	id: Int!
+	"""
+	The full rule body text to parse and upsert.  Must contain exactly one
+	`Rule R<n>` block and nothing else.
+	"""
+	ruleText: String
+	"""
+	Optional rule lifecycle status to set on the rule (`pending`, `active`,
+	`amended`, `retired`, …).  Reuses the shared `Lifecycle` vocabulary via
+	`Lifecycle::from_literal`.  When `Some` and `rule_text` is `None`, this is
+	a status-set op on the existing rule (mirrors `apply_rule_set_status`).
+	"""
+	status: String
+	"""
+	Anchors to attach to the rule when a `status` is set (e.g.
+	`$file=path#Symbol` design anchors).  Replaces the rule's existing anchor
+	list.  Ignored when `status` is `None`.  The active-requires-anchor
+	invariant is enforced downstream by the lint write gate.
+	"""
+	anchors: [String!]! = []
+	"""
+	When `true`, remove the rule from the spec (tombstone).  Mutually
+	exclusive with `rule_text` — supplying both is a gate error.
+	"""
+	delete: Boolean! = false
+	"""
+	Optional per-entry dispatch mode (Card B, Option 4).  `None` (the
+	default) means `Upsert` — the current unconditional keyed behavior — so
+	existing callers are unchanged.  `Add` / `Update` / `Remove` request the
+	existence-checked manager op instead.  See `RulePatchMode`.  Consumed by
+	Card C; inert until then.
+	"""
+	mode: RulePatchMode
+}
+
+input RuleInput {
+	spec: SpecIdGql!
+	ruleId: Int!
+}
+
+"""
+Per-entry dispatch mode for a `RuleEntryInput`.
+
+Option 4 (`docs/typed-patch-routing-design.md`) routes the imperative typed
+CLI rule ops (`rule add` / `update` / `remove`) through `patchSpec`'s
+`RuleEntryInput` by tagging each entry with a `mode`.  The mode tells the
+rule resolver (Card C) which existence-checked manager op to dispatch to,
+instead of the unconditional keyed upsert/tombstone.
+
+When a `RuleEntryInput` carries `mode: None`, the resolver treats it as
+`Upsert` — the CURRENT keyed-leaf behavior — so every existing caller (the
+agent-facing mask `rules` upsert and the `set-status` path) is unchanged and
+backward-compatible.  The field is unused until Card C wires the dispatch.
+
+Mode → behavior (resolved by Card C; documented here for the wire contract):
+- `Add`    → existence-checked insert; fails if a rule with `id` already
+exists.
+- `Update` → existence-checked replace; fails if no rule with `id` exists, or
+if the supplied body's id does not match.
+- `Remove` → existence-checked tombstone; fails if no rule with `id` exists.
+- `Upsert` → unconditional keyed upsert/tombstone (the current behavior; also
+the meaning of `mode: None`).
+"""
+enum RulePatchMode {
+	"""
+	Existence-checked insert (fails if the rule already exists).
+	"""
+	ADD
+	"""
+	Existence-checked replace (fails if the rule does not exist).
+	"""
+	UPDATE
+	"""
+	Existence-checked tombstone (fails if the rule does not exist).
+	"""
+	REMOVE
+	"""
+	Unconditional keyed upsert/tombstone — the current default behavior, and
+	the meaning of `mode: None`.
+	"""
+	UPSERT
+}
+
+"""
+One inspector-scope row: the spec brought into scope by a changed file,
+its `.mspec` path, and why it was matched.
+"""
+type ScopeEntry {
+	specId: SpecIdGql!
+	path: String!
+	reason: String!
+}
+
+"""
+GraphQL enum for finding severity.
+
+A schema-local ADT — intentionally NOT imported from `mast_lint_schema::Severity`
+to avoid inverting the dep edge (lint consumes schema, not vice-versa).
+Mapped at the projection boundary in `From<GateError> for Finding` and
+in the per-finding pipeline projection.
+"""
+enum Severity {
+	"""
+	The finding blocks the mutation (write gate error).
+	"""
+	ERROR
+	"""
+	The finding is advisory; the mutation may still succeed.
+	"""
+	WARNING
+	"""
+	Informational; no gating impact.
+	"""
+	INFO
+}
+
+"""
+Source position. Mirrors `mast_lang_ast::Pos`'s public surface as a
+schema object so resolvers can hand back the line / column tuple.
+"""
+type SourcePos {
+	line: Int!
+	column: Int!
+}
+
+type Spec {
+	id: SpecIdGql!
+	title: String!
+	status: Lifecycle!
+	"""
+	Archetype header value. Sourced from the `archetype:` extension
+	header surfaced on [`SpecData`]. The `archetype:` header is a
+	genuinely optional extension header — most specs in the corpus do
+	not carry it — so the resolver returns `Option<&str>` and the SDL
+	declares `archetype: String` (without `!`) per
+	`invariant.resolver_completeness`. `None` means the spec omits the
+	`archetype:` header entirely; this is the documented absence
+	semantics for an optional extension header that not every spec
+	uses.
+	"""
+	archetype: String
+	version: Int!
+	filePath: String!
+	"""
+	Count of `Rule R<n>` headers under this spec, sourced from
+	[`SpecData::rule_count`]. Catalog-backed scalar — surfaces on the
+	`Spec` object so CLI list paths can render `rules=N` without
+	issuing a second `rules { ... }` round-trip per row.
+	"""
+	ruleCount: Int!
+	"""
+	Count of `References` entries under this spec, sourced from
+	[`SpecData::ref_count`].
+	"""
+	refCount: Int!
+	"""
+	Count of `Targets` entries under this spec, sourced from
+	[`SpecData::target_count`].
+	"""
+	targetCount: Int!
+	"""
+	Canonical formatted source text for this spec. Sourced from
+	[`SpecData::formatted`], which the corpus pre-renders at ingest
+	time via `mast_lang_format::format_spec`. The CLI's
+	`mast spec read` consumes this field through the schema bridge,
+	honoring the strict invariant that querying never re-reads the
+	file or re-runs the formatter.
+	"""
+	formatted: String!
+	rules: [Rule!]!
+	refs: [RefEntry!]!
+	targets: [TargetEntry!]!
+	deps: [Dep!]!
+	defines: [Define!]!
+	invariants: [Invariant!]!
+	extends: [Extends!]!
+	importers: [SpecIdGql!]!
+	importees: [SpecIdGql!]!
+	citedBy: [Cite!]!
+	attachedComponents: [Component!]!
+	blockedBy: [Spec!]!
+	"""
+	Inbound-relationship aggregate per `projection-schema` v4 R13
+	`inbound_entry`. Routes through the
+	[`mast_inspect::catalog::Inbound`] catalog entry; the `Inbound`
+	GraphQL object below projects the five constituent fields
+	(`dependedOnBy`, `extendedBy`, `sharedTargets`, `referencedBy`,
+	`citedBy`) onto the wire.
+	"""
+	inbound: Inbound!
+}
+
+scalar SpecIdGql
+
+input SpecInput {
+	id: SpecIdGql!
+}
+
+"""
+Identifies the target spec and optionally pins the expected content hash for
+optimistic CAS (compare-and-swap).
+
+`spec_id` is the spec's identifier (filename without extension).
+`base_fingerprint`, when present, must match the spec's current content hash;
+mismatches are rejected with a `baseline_mismatch` error so concurrent edits
+don't silently overwrite each other.
+"""
+input SpecSelectorInput {
+	"""
+	The spec identifier (e.g. `"my-spec"`).
+	"""
+	specId: String!
+	"""
+	Optional CAS fingerprint.  When set, the mutation is rejected if the
+	spec's current fingerprint does not match (concurrent-edit protection).
+	"""
+	baseFingerprint: String
+}
+
+input SpecsInput {
+	spec: SpecIdGql
+	status: Lifecycle
+	file: String
+	filePrefix: String
+}
+
+type Stats {
+	specCount: Int!
+	ruleCount: Int!
+	refCount: Int!
+	targetCount: Int!
+	depCount: Int!
+	defCount: Int!
+	invCount: Int!
+	specsByStatus: [StatusCount!]!
+	rulesByStatus: [StatusCount!]!
+	governanceConstitutions: Int!
+	governanceGovernedSpecs: Int!
+	governanceGovernedSpecsRaw: Int!
+	governanceCertified: Int!
+	governancePending: Int!
+	governanceWaived: Int!
+}
+
+type StatusCount {
+	status: String!
+	count: Int!
+}
+
+type TargetEntry {
+	specId: SpecIdGql!
+	symbol: String!
+	filePath: String!
+	method: String
+	anchorKind: String!
+}
+
+input TraversalArgs {
+	edge: EdgeKind!
+	depth: Int
+	direction: Direction!
+}
+
+"""
+Input for `writeSpec` — full replacement of spec content.
+"""
+input WriteSpecInput {
+	"""
+	The spec ID to write.
+	"""
+	specId: String!
+	"""
+	The full replacement content (parsed, validated, and formatted by
+	the manager pipeline).
+	"""
+	content: String!
+	"""
+	Optional compare-and-swap fingerprint (FNV-1a 64-bit hex).
+	
+	When supplied, the write is rejected with a baseline-mismatch error
+	if the on-disk content does not match this fingerprint at write time.
+	Absent means last-writer-wins (the previous behaviour).
+	"""
+	baseFingerprint: String
+	"""
+	Run the cross-spec linker after the write and roll it back if the
+	corpus gains any error-severity finding. Mirrors `spec write --lint`.
+	Absent or `false` skips the post-write link check (last-writer-wins).
+	"""
+	link: Boolean
+}
+
+"""
+One aggregated edge in the X-Ray graph. Fields are `String` to
+accommodate both L7 spec IDs and L6 component IDs on either endpoint.
+"""
+type XrayEdge {
+	from: String!
+	to: String!
+	kind: String!
+}
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+schema {
+	query: QueryRoot
+	mutation: MutationRoot
+}

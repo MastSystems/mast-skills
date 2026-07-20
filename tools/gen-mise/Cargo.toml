@@ -1,0 +1,24 @@
+[package]
+name = "mast-tools-gen-mise"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen-mise"
+path = "src/main.rs"
+
+[[test]]
+name = "it"
+path = "tests/it.rs"
+
+# No first-party (path) dependencies: a toolchain-version generator must have
+# no workspace-internal edges of its own. Third-party deps only.
+[dependencies]
+serde_json = { workspace = true }
+thiserror = { workspace = true }

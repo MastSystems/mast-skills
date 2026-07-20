@@ -1,0 +1,20 @@
+spec: grammar
+title: L6 architecture for the grammar crate: the canonical EBNF surface contract embedded as a string constant
+status: pending
+version: 1
+roots: grammar/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library Grammar
+  port: EBNF
+  expose: EBNF
+
+harness LineCapTest
+  port: grammar_line_count_under_200
+  port: grammar_has_cites_clause_productions
+
+Edges
+  edge e1: LineCapTest -[Reads]-> Grammar @file=grammar/tests/line_cap.rs#mast_grammar::EBNF

@@ -1,0 +1,33 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lang-lexer",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lang_lexer",
+    edition = "2021",
+    visibility = ["//:lang_lexer_consumers"],
+    deps = [
+        "//lang/ast:mast-lang-ast",
+        "//lang/token:mast-lang-token",
+    ],
+)
+
+rust_test(
+    name = "mast-lang-lexer_test",
+    crate = ":mast-lang-lexer",
+)
+
+rust_test(
+    name = "lexer",
+    srcs = ["tests/lexer.rs"],
+    compile_data = ["//lang/testutil:testdata"],
+    edition = "2021",
+    deps = [
+        ":mast-lang-lexer",
+        "//lang/ast:mast-lang-ast",
+        "//lang/token:mast-lang-token",
+        "@crates//:rstest",
+    ],
+)

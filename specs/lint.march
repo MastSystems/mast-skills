@@ -1,0 +1,98 @@
+spec: lint
+title: L6 architecture for the lint crate: per-file validators, three-phase linker, and unified Check entry
+status: pending
+version: 1
+roots: lint/
+
+uses { component:Ast, component:Parser } from lang
+uses { component:MastTomlLoader } from config
+uses { component:Discover } from index
+uses { component:Utils } from internal
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library Schema
+  port: Severity
+  port: Schema
+  port: FieldDef
+  port: SchemaCode
+  expose: Severity
+  expose: SchemaCode
+
+validator PerFileLint
+  port: lint
+  port: lint_with_schema
+  port: Validator
+  port: CORE_VALIDATORS
+  port: Result
+  expose: lint
+  expose: Result
+
+library DepGraph
+  port: build_dep_graph
+  port: topo_sort
+  expose: build_dep_graph
+  expose: topo_sort
+
+coordinator Linker
+  port: link
+  port: link_pure
+  port: link_pure_all
+  port: collect_from_ast
+  port: resolve_spec
+  port: SpecGraph
+  port: LinkError
+  expose: link
+  expose: SpecGraph
+  expose: LinkError
+
+validator LinkerVerify
+  port: verify_graph
+  port: LINK_VERIFIERS
+  port: LinkVerifier
+  port: VerifyCtx
+  port: build_file_index
+  expose: verify_graph
+
+validator Cite
+  port: verify_cite_checks
+  expose: verify_cite_checks
+
+facade Check
+  port: check
+  port: load
+  port: load_io
+  port: load_with_schema
+  expose: check
+  expose: load
+
+library Export
+  port: SpecGraph
+  port: shared_types
+
+Edges
+  edge e1: PerFileLint -[Imports]-> Schema @file=lint/src/lib.rs#schema::Schema
+  edge e2: Linker -[Imports]-> Schema @file=lint/src/lib.rs#link_with_schema
+  edge e3: Linker -[Imports]-> DepGraph @file=lint/src/lib.rs#build_dep_graph
+  edge e4: Linker -[Imports]-> PerFileLint @file=lint/src/lib.rs#collect_from_ast
+  edge e5: LinkerVerify -[Imports]-> Linker @file=lint/src/lib.rs#VerifyCtx
+  edge e6: LinkerVerify -[Imports]-> Schema @file=lint/src/lib.rs#schema::Severity
+  edge e7: Cite -[Imports]-> Linker @file=lint/src/lib.rs#verify_cite_checks
+  edge e8: Check -[Imports]-> PerFileLint @file=lint/src/lib.rs#lint_with_schema_for_path
+  edge e9: Check -[Imports]-> Linker @file=lint/src/lib.rs#link_pure_all
+  edge e10: Check -[Imports]-> LinkerVerify @file=lint/src/lib.rs#verify_graph
+  edge e11: Check -[Imports]-> Cite @file=lint/src/lib.rs#verify_cite_checks
+  edge e12: Check -[Imports]-> Schema @file=lint/src/lib.rs#mast_lint_schema
+  edge e13: PerFileLint -[Imports]-> Ast @file=lint/src/lib.rs#mast_lang_ast::SpecFile
+  edge e14: Linker -[Imports]-> Ast @file=lint/src/lib.rs#DefineEntry
+  edge e15: LinkerVerify -[Imports]-> Ast @file=lint/src/lib.rs#mast_lang_ast::file_ref_path
+  edge e16: Cite -[Imports]-> Ast @file=lint/src/cite.rs#mast_lang_ast::Rule
+  edge e17: Check -[Imports]-> Parser @file=lint/src/lib.rs#mast_lang_parser::parse
+  edge e18: Check -[Imports]-> MastTomlLoader @file=lint/src/lib.rs#mast_config::load
+  edge e19: Check -[Imports]-> Discover @file=lint/src/lib.rs#mast_index::discover
+  edge e20: Linker -[Imports]-> MastTomlLoader @file=lint/src/lib.rs#link_with_schema
+  edge e21: Cite -[Imports]-> MastTomlLoader @file=lint/src/cite.rs#mast_config::Config
+  edge e22: Cite -[Imports]-> Utils @file=lint/src/cite.rs#mast_internal_utils::fs::atomic_write
+  edge e23: Check -[Imports]-> Export @file=lint/src/lib.rs#mast_lint_export

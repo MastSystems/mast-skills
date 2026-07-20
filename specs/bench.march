@@ -1,0 +1,30 @@
+spec: bench
+title: L6 architecture for the bench domain: wall-time perf-floor harness and sampling loop that exercise mast lint check against the specs corpus
+status: pending
+version: 1
+roots: bench/
+
+uses { component:Cmd, component:Lint } from cli
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+harness PerfFloor
+  port: perf_floor_lint_check
+  port: median_ms
+  port: time_once
+  port: find_rust_binary
+  port: repo_root
+  port: PERF_FLOOR_MS
+  port: RUNS
+  expose: perf_floor_lint_check
+
+harness LintLoop
+  port: main
+  port: iterations
+  expose: lint_loop
+
+Edges
+  edge e1: PerfFloor -[Triggers]-> Cmd @file=bench/tests/perf_test.rs#perf_floor_lint_check
+  edge e2: LintLoop -[Triggers]-> Lint @file=bench/examples/lint_loop.rs#mast_lint

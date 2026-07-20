@@ -1,0 +1,157 @@
+{
+  "domains": [
+    {
+      "componentCount": 1,
+      "edgeCount": 1,
+      "filePath": "specs/config.march",
+      "id": "config",
+      "status": "PENDING",
+      "title": "L6 architecture for the config crate: mast.toml loader with ancestor walk",
+      "version": 1
+    },
+    {
+      "componentCount": 12,
+      "edgeCount": 24,
+      "filePath": "specs/inspector.march",
+      "id": "inspector",
+      "status": "PENDING",
+      "title": "L6 architecture for the mast-inspector process domain: GitHub Actions spec compliance certification agent with anchor writing, chip transitions, and fork PR degradation",
+      "version": 1
+    },
+    {
+      "componentCount": 18,
+      "edgeCount": 51,
+      "filePath": "specs/cli.march",
+      "id": "cli",
+      "status": "PENDING",
+      "title": "L6 architecture for the cli crate: clap derive command tree dispatching thirteen top-level verbs to per-subcommand runner bodies",
+      "version": 1
+    },
+    {
+      "componentCount": 2,
+      "edgeCount": 1,
+      "filePath": "specs/grammar.march",
+      "id": "grammar",
+      "status": "PENDING",
+      "title": "L6 architecture for the grammar crate: the canonical EBNF surface contract embedded as a string constant",
+      "version": 1
+    },
+    {
+      "componentCount": 2,
+      "edgeCount": 1,
+      "filePath": "specs/persist.march",
+      "id": "persist",
+      "status": "PENDING",
+      "title": "Persistence layer: redb-backed snapshot storage, transactional CorpusRepo, and live CorpusHandle",
+      "version": 1
+    },
+    {
+      "componentCount": 2,
+      "edgeCount": 11,
+      "filePath": "specs/store.march",
+      "id": "store",
+      "status": "PENDING",
+      "title": "Data plane: zero-dependency in-memory Corpus with named facet methods and typed catalog projections over the corpus graph",
+      "version": 1
+    },
+    {
+      "componentCount": 2,
+      "edgeCount": 2,
+      "filePath": "specs/bench.march",
+      "id": "bench",
+      "status": "PENDING",
+      "title": "L6 architecture for the bench domain: wall-time perf-floor harness and sampling loop that exercise mast lint check against the specs corpus",
+      "version": 1
+    },
+    {
+      "componentCount": 2,
+      "edgeCount": 5,
+      "filePath": "specs/manager.march",
+      "id": "manager",
+      "status": "PENDING",
+      "title": "L6 architecture for the manager crate: access-controlled Repository, Manager trait, and the apply validation pipeline",
+      "version": 1
+    },
+    {
+      "componentCount": 3,
+      "edgeCount": 2,
+      "filePath": "specs/index.march",
+      "id": "index",
+      "status": "PENDING",
+      "title": "L6 architecture for the index crate: recursive spec-file discovery, ignore matching, and first-line signature check",
+      "version": 1
+    },
+    {
+      "componentCount": 4,
+      "edgeCount": 7,
+      "filePath": "specs/serve-web.march",
+      "id": "serve-web",
+      "status": "PENDING",
+      "title": "L6 architecture for the serve-web domain: GraphQL projection schema, HTTP daemon, and SPA web frontend",
+      "version": 1
+    },
+    {
+      "componentCount": 5,
+      "edgeCount": 15,
+      "filePath": "specs/inspect.march",
+      "id": "inspect",
+      "status": "PENDING",
+      "title": "L6 architecture for the inspect crate: read-only projections over the Corpus data plane",
+      "version": 1
+    },
+    {
+      "componentCount": 6,
+      "edgeCount": 1,
+      "filePath": "specs/internal.march",
+      "id": "internal",
+      "status": "PENDING",
+      "title": "L6 architecture for internal/: workspace-private leaf crates for archtest, typed-catalog primitives, typed-graph vocabulary, and shared utilities",
+      "version": 1
+    },
+    {
+      "componentCount": 7,
+      "edgeCount": 14,
+      "filePath": "specs/lsp-adapter.march",
+      "id": "lsp-adapter",
+      "status": "PENDING",
+      "title": "L6 architecture for the lsp crate: LSP adapter with sync transport, diagnostic projection, and code-action handler over mast_lint",
+      "version": 1
+    },
+    {
+      "componentCount": 8,
+      "edgeCount": 23,
+      "filePath": "specs/lint.march",
+      "id": "lint",
+      "status": "PENDING",
+      "title": "L6 architecture for the lint crate: per-file validators, three-phase linker, and unified Check entry",
+      "version": 1
+    },
+    {
+      "componentCount": 8,
+      "edgeCount": 8,
+      "filePath": "specs/release-ci.march",
+      "id": "release-ci",
+      "status": "PENDING",
+      "title": "L6 architecture for the release and CI process domain: Cloud Build gates PR merges, GitHub Actions cut releases via release-please, and publish per-target binary artifacts",
+      "version": 2
+    },
+    {
+      "componentCount": 8,
+      "edgeCount": 9,
+      "filePath": "specs/lang.march",
+      "id": "lang",
+      "status": "PENDING",
+      "title": "L6 architecture for the lang crate: tokenization, parsing, AST, formatting, debug printing, and test utilities",
+      "version": 1
+    },
+    {
+      "componentCount": 9,
+      "edgeCount": 10,
+      "filePath": "specs/agent-experience.march",
+      "id": "agent-experience",
+      "status": "PENDING",
+      "title": "L6 architecture for the agent-experience domain: skills, hooks, subagents, plugin packaging, and AGENTS.md context surface that the project exposes to AI coding agents",
+      "version": 2
+    }
+  ]
+}

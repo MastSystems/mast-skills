@@ -1,0 +1,33 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lint-schema",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lint_schema",
+    edition = "2021",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//internal/convert:mast-internal-convert",
+        "//lang/ast:mast-lang-ast",
+        "@crates//:serde",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "mast-lint-schema_test",
+    crate = ":mast-lint-schema",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    deps = [
+        ":mast-lint-schema",
+        "//lang/ast:mast-lang-ast",
+        "@crates//:serde_json",
+    ],
+)

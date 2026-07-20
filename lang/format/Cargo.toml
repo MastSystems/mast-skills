@@ -1,0 +1,17 @@
+[package]
+name = "mast-lang-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+mast-lang-ast = { path = "../ast" }
+
+[dev-dependencies]
+mast-lang-ast = { path = "../ast" }
+mast-lang-parser = { path = "../parser" }
+mast-lang-testutil = { path = "../testutil" }
+proptest = { workspace = true }
+rstest = { workspace = true }
+serde_json = { workspace = true }

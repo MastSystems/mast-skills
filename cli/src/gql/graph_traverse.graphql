@@ -1,0 +1,3 @@
+query GraphTraverse($spec: SpecIdGql!, $edge: EdgeKind!, $direction: Direction!, $depth: Int) {
+  traverse(spec: $spec, args: { edge: $edge, direction: $direction, depth: $depth })
+}

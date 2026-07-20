@@ -1,0 +1,29 @@
+lang: march/1
+spec: full-domain
+title: Full march fixture with components and edges
+status: pending
+version: 1
+
+uses { component:Receipts, edge-type:Connects } from billing
+
+component Frontend
+  port: http
+  port: metrics
+  expose: api.public
+
+service UserService
+  port: http
+  expose: users.list
+
+component AdminService extends UserService
+  port: http
+
+gateway Gateway extends Frontend
+  port: ingress
+  expose: gateway.public
+  composes: Frontend, UserService
+
+Edges
+  edge e1: Frontend -[Connects]-> UserService @file=cli/src/lib.rs#run
+  edge e2: UserService -[]-> AdminService note: implemented at runtime by a downstream worker, no in-tree call site
+  edge e3: Gateway -[Connects]-> Frontend @file=cli/src/lib.rs#dispatch

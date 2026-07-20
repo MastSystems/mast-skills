@@ -1,0 +1,15 @@
+query ListConnections {
+  connections {
+    domain
+    id
+    fromComponent
+    toComponent
+    edgeType
+    filePath
+    debt {
+      kind
+      status
+    }
+    hasReason
+  }
+}

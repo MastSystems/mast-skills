@@ -1,0 +1,67 @@
+spec: inspect
+title: L6 architecture for the inspect crate: read-only projections over the Corpus data plane
+status: pending
+version: 1
+roots: inspect/
+
+uses { component:Corpus } from store
+uses { component:Ast, component:Format } from lang
+uses { component:Check } from lint
+uses { component:CatalogCore, component:CatalogMacros, component:Utils } from internal
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+library Scope
+  port: scope
+  port: ScopeEntry
+  port: Reason
+  expose: scope
+  expose: ScopeEntry
+  expose: Reason
+
+library Pending
+  port: pending
+  port: PendingRule
+  expose: pending
+  expose: PendingRule
+
+library Status
+  port: status
+  port: SpecStatus
+  expose: status
+  expose: SpecStatus
+
+library Graduate
+  port: graduate
+  port: GraduationResult
+  port: GraduateError
+  expose: graduate
+  expose: GraduationResult
+  expose: GraduateError
+
+facade Catalog
+  port: Inbound
+  port: Pending
+  port: CatalogEntry
+  expose: Inbound
+  expose: Pending
+  expose: CatalogEntry
+
+Edges
+  edge e1: Catalog -[Imports]-> Pending @file=inspect/src/catalog.rs#PendingRule
+  edge e2: Catalog -[Imports]-> Scope @file=inspect/src/catalog.rs#crate::inbound
+  edge e3: Scope -[Reads]-> Corpus @file=inspect/src/lib.rs#all_specs
+  edge e4: Scope -[Imports]-> Ast @file=inspect/src/lib.rs#SpecId
+  edge e5: Scope -[Imports]-> Utils @file=inspect/src/lib.rs#mast_internal_utils::path
+  edge e6: Pending -[Reads]-> Corpus @file=inspect/src/lib.rs#rules_by_spec
+  edge e7: Pending -[Imports]-> Ast @file=inspect/src/lib.rs#RuleId
+  edge e8: Status -[Reads]-> Corpus @file=inspect/src/lib.rs#spec_by_id
+  edge e9: Status -[Imports]-> Ast @file=inspect/src/lib.rs#Lifecycle
+  edge e10: Graduate -[Imports]-> Check @file=inspect/src/lib.rs#mast_lint::Spec
+  edge e11: Graduate -[Imports]-> Format @file=inspect/src/lib.rs#mast_lang_format::format_spec
+  edge e12: Graduate -[Imports]-> Ast @file=inspect/src/lib.rs#SpecFile
+  edge e13: Catalog -[Imports]-> CatalogCore @file=inspect/src/catalog.rs#CatalogEntry
+  edge e14: Catalog -[Imports]-> CatalogMacros @file=inspect/src/catalog.rs#SchemaField
+  edge e15: Catalog -[Reads]-> Corpus @file=inspect/src/catalog.rs#mast_store::Corpus

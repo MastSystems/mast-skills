@@ -1,0 +1,63 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+# ADR-009 D2 / build-topology v12 R14 (cmd_server_topology): the PURE GraphQL
+# daemon. It parses ONLY {serve, lsp} via its own `ServerCli` and links ONLY
+# {stdlib, clap, mast-serve, mast-lsp}. The corpus read/write surface, GraphQL
+# projection (mast-schema/async-graphql), and corpus build (mast-lint/-inspect/
+# -store) are the thin `mast` client's job at //cmd/mast — they arrive
+# transitively via //serve, never as direct edges. This target is the
+# deployable service.
+rust_binary(
+    name = "mast-server",
+    srcs = glob(["src/**/*.rs"]),
+    edition = "2021",
+    # Strip symbols + debuginfo at compile time so even a bare
+    # `bazel build -c opt //cmd/mast-server:mast-server` emits a symbol-free
+    # binary, matching //cmd/mast.
+    rustc_flags = ["-Cstrip=symbols"],
+    # Version stamp so `mast-server --version` reports the workspace version
+    # rather than rules_rust's 0.0.0 default.
+    version = "0.19.0",  # x-release-please-version
+    visibility = ["//visibility:public"],
+    deps = [
+        "//lsp:mast-lsp",
+        "//serve:mast-serve",
+        "@crates//:clap",
+    ],
+)
+
+# `version_test` guards the version stamp (Phase 0, ADR-009-A1): it spawns the
+# `mast-server` binary and asserts `--version` reports the workspace version
+# (parsed from `//:Cargo.toml`), not rules_rust's 0.0.0 default. The binary is
+# resolved through the `mast_lang_testutil::mast_server_binary` seam, so both
+# `:mast-server` and `//:Cargo.toml` must be mounted in runfiles.
+rust_test(
+    name = "version_test",
+    srcs = ["tests/version_test.rs"],
+    edition = "2021",
+    data = [
+        "//:Cargo.toml",
+        ":mast-server",
+    ],
+    deps = [
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+# `serve_lsp_only` proves the daemon's closed verb set (serve-daemon v4 R1/R2,
+# cli-api-contract v5 R26): `mast-server list specs` is a clap unknown-subcommand
+# (exit 2) and `--help` lists exactly `serve` + `lsp`. The binary is resolved
+# through the `mast_lang_testutil::mast_server_binary` seam.
+rust_test(
+    name = "serve_lsp_only",
+    srcs = ["tests/serve_lsp_only.rs"],
+    edition = "2021",
+    data = [
+        ":mast-server",
+    ],
+    deps = [
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)

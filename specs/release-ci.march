@@ -1,0 +1,62 @@
+spec: release-ci
+title: L6 architecture for the release and CI process domain: Cloud Build gates PR merges, GitHub Actions cut releases via release-please, and publish per-target binary artifacts
+status: pending
+version: 2
+roots: .github/
+
+Compliance mast-governance
+  enforces: baseline
+  certified: R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12
+
+coordinator RustCi
+  port: cancel_stale
+  port: test
+  port: spec_lint
+  port: dep_parity
+  expose: rust-ci
+
+validator PrTitle
+  port: lint
+  expose: PR Title
+
+coordinator ReleasePlease
+  port: release_please
+  port: build_artifacts
+  port: sync_lockfile
+  port: tap_publish
+  expose: release-please
+
+worker ReleaseArtifacts
+  port: build
+  port: package
+  port: upload
+  expose: release-artifacts
+
+component ReleaseConfig
+  port: release_type_simple
+  port: bump_minor_pre_major
+  port: extra_files
+  port: changelog_sections
+  expose: release-please-config
+
+component ReleaseManifest
+  port: workspace_version
+  expose: release-please-manifest
+
+component PrMergeEvent
+  port: pull_request
+  expose: pr-merge
+
+component PushToMainEvent
+  port: push_main
+  expose: push-to-main
+
+Edges
+  edge e1: PrMergeEvent -[Triggers]-> RustCi @file=cloudbuild.yaml#test
+  edge e3: PrMergeEvent -[Triggers]-> PrTitle @file=.github/workflows/pr-title.yml#pull_request
+  edge e4: PushToMainEvent -[Triggers]-> ReleasePlease @file=.github/workflows/release-please.yml#push
+  edge e5: ReleasePlease -[Triggers]-> ReleaseArtifacts @file=.github/workflows/release-please.yml#build-artifacts
+  edge e6: ReleasePlease -[Reads]-> ReleaseConfig @file=.github/workflows/release-please.yml#config-file
+  edge e7: ReleasePlease -[Reads]-> ReleaseManifest @file=.github/workflows/release-please.yml#manifest-file
+  edge e8: ReleasePlease -[Writes]-> ReleaseManifest @file=.release-please-manifest.json
+  edge e9: ReleaseArtifacts -[Writes]-> ReleasePlease @file=.github/workflows/release-artifacts.yml#action-gh-release

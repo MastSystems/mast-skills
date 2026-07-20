@@ -1,0 +1,28 @@
+query DescribeInbound($id: SpecIdGql!) {
+  spec(args: { id: $id }) {
+    id
+    title
+    status
+    version
+    ruleCount
+    inbound {
+      dependedOnBy
+      extendedBy
+      sharedTargets {
+        filePath
+        specIds
+      }
+      referencedBy {
+        filePath
+        specIds
+      }
+      citedBy {
+        citingSpec
+        citingRule
+        targetRule
+        targetKind
+        targetName
+      }
+    }
+  }
+}

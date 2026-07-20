@@ -1,0 +1,43 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-lang-parser",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_lang_parser",
+    edition = "2021",
+    visibility = ["//:lang_parser_consumers"],
+    deps = [
+        "//lang/ast:mast-lang-ast",
+        "//lang/lexer:mast-lang-lexer",
+        "//lang/token:mast-lang-token",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "mast-lang-parser_test",
+    crate = ":mast-lang-parser",
+)
+
+rust_test(
+    name = "it",
+    srcs = glob(["tests/**/*.rs"]),
+    edition = "2021",
+    # `parse_test::corpus_no_parse_errors` walks the workspace `specs/`
+    # corpus at runtime via `mast_lang_testutil::corpus_dir()`. The
+    # filegroup must be mounted into the test's runfiles for the helper's
+    # bazel-side lookup to find it.
+    data = ["//specs:all"],
+    deps = [
+        ":mast-lang-parser",
+        "//lang/ast:mast-lang-ast",
+        "//lang/debug:mast-lang-debug",
+        "//lang/format:mast-lang-format",
+        "//lang/lexer:mast-lang-lexer",
+        "//lang/testutil:mast-lang-testutil",
+        "//lang/token:mast-lang-token",
+        "@crates//:proptest",
+    ],
+)

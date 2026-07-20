@@ -1,0 +1,45 @@
+[package]
+name = "mast-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# Library exposes synthetic-fixture generators and JSON-shape helpers
+# used by both the criterion benches and the perf-gate diff logic in
+# `mast-cli`. The crate stays dev-only at the workspace level (no
+# normal-dep edges into it) so a release `mast` build never pulls
+# `criterion` or its transitive closure into rustc's link line.
+[lib]
+path = "src/lib.rs"
+
+[[example]]
+name = "lint_loop"
+path = "examples/lint_loop.rs"
+
+# Criterion benches; `harness = false` is mandatory because criterion
+# replaces the default libtest harness with its own main. Each bench
+# file declares its own `criterion_main!` group. Discovery: `cargo
+# bench -p mast-bench` runs every entry below.
+[[bench]]
+name = "lang"
+harness = false
+
+[[bench]]
+name = "lint"
+harness = false
+
+[[bench]]
+name = "corpus"
+harness = false
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+mast-index = { path = "../index" }
+mast-lang-ast = { path = "../lang/ast" }
+mast-lang-format = { path = "../lang/format" }
+mast-lang-parser = { path = "../lang/parser" }
+mast-lint = { path = "../lint" }

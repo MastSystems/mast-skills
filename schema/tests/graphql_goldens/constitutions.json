@@ -1,0 +1,52 @@
+{
+  "constitutions": [
+    {
+      "certifiedCount": 0,
+      "governedCount": 0,
+      "id": "type-reflexes",
+      "pendingCount": 0,
+      "status": "pending",
+      "tiers": [
+        {
+          "name": "baseline",
+          "ruleCount": 4
+        },
+        {
+          "name": "standard",
+          "ruleCount": 7
+        },
+        {
+          "name": "strict",
+          "ruleCount": 10
+        }
+      ],
+      "title": "Type-system reflexes: ADT, typed-id, purity, and single-home invariants as governance",
+      "unclaimedCount": 0,
+      "version": 1
+    },
+    {
+      "certifiedCount": 50,
+      "governedCount": 51,
+      "id": "mast-governance",
+      "pendingCount": 1,
+      "status": "active",
+      "tiers": [
+        {
+          "name": "baseline",
+          "ruleCount": 12
+        },
+        {
+          "name": "extended",
+          "ruleCount": 24
+        },
+        {
+          "name": "standard",
+          "ruleCount": 24
+        }
+      ],
+      "title": "mast-spec project governance constitution",
+      "unclaimedCount": 0,
+      "version": 1
+    }
+  ]
+}

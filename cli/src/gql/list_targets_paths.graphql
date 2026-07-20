@@ -1,0 +1,5 @@
+query ListTargetsPaths {
+  targets {
+    filePath
+  }
+}

@@ -1,0 +1,66 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "mast-manager-core",
+    srcs = glob(["src/**/*.rs"]),
+    crate_name = "mast_manager_core",
+    edition = "2021",
+    visibility = [
+        "//cmd/mast:__subpackages__",
+        # ADR-009-A1 Phase 2: the in-process executor crate owns the
+        # `WritePersist` backend (`pipeline_tail`/`batch_pipeline`).
+        "//executor:__subpackages__",
+        "//manager:__subpackages__",
+        "//serve:__subpackages__",
+        # schema/write is the sole schema sub-crate allowed a manager-core edge
+        # (CQRS write-side); the catalog macros expand against manager-core's
+        # patch types. Both are real bazel dep edges that cargo can't see.
+        "//internal/catalog-macros:__subpackages__",
+        "//schema/write:__subpackages__",
+    ],
+    deps = [
+        "//cfg:mast-config",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/format:mast-lang-format",
+        "//lang/parser:mast-lang-parser",
+        "//lint:mast-lint",
+        "//lint/export:mast-lint-export",
+        "//store:mast-store",
+        "@crates//:thiserror",
+    ],
+)
+
+rust_test(
+    name = "mast-manager-core_test",
+    crate = ":mast-manager-core",
+)
+
+rust_test(
+    name = "pipeline_tail_ast",
+    srcs = ["tests/pipeline_tail_ast.rs"],
+    edition = "2021",
+    deps = [
+        ":mast-manager-core",
+        "//internal/utils:mast-internal-utils",
+        "//lang/ast:mast-lang-ast",
+        "//lang/parser:mast-lang-parser",
+        "//lang/testutil:mast-lang-testutil",
+    ],
+)
+
+rust_test(
+    name = "parity_fence",
+    srcs = ["tests/parity_fence.rs"],
+    edition = "2021",
+    deps = [
+        ":mast-manager-core",
+        "//lang/ast:mast-lang-ast",
+        "//lang/parser:mast-lang-parser",
+        "//lint:mast-lint",
+        "//lint/export:mast-lint-export",
+        "//lint/schema:mast-lint-schema",
+    ],
+)
