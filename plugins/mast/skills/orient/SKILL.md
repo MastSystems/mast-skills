@@ -379,6 +379,7 @@ named, individually-addressable source.
 | why detection is run rather than asserted; "what does green lint actually prove" | **REF-THEORY.fitness-functions** (Ford-Parsons-Kua + the conformance trap) |
 | mast's *own* theory of specification (what a spec is, how a corpus ages) | **REF-THEORY.spec-theory-pointer** |
 | "is this a smell?", describe-don't-prescribe, characterization vs specification | **REF-POSTURE.descriptive** (Alexander / Cockburn / Feathers / Naur / Hickey / Argyris-Schön) |
+| "should the spec mention the old behavior?", where history/provenance/rationale goes, documenting stale code | **REF-POSTURE.current-state** (specs mirror the tree now; git / chips / ADRs / `open:` carry time) |
 | the load-bearing `.mspec` idioms (pipe-block, `When`, `Cites`, `Invariant`, `success.`); `invariant.<name>` vs `Invariant I<n>`; march-typing | **REF-IDIOMS** (A9 / A10 / E4) |
 | the three file kinds and derived attachment | **REF-FILEKINDS** |
 | spec/rule lifecycle, the anchor ratchet, the six AnchorKind variants | **REF-LIFECYCLE** |

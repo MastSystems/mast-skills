@@ -55,3 +55,32 @@ here* (theory-in-use) and *which existing spec or `AGENTS.md` sentence would tel
 whether this is intentional* (espoused theory). If neither can be answered, mark it a
 smell and move on; do not paper over the gap with confident-sounding architecture
 claims.
+
+## REF-POSTURE.current-state
+
+**Specs mirror the current state of the codebase — always.** A reader (human or
+agent) opens the corpus to load *what the system is and does now*, so it can make
+the next change; every sentence that instead narrates how the system got that way —
+superseded decisions, abandoned approaches, "we used to..." — taxes that reader
+without informing the change. Parnas's framing (see
+**REF-THEORY.spec-theory-pointer**) is the one-line test: a spec is the idealized
+post-hoc contract, not the discovery history.
+
+This is not a ban on history — it is a routing rule. Time has typed homes, and each
+carries exactly one token of it:
+
+- **Git** answers "when did this change, in which commit, by whom." Spec prose never
+  restates it; a point-in-time read of the corpus is a checkout, not a paragraph.
+- **Lifecycle chips** (`[amended]`, `[retired]`) are the only in-spec history
+  marker: one word of state, no narrative. A `[retired]` rule keeps its ID so
+  inbound citations still resolve; its body is not a story about why it retired.
+- **ADRs** (`docs/adrs/`) hold why a decision was made. Rationale is immutable,
+  rules are amendable, and the `rationale-keys` lint enforces the split.
+- **`open:` markers** hold present-tense uncertainty — "unconfirmed today," never
+  "disputed back then."
+
+The corollary for stale or dead code: staleness is described **as a current fact**
+("`X` is unused; no call site remains"), tagged `[smell]`, and left there — do not
+reconstruct the path that stranded it. If a sentence tells the reader something the
+current tree and graph cannot, it belongs in a rule; if it only tells them where
+the tree came from, it belongs in git, a chip, or an ADR — never in spec prose.

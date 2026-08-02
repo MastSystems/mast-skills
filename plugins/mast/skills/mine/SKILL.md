@@ -61,7 +61,7 @@ If the user is delegating fully ("just go"), pick: target = cwd, depth = standar
 
 ### Brief conventions (apply to every phase below)
 
-Every phase brief below opens its sub-agent with the same posture: **descriptive, not prescriptive** — report what you observe; flag what you guess. The doctrine behind that posture (Feathers' characterization tests; Naur's theory-in-use; the smell pressure-valve) is shared — see **REF-POSTURE**. Output stays under the per-phase word budget. **Model selection** is annotated per phase: Opus for judgment-heavy phases (domain identification, feature inventory) where Sonnet hedges into mediocrity; Sonnet for enumeration-heavy phases (file walking, listing imports, listing transports). Do not override these defaults without a concrete reason.
+Every phase brief below opens its sub-agent with the same posture: **descriptive, not prescriptive** — report what you observe; flag what you guess. The doctrine behind that posture (Feathers' characterization tests; Naur's theory-in-use; the smell pressure-valve) is shared — see **REF-POSTURE**. Findings are present-tense observations of the tree as it stands at the mined commit — provenance and how-it-got-here narrative stay out of proposed rule bodies (evidence lines in the manifest carry the pointer; **REF-POSTURE** `current-state` carries the routing rule). Output stays under the per-phase word budget. **Model selection** is annotated per phase: Opus for judgment-heavy phases (domain identification, feature inventory) where Sonnet hedges into mediocrity; Sonnet for enumeration-heavy phases (file walking, listing imports, listing transports). Do not override these defaults without a concrete reason.
 
 ### Mode: Phase 1 — Architecture sketch (Opus, single agent)
 

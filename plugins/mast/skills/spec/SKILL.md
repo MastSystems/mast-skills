@@ -516,7 +516,7 @@ printf '%s' '{"components":[{"id":"CheckoutSvc","delete":true}]}' \
 
 ## Authoring doctrine — what belongs in a rule
 
-Six disciplines that decide whether a rule earns its place — `spec`-specific authoring doctrine, applying to write and patch mode alike. The high-leverage patterns in the next section are their syntax-level counterpart.
+Seven disciplines that decide whether a rule earns its place — `spec`-specific authoring doctrine, applying to write and patch mode alike. The high-leverage patterns in the next section are their syntax-level counterpart.
 
 **Speak in interface phenomena.** A rule's claims must be about observable behavior at a boundary — CLI output, exit codes, file formats, on-disk artifacts, public API signatures — never about internal implementation state ("the HashMap is rebuilt") and never about unobservable intent ("the user feels confident"). `Given` carries assumptions about the world as it is (indicative mood); `Then` carries obligations on what the system must make observable (optative mood). If a constraint's key terms are not visible from outside the implementation, nothing can check the rule and it should not be written.
 
@@ -527,6 +527,8 @@ Six disciplines that decide whether a rule earns its place — `spec`-specific a
 **Cover the unwanted-behaviour cases.** Given/When/Then biases authors toward happy paths. When drafting a rule, ask which shape the obligation actually is: unwanted behaviour ("If <trigger> occurs, the system MUST ...") or optional feature ("Where <feature> is enabled, ..."). Express the trigger in a `When` clause rather than burying it in `Given` (the `conditional-given-suggest-when` warning is the automated half of this), and write the failure-path rules explicitly — a spec whose every rule describes success has not specified the part that pages someone.
 
 **Rationale never lives in rule bodies.** The `rationale-keys` lint warns on `rationale:`/`reason:` constraint keys, and it is right: rules are amendable, rationale is immutable, and mixing them breaks both lifecycles. Decisions go to `docs/adrs/`; open questions go to `open:` markers in the rule body. Relatedly, `success.`/`invariant.` properties carry the normative obligation; Given/When/Then scenarios are illustrative witnesses of it.
+
+**Mirror the current state.** Every rule you write or patch describes what the codebase is and does *now* — never how it came to be that way. Superseded behavior gets a status chip (`[amended]`, `[retired]`), one word of state with no narrative; decision history goes to `docs/adrs/`; timing lives in git. Stale code is stated as a present-tense fact ("`X` is unused; no call site remains") and tagged as a smell, not explained by its origin story. When amending a rule, rewrite the body to the new truth outright — do not leave "previously..."/"changed from..." residue for the chip to contradict. The routing rule for history is shared doctrine — see **REF-POSTURE** (`current-state`).
 
 **Front-load scent.** The title and the first rules must let a reader price the spec without reading it — readers with cheap traversal leave every spec early, so a spec that buries its load-bearing rule at R9 will have it skipped. State the single responsibility in the title and put the most load-bearing rule first.
 
