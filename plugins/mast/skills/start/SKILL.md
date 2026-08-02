@@ -7,7 +7,7 @@ description: "First-time onboarding for mast. Detects project state, asks what t
 
 This is the onboarding skill. It teaches through doing, not lecturing. Every explanation ends with a command the user can run. When the user knows enough to work independently, hand off to the right skill.
 
-Reference: REF-BINARY, REF-FILEKINDS, REF-LIFECYCLE, REF-GOVERNANCE, REF-ROUTING, REF-HOOKRULE, REF-CONVENTIONS, REF-DEPENDENCIES
+Reference: REF-BINARY, REF-FILEKINDS, REF-LIFECYCLE, REF-GOVERNANCE, REF-ROUTING, REF-HOOKRULE, REF-CONVENTIONS, REF-DEPENDENCIES, REF-HOSTS
 *(Reference sections live in `plugins/mast/skill-reference/` — e.g. `REF-FILEKINDS` resolves to `plugins/mast/skill-reference/REF-FILEKINDS.md`.)*
 
 ## Prerequisites
@@ -43,6 +43,7 @@ This skill detects state silently, then asks ONE routing question and follows th
 | No corpus yet, wants a first spec fast | Path: Quick start |
 | No corpus yet, wants specs drafted from code | Path: Mine the codebase |
 | Corpus exists, wants a health read | Path: Run a health check |
+| Wants agents on GitHub (Copilot review / coding agent) to use mast, or asks "wire up Copilot" | Phase 3 -- Host wiring (directly) |
 
 ## When NOT to use
 
@@ -84,9 +85,12 @@ test -f pom.xml && echo "PROJECT_TYPE=java"
 
 # 6. Onboarding phase + next command -- also flags whether AGENTS.md is mast-aware
 mast doctor 2>/dev/null || echo "DOCTOR_UNAVAILABLE"
+
+# 7. Which agent hosts is this repo wired for? (REF-HOSTS)
+test -f .mast-hosts && cat .mast-hosts || echo "NO_HOSTS"
 ```
 
-**Render.** Record the results. You need five facts: config exists (yes/no), spec count, domain count, and constitution count (numbers), and project type (for later context). Note that the domain probe (`mast list domains --count`) is a proxy for `.march` presence -- domains approximate `.march` files but are not strictly 1:1, so treat a non-zero count as "architecture layer present," not an exact file count. `mast doctor` is the authoritative onboarding-state probe: it names the phase (e.g. `P1 (Initialized)`), lists findings -- notably `AGENTS.md lacks the mast sentinel zone -- mast context onboard` whenever the project's AGENTS.md is not yet mast-aware -- and prints the single `Next:` command. Whenever that finding is present, make sure the chosen path ends by running the AGENTS.md onboarding step (`mast context onboard` then `mast context render`); a project is not fully onboarded until its AGENTS.md carries the rendered zone.
+**Render.** Record the results. You need five facts: config exists (yes/no), spec count, domain count, and constitution count (numbers), and project type (for later context). Note that the domain probe (`mast list domains --count`) is a proxy for `.march` presence -- domains approximate `.march` files but are not strictly 1:1, so treat a non-zero count as "architecture layer present," not an exact file count. `mast doctor` is the authoritative onboarding-state probe: it names the phase (e.g. `P1 (Initialized)`), lists findings -- notably `AGENTS.md lacks the mast sentinel zone -- mast context onboard` whenever the project's AGENTS.md is not yet mast-aware -- and prints the single `Next:` command. Whenever that finding is present, make sure the chosen path ends by running the AGENTS.md onboarding step (`mast context onboard` then `mast context render`); a project is not fully onboarded until its AGENTS.md carries the rendered zone. `mast doctor` knows nothing about agent-host wiring — probe 7 supplies that: record the declared hosts (or `NO_HOSTS`) and, when hosts are declared, run the host-wiring probe (REF-HOSTS H5) silently so Phase 3 can surface any gaps.
 
 **Budget.** Silent. Emit no narration during detection; the first user-facing output is the Phase 2 routing question.
 
@@ -263,6 +267,27 @@ Then commit the regenerated `AGENTS.md`. Content outside the sentinel markers is
 
 **Budget.** Two sentences plus the hand-off.
 
+### Mode: Phase 3 -- Host wiring (after any path completes, before the skill map)
+
+**Goal:** The repo's agent-host choice is persisted in `.mast-hosts` and the wiring for each chosen host exists. The registry, file format, wiring set, install procedure, and probe are all shared doctrine -- see **REF-HOSTS**.
+
+**Gather.** Use probe 7 from detection. Three states:
+
+- **`NO_HOSTS`** -- the choice has not been made. Ask ONE question:
+
+  > Which agent hosts work on this repo? This is persisted in `.mast-hosts` so every future session (and `/mast:check`) knows what wiring to verify.
+  >
+  > 1. **Claude Code** -- you are already set up; the plugin carries everything.
+  > 2. **GitHub Copilot** -- also wires the GitHub side: Copilot code review and the Copilot coding agent get the `mast` binary and a review skill that checks PRs against the spec corpus.
+  > 3. **Both.**
+
+- **Hosts declared, probe clean** -- say nothing; fall through to Phase 4.
+- **Hosts declared, probe found gaps** -- skip the question; report the gaps as doctor-style warnings (REF-HOSTS H5) and offer to install the missing pieces.
+
+**Render.** Write `.mast-hosts` with the chosen host ids (one per line, `claude-code` / `github-copilot`). If `github-copilot` is chosen, install the GitHub wiring set per REF-HOSTS H4: copy `templates/github/copilot-setup-steps.yml` to `.github/workflows/`, `templates/github/skills/mast-code-review/SKILL.md` to `.github/skills/mast-code-review/`, append-or-create `.github/copilot-instructions.md` from `templates/github/copilot-instructions.md`, and vendor the shim pair (plugin `bin/mast` + `.mast-version`) to the repo root. Resolve the template dir from `${CLAUDE_PLUGIN_ROOT}` or relative to this skill file. Then re-run the H5 probe to confirm clean, remind the user the wiring only takes effect once committed, and mention the firewall caveat (REF-HOSTS H3) in one sentence.
+
+**Budget.** At most one question; installation is silent except a one-line summary per file written.
+
 ### Mode: Phase 4 -- Skill map (after any path completes)
 
 **Gather.** None.
@@ -273,6 +298,7 @@ Then commit the regenerated `AGENTS.md`. Content outside the sentinel markers is
 Where am I / what next:
   mast doctor                                  -- onboarding phase + the single next command
   mast context onboard && mast context render  -- make this project's AGENTS.md mast-aware (do this once)
+  cat .mast-hosts                              -- agent hosts wired for this repo (/mast:start re-wires)
 
 Your mast skills:
 

@@ -85,6 +85,8 @@ In Claude Code:
 
 The first time a skill needs the `mast` binary, the right prebuilt for your host (Linux x86-64, macOS Intel, macOS Apple Silicon) is downloaded, SHA-256 verified, and cached. Other hosts fall back to a local `cargo` build.
 
+**GitHub Copilot.** The repo ships a `.copilot-plugin` manifest, so the same marketplace-add + install flow works in Copilot CLI. For the GitHub-side pipeline — Copilot code review and the Copilot coding agent, which run in their own ephemeral environments — run `/mast:start` and choose GitHub when asked which agent hosts the repo uses: it persists the choice in `.mast-hosts`, vendors the binary shim into your repo, and installs the `.github` wiring (setup steps that provision `mast`, plus a review skill that checks every PR against the spec corpus). `mast doctor`-style verification of that wiring runs in `/mast:start` and `/mast:check`.
+
 ## Index your codebase in five minutes
 
 1. **Install** (above), then open your repo in Claude Code.

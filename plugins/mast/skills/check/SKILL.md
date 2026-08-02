@@ -7,7 +7,7 @@ description: Unified verification across four modes. Pre-push (default) runs loc
 
 This is the verification skill: one entry point, four modes. Pre-push runs the same gates CI runs, locally, before you push. CI-fix diagnoses a red build and greens it in a single commit. Audit produces a scored health report over the architecture, the spec corpus, and the code no spec governs. Pre-flight fails fast on missing inputs before an implementation loop starts. It routes internally to one of the four from the user's intent.
 
-Reference: REF-BINARY, REF-FILEKINDS, REF-LIFECYCLE, REF-GOVERNANCE, REF-DEPENDENCIES, REF-CONVENTIONS
+Reference: REF-BINARY, REF-FILEKINDS, REF-LIFECYCLE, REF-GOVERNANCE, REF-DEPENDENCIES, REF-CONVENTIONS, REF-HOSTS
 *(Reference sections live in `plugins/mast/skill-reference/` — e.g. `REF-FILEKINDS` resolves to `plugins/mast/skill-reference/REF-FILEKINDS.md`.)*
 
 ## Prerequisites
@@ -44,7 +44,7 @@ When the user says just "check" with no qualifier, use **Pre-push** mode.
 
 **Goal:** Run the same checks CI will run, locally, before pushing. Report pass/fail per check with a clear overall verdict.
 
-**Gather.** Establish corpus state first: `mast doctor` is daemon-free, always exits 0 on a successful diagnosis, and names the onboarding phase. `P0 (Bare)` means there are no mast gates to run — say so instead of inventing them; any `error`-severity finding doctor lists is itself a pre-push blocker to surface. Then detect the build system, run its check sequence, then run mast's own checks if a corpus exists.
+**Gather.** Establish corpus state first: `mast doctor` is daemon-free, always exits 0 on a successful diagnosis, and names the onboarding phase. `P0 (Bare)` means there are no mast gates to run — say so instead of inventing them; any `error`-severity finding doctor lists is itself a pre-push blocker to surface. Doctor does not cover agent-host wiring, so supplement it with the host-wiring probe (shared doctrine — see **REF-HOSTS** H5): a host declared in `.mast-hosts` with missing wiring files is a `[WARN]` line in the checklist (never a `FAIL` — the corpus is healthy, the host is under-wired; the remedy is `/mast:start`). No `.mast-hosts` at all is not a finding in this mode. Then detect the build system, run its check sequence, then run mast's own checks if a corpus exists.
 
 #### Build-system detection
 

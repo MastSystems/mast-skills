@@ -1,0 +1,33 @@
+# Copilot environment setup for mast (installed by /mast:start -- REF-HOSTS).
+#
+# Read by the Copilot coding agent before it starts work, and by Copilot code
+# review as the fallback when no .github/workflows/copilot-code-review.yml
+# exists. The job name MUST be `copilot-setup-steps` -- that is how Copilot
+# finds it. `workflow_dispatch` is only there so the setup can be test-run
+# manually from the Actions tab.
+#
+# Requires the vendored shim pair at the repo root: bin/mast + .mast-version
+# (the shim fetches the pinned release, SHA-256-verifies it, and caches it).
+# If the download step fails behind the default Copilot firewall, allowlist
+# objects.githubusercontent.com and release-assets.githubusercontent.com under
+# repository settings -> Copilot -> Internet access.
+name: "Copilot Setup Steps"
+
+on: workflow_dispatch
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Provision the mast binary
+        run: |
+          ./bin/mast --version
+          sudo ln -sf "$(pwd)/bin/mast" /usr/local/bin/mast
+
+      - name: Report corpus state
+        run: mast doctor
